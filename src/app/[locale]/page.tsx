@@ -200,7 +200,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   {item.label}
                 </p>
                 {item.detail && (
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-ink-muted">
                     {item.detail}
                   </p>
                 )}
