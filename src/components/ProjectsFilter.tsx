@@ -1,0 +1,104 @@
+'use client';
+
+import { useState } from 'react';
+import type { ProjectCategory, ProjectItem } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
+import { ProjectCard } from './ProjectCard';
+
+const CATEGORIES: readonly ('All' | ProjectCategory)[] = [
+  'All',
+  'DA/BI',
+  'DE',
+  'DS/ML',
+  'Research',
+] as const;
+
+interface ProjectsFilterProps {
+  projects: ProjectItem[];
+  locale: Locale;
+  filterAllLabel: string;
+  readCaseStudyLabel: string;
+  noProjectsLabel: string;
+}
+
+// ตัวกรองผลงานตามหมวดสายงาน (All, DA/BI, DE, DS/ML, Research)
+export function ProjectsFilter({
+  projects,
+  locale,
+  filterAllLabel,
+  readCaseStudyLabel,
+  noProjectsLabel,
+}: ProjectsFilterProps) {
+  const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>(
+    'All'
+  );
+
+  const filtered =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  const getCount = (cat: 'All' | ProjectCategory) =>
+    cat === 'All'
+      ? projects.length
+      : projects.filter((p) => p.category === cat).length;
+
+  return (
+    <div>
+      {/* แท็บตัวกรอง */}
+      <div
+        role="tablist"
+        aria-label="Project categories"
+        className="mb-8 flex flex-wrap gap-2"
+      >
+        {CATEGORIES.map((cat) => {
+          const isActive = activeCategory === cat;
+          const count = getCount(cat);
+          const label = cat === 'All' ? filterAllLabel : cat;
+
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveCategory(cat)}
+              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
+                isActive
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-border-subtle bg-surface-card text-ink-muted hover:border-primary/40 hover:text-ink'
+              }`}
+            >
+              <span>{label}</span>
+              <span
+                className={`rounded px-1.5 py-0.5 font-mono text-xs tabular-nums ${
+                  isActive ? 'bg-white/20 text-white' : 'bg-surface text-ink-muted'
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* รายการการ์ดผลงาน */}
+      {filtered.length > 0 ? (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={locale}
+              readCaseStudyLabel={readCaseStudyLabel}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-border-subtle bg-surface-card p-10 text-center text-sm text-ink-muted">
+          {noProjectsLabel}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,315 @@
+{
+  "name": "Sorasak Sai-in",
+  "nativeName": "สรศักดิ์ ทรายอินทร์",
+  "role": "Data Analyst · BI Developer · Data Engineering & ML",
+  "tagline": "Statistics & Computer Science hybrid turning complex operational and healthcare data into executive-ready BI dashboards, automated SQL pipelines, and predictive models.",
+  "location": "Phrae, Thailand",
+  "availabilityBadge": "Open to Work & Freelance",
+  "avatar": "/images/profile.jpg",
+  "hero": {
+    "greeting": "Hello, I'm Sorasak Sai-in",
+    "headline": "Turning Complex Data into Executive Clarity & Automated Decisions",
+    "subheadline": "Data Analyst & Power BI Developer with 2 years of Healthcare Tech experience, a B.Sc. in Statistics (Minor in CS), and a peer-reviewed public health publication. I build end-to-end BI suites, SQL data pipelines, and predictive ML workflows.",
+    "primaryCta": "View Case Studies",
+    "secondaryCta": "Get in Touch"
+  },
+  "highlights": [
+    {
+      "value": "25+",
+      "label": "Production Dashboards",
+      "detail": "~20 client hospital/hotel dashboards and ~5 internal executive BI suites"
+    },
+    {
+      "value": "2+ Years",
+      "label": "Healthcare Tech Experience",
+      "detail": "Medical device management, CSSD operations, and hospital linen tracking"
+    },
+    {
+      "value": "1",
+      "label": "Peer-Reviewed Publication",
+      "detail": "Journal of Mental Health of Thailand, Vol. 32(3), 2024 (8-province study)"
+    },
+    {
+      "value": "41",
+      "label": "Verified Certifications",
+      "detail": "Google Data Analytics, BI, Python Automation, BigQuery ML, MongoDB & CMU"
+    }
+  ],
+  "about": {
+    "summary": [
+      "I am a Data Analyst and Power BI Developer combining a rigorous academic foundation in Statistics (B.Sc., Second-Class Honors, GPA 3.44) with practical Computer Science and Data Engineering skills from Chiang Mai University.",
+      "Over the past two years at Pose Intelligence Co., Ltd., I delivered 25+ production Power BI dashboards, automated on-premises SQL data pipelines, and built Python predictive maintenance models for healthcare and hospitality operations — transforming scattered Excel and PDF reports into reliable, executive-ready decision systems."
+    ],
+    "valuePropositions": [
+      {
+        "title": "Statistics + CS Hybrid",
+        "description": "Combines deep statistical rigor (regression, generalized linear models, multivariate analysis) with practical engineering execution (SQL views, stored procedures, ETL pipelines, and automated gateways)."
+      },
+      {
+        "title": "Healthcare Domain Expertise",
+        "description": "Two years of production analytics in Healthcare Technology covering medical device tracking, Central Sterile Supply Department (CSSD) workflows, and hospital operations."
+      },
+      {
+        "title": "End-to-End BI & Pipeline Delivery",
+        "description": "Owns the full lifecycle from MySQL/SQL Server data modeling and Power BI On-premises Data Gateway configuration to DAX modeling, scheduled refresh via Power Automate, and executive presentation."
+      },
+      {
+        "title": "Research-Grade Analytical Rigor",
+        "description": "Co-authored peer-reviewed public health research across 8 provinces using R, Chi-square testing, and Logistic Regression, alongside 41 verified certifications in Cloud AI, BigQuery ML, and Python."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Data Analyst & Power BI Developer",
+      "company": "Pose Intelligence Co., Ltd.",
+      "period": "Jun 2024 – Jun 2026",
+      "duration": "2 Years",
+      "industry": "Healthcare Technology / Medical Device Management",
+      "location": "Thailand",
+      "summary": "Owned end-to-end BI dashboard development, SQL data modeling, automated refresh pipelines, and predictive maintenance analytics for healthcare and hospitality operations (details anonymized per NDA).",
+      "highlights": [
+        "Designed and deployed 25+ production Power BI dashboards (~20 client-facing dashboards for hospitals and hotels tracking medical devices, CSSD sterilization, and linen operations; ~5 internal dashboards covering sales, pricing, procurement, and production analytics).",
+        "Served 5–10 executive and operational manager users per dashboard, replacing scattered Excel and PDF files with a unified single-source-of-truth view for leadership meetings.",
+        "Developed Python predictive maintenance models to forecast equipment servicing intervals (chemical and battery replacement), writing predictions to MySQL/SQL Server for Power BI reporting.",
+        "Authored reusable SQL Views and Stored Procedures in MySQL and SQL Server to consolidate multi-source operational data into clean analytical layers.",
+        "Configured Power BI On-premises Data Gateway and Power Automate workflows for scheduled data refreshes and automated Python model execution."
+      ],
+      "tools": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SQL Server",
+        "MySQL",
+        "Python",
+        "Power Automate",
+        "On-premises Data Gateway",
+        "Excel"
+      ]
+    },
+    {
+      "role": "Research Assistant Intern",
+      "company": "Rajanagarindra Institute of Child Development (RICD)",
+      "period": "Apr 2023 – Oct 2023",
+      "duration": "7 Months",
+      "industry": "Public Health / Child Development Research",
+      "location": "Chiang Mai, Thailand",
+      "summary": "Conducted clinical data preparation and statistical modeling for the TEDA4I child developmental stimulation follow-up study across Health Region 1.",
+      "highlights": [
+        "Designed the data collection workflow and cleaned multi-center clinical datasets spanning 8 provinces in Northern Thailand (Health Region 1).",
+        "Performed statistical hypothesis testing and modeling in R (Chi-square tests and Logistic Regression) to identify key factors associated with parental follow-up compliance.",
+        "Co-authored peer-reviewed findings published in the Journal of Mental Health of Thailand, Vol. 32(3), 2024."
+      ],
+      "tools": [
+        "R",
+        "Chi-square Test",
+        "Logistic Regression",
+        "Clinical Data Cleaning",
+        "Statistical Research"
+      ]
+    },
+    {
+      "role": "Teaching Assistant & IT Staff",
+      "company": "Faculty of Science, Chiang Mai University",
+      "period": "Aug 2020 – Mar 2023",
+      "duration": "2 Years 7 Months",
+      "industry": "Higher Education / Academic",
+      "location": "Chiang Mai, Thailand",
+      "summary": "Held three concurrent academic and technical support roles across the Department of Statistics, Department of Computer Science, and Faculty IT operations.",
+      "highlights": [
+        "Department of Statistics TA: Graded undergraduate coursework, curated teaching materials, gathered and analyzed research data, and prepared analytical presentations.",
+        "Department of Computer Science TA: Developed instructional materials including Entity-Relationship (ER) diagrams for database design courses.",
+        "Faculty IT Personnel: Managed IT equipment lending, troubleshooting, and operational resource workflows across academic departments."
+      ],
+      "tools": [
+        "Statistics",
+        "Database Design",
+        "ER Diagrams",
+        "IT Operations",
+        "Data Presentation"
+      ]
+    },
+    {
+      "role": "Student Coordinator — STATCMU(63)",
+      "company": "Department of Statistics, Chiang Mai University",
+      "period": "Nov 2021 – Mar 2024",
+      "duration": "2 Years 4 Months",
+      "industry": "Student Leadership",
+      "location": "Chiang Mai, Thailand",
+      "summary": "Coordinated department-wide student activities and community-building events for the Statistics Class of 2020.",
+      "highlights": [
+        "Planned and coordinated academic and social events for Department of Statistics students.",
+        "Facilitated collaboration and communication between faculty members and undergraduate cohorts."
+      ],
+      "tools": [
+        "Project Coordination",
+        "Event Planning",
+        "Stakeholder Communication"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Science in Statistics",
+    "minor": "Computer Science",
+    "institution": "Chiang Mai University",
+    "faculty": "Faculty of Science",
+    "period": "Jul 2020 – Mar 2024",
+    "gpa": "3.44",
+    "honors": "Second-Class Honors (Final Semester GPA 4.00)",
+    "thesisTitle": "Factors Associated with Follow-up of Children Screened for Developmental Delay and Targeted for Developmental Stimulation Using TEDA4I in Health Region 1 (2021–2022)",
+    "courseworkHighlights": [
+      "Generalized Linear Models (A)",
+      "Statistical Data Processing (A)",
+      "Data Warehousing (A)",
+      "Data Engineering (A)",
+      "Simulation and Modelling (A)",
+      "Applied Linear Algebra (A)",
+      "Regression Analysis (B+)",
+      "Database Management (B+)"
+    ]
+  },
+  "publications": [
+    {
+      "title": "Barriers, Facilitators, and Motivation of Parents in Bringing Target Children for Developmental Stimulation Using TEDA4I During Fiscal Year 2021–2022 in Health Region 1",
+      "journal": "Journal of Mental Health of Thailand",
+      "volume": "Vol. 32(3), 2024",
+      "role": "Co-author",
+      "institution": "Rajanagarindra Institute of Child Development (RICD), Chiang Mai",
+      "summary": "Multi-province clinical follow-up study analyzing factors affecting parental adherence to child developmental stimulation appointments across 8 provinces using Chi-square and Logistic Regression in R."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Business Intelligence & Visualization",
+      "level": "Advanced",
+      "items": [
+        "Power BI (DAX, Power Query)",
+        "Looker (LookML)",
+        "Tableau",
+        "Excel Dashboards & Pivot Tables",
+        "KPI Design & Executive Storytelling"
+      ]
+    },
+    {
+      "category": "Programming & Scripting",
+      "level": "Intermediate–Advanced",
+      "items": [
+        "SQL",
+        "Python",
+        "R",
+        "Excel VBA",
+        "JavaScript",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "category": "Databases & Data Engineering",
+      "level": "Intermediate–Advanced",
+      "items": [
+        "SQL Server (Views, Stored Procedures)",
+        "MySQL",
+        "MongoDB",
+        "Data Warehousing",
+        "ETL Pipelines & Data Cleaning",
+        "Database Design & ER Diagrams"
+      ]
+    },
+    {
+      "category": "Cloud & AI / ML",
+      "level": "Foundational–Intermediate",
+      "items": [
+        "Google Cloud Platform",
+        "BigQuery & BigQuery ML",
+        "Predictive Maintenance Modeling",
+        "TensorFlow",
+        "Cloud Vision & Natural Language API"
+      ]
+    },
+    {
+      "category": "Statistical Methods",
+      "level": "Advanced",
+      "items": [
+        "Hypothesis Testing & Chi-square",
+        "Linear & Logistic Regression",
+        "Generalized Linear Models (GLM)",
+        "Time Series Analysis",
+        "Multivariate & Non-Parametric Statistics",
+        "Experimental Design & Sampling"
+      ]
+    },
+    {
+      "category": "Automation & Reporting Ops",
+      "level": "Intermediate",
+      "items": [
+        "Power BI On-premises Data Gateway",
+        "Power Automate Scheduled Refresh",
+        "Python Automated ML Batch Runs",
+        "Ad-hoc & Automated Excel Exports"
+      ]
+    }
+  ],
+  "softSkills": [
+    "Critical Thinking & Structured Problem Solving",
+    "Business Framing & Asking the Right Questions",
+    "Data Storytelling & Executive Presentation",
+    "Research Methodology & Data-Driven Decision Making",
+    "Cross-Functional Collaboration & Active Listening",
+    "Project Planning & Agile Adaptability"
+  ],
+  "languages": [
+    {
+      "name": "Thai",
+      "level": "Native",
+      "note": "Full professional fluency in speaking, reading, writing, and executive presentations."
+    },
+    {
+      "name": "English",
+      "level": "Basic / Technical Reading",
+      "note": "Able to read technical documentation, SQL/Python/BI manuals, and write structured emails with AI assistance."
+    }
+  ],
+  "services": [
+    {
+      "id": "bi-dashboards",
+      "title": "BI & Executive Dashboards",
+      "description": "Transform scattered spreadsheets and operational databases into clean, fast, decision-ready Power BI or Looker dashboards tailored for executives and department managers.",
+      "deliverables": [
+        "KPI definition and star-schema semantic model",
+        "Optimized DAX measures and interactive drill-through views",
+        "Clean executive layout ready for recurring leadership meetings"
+      ],
+      "tools": ["Power BI", "DAX", "Power Query", "Looker", "Excel"]
+    },
+    {
+      "id": "sql-pipelines",
+      "title": "SQL & Automated Data Pipelines",
+      "description": "Build maintainable SQL reporting layers and automated refresh schedules so your dashboards stay accurate without manual copy-pasting.",
+      "deliverables": [
+        "Reusable SQL Views and Stored Procedures (MySQL / SQL Server)",
+        "Power BI On-premises Data Gateway setup & troubleshooting",
+        "Scheduled refreshes and automated export workflows via Power Automate"
+      ],
+      "tools": ["SQL Server", "MySQL", "Power Automate", "Data Gateway", "BigQuery"]
+    },
+    {
+      "id": "predictive-modeling",
+      "title": "Predictive Modeling & Statistical Analysis",
+      "description": "Apply rigorous statistical methods and practical machine learning to forecast maintenance schedules, evaluate operational drivers, or validate research hypotheses.",
+      "deliverables": [
+        "Data cleaning, exploratory analysis, and hypothesis testing (R / Python)",
+        "Regression, GLM, time series, or predictive maintenance ML scripts",
+        "Automated scoring outputs written back to SQL and visualized in BI"
+      ],
+      "tools": ["Python", "R", "BigQuery ML", "Statistical Modeling", "Power BI"]
+    }
+  ],
+  "contact": {
+    "email": "sorasak.works@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sorasak-sai-in",
+    "github": "https://github.com/SSorasak",
+    "location": "Phrae, Thailand",
+    "lineId": "",
+    "resumePdfUrl": "",
+    "phone": ""
+  }
+}

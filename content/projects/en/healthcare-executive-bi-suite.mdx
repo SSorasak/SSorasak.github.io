@@ -1,0 +1,96 @@
+---
+title: "Healthcare & Hospitality Executive BI Suite (25+ Production Dashboards)"
+slug: "healthcare-executive-bi-suite"
+summary: "Designed and automated 25+ Power BI dashboards backed by SQL Views, On-premises Data Gateway, and Power Automate to give hospital, hotel, and internal executives a unified single source of truth."
+date: "2026-06-01"
+period: "Jun 2024 – Jun 2026"
+role: "Data Analyst & Power BI Developer"
+category: "DA/BI"
+featured: true
+tags:
+  - Power BI
+  - DAX
+  - Power Query
+  - SQL Server
+  - MySQL
+  - Power Automate
+  - On-premises Data Gateway
+coverImage: ""
+githubUrl: ""
+demoUrl: ""
+embedUrl: ""
+embedProvider: ""
+metrics:
+  - label: "Production Dashboards"
+    value: "25+"
+  - label: "Client Dashboards"
+    value: "~20"
+  - label: "Internal BI Suites"
+    value: "~5"
+  - label: "Executives / Dashboard"
+    value: "5–10"
+---
+
+> **Confidentiality Note:** Client organization names, proprietary schemas, and raw operational figures are anonymized in accordance with NDA obligations at Pose Intelligence Co., Ltd.
+
+## The Problem
+
+Across healthcare and hospitality client operations—covering medical device tracking, Central Sterile Supply Department (CSSD) sterilization cycles, and linen management—critical operational data was fragmented across multiple relational databases, exported Excel workbooks, and static PDF reports.
+
+Before this BI suite was introduced:
+- **No single view for leadership:** Executives and department managers (typically 5–10 stakeholders per dashboard) had to open separate spreadsheets and PDF summaries during operational meetings.
+- **Manual preparation overhead:** Reporting teams spent recurring cycles pulling extracts, reconciling definitions across files, and formatting tables by hand.
+- **Inconsistent KPI logic:** Similar metrics were calculated differently across departments because business rules lived inside individual spreadsheets rather than a shared semantic layer.
+
+## Architecture & Approach
+
+To deliver fast, reliable, and maintainable dashboards across ~20 client-facing deployments (hospitals and hotels) and ~5 internal company suites (sales, pricing, procurement, and production), I structured a three-layer BI pipeline separating data preparation, automated transport, and presentation.
+
+```text
++-----------------------------------+
+|  Operational Databases            |
+|  (MySQL / SQL Server)             |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Analytical SQL Layer             |
+|  - Reusable SQL Views             |
+|  - Stored Procedures              |
+|  - Standardized KPI Granularity   |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Automated Refresh & Governance   |
+|  - Power BI On-premises Gateway   |
+|  - Power Automate Scheduled Flows |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Power BI Semantic Model & UI     |
+|  - Star Schema & Clean DAX        |
+|  - Executive KPI Views & Drill    |
+|  - Controlled Excel Exports       |
++-----------------------------------+
+```
+
+### Key Engineering & Design Decisions
+
+1. **Business Logic in SQL Views & Stored Procedures:** Instead of overloading Power Query with heavy multi-table joins and brittle M transformations, I pushed data consolidation, filtering, and aggregation rules into SQL Server and MySQL Views. This kept Power BI dataset refreshes predictable and allowed multiple dashboards to share identical definitions.
+2. **Automated On-premises Data Gateway & Power Automate:** Installed and configured the Power BI On-premises Data Gateway to bridge internal databases securely to Power BI Service, paired with Power Automate schedules for hands-free refreshes and stakeholder Excel exports when ad-hoc tabular extracts were requested.
+3. **Executive-First Dashboard Hierarchy:** Each dashboard followed a clear top-down reading flow: high-level KPI cards at the top, trend and exception visuals in the middle, and drill-through operational tables at the bottom so managers could move from summary to root cause in seconds.
+
+## Impact: Before vs. After
+
+| Dimension | Before | After |
+| --- | --- | --- |
+| **Data Access** | Scattered across multiple Excel and PDF files opened one by one | Unified single source of truth accessible immediately in Power BI |
+| **Executive Meetings** | Manual file hunting and static snapshots | Live interactive filtering for 5–10 executives and managers per dashboard |
+| **Refresh Workflow** | Manual extracts and copy-paste updates | Automated scheduled refreshes via On-premises Data Gateway & Power Automate |
+| **Metric Consistency** | Divergent spreadsheet formulas | Centralized SQL Views and standardized DAX measures |
+
+## Key Takeaways
+
+Building 25+ production dashboards taught me that long-term BI success depends less on complex visuals and more on clean upstream SQL architecture, reliable refresh automation, and designing every page around the exact questions executives ask in weekly meetings.

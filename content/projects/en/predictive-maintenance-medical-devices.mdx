@@ -1,0 +1,91 @@
+---
+title: "Predictive Maintenance Pipeline for Medical Equipment (Python ML + SQL + Power BI)"
+slug: "predictive-maintenance-medical-devices"
+summary: "Built an automated Python machine learning workflow that forecasts medical device servicing intervals—such as chemical and battery replacement—stores predictions in SQL, and surfaces actionable schedules in Power BI."
+date: "2026-05-15"
+period: "2025 – 2026"
+role: "Data Analyst & ML Pipeline Developer"
+category: "DS/ML"
+featured: true
+tags:
+  - Python
+  - Machine Learning
+  - Predictive Maintenance
+  - MySQL
+  - SQL Server
+  - Power BI
+  - Automation
+coverImage: ""
+githubUrl: ""
+demoUrl: ""
+embedUrl: ""
+embedProvider: ""
+metrics:
+  - label: "Core Targets"
+    value: "Chemical & Battery"
+  - label: "Data Layer"
+    value: "MySQL / SQL Server"
+  - label: "Delivery"
+    value: "Automated Power BI"
+---
+
+> **Confidentiality Note:** Equipment identifiers, client facilities, and proprietary sensor/usage datasets are omitted to maintain full NDA compliance with Pose Intelligence Co., Ltd.
+
+## The Problem
+
+Medical and sterilization equipment in healthcare environments requires timely consumables replacement—such as chemical refills and battery replacements—to maintain continuous operational readiness. Relying solely on reactive servicing or static calendar reminders creates two risks:
+- **Unexpected downtime** when heavily utilized units deplete consumables faster than average.
+- **Unnecessary maintenance overhead** when low-utilization units are serviced earlier than required.
+
+The goal was to move from reactive tracking to an automated, data-driven servicing forecast that operational teams could monitor directly inside their existing Power BI dashboards.
+
+## System Architecture
+
+Rather than leaving the machine learning model inside a standalone notebook, I designed an end-to-end batch inference pipeline integrated directly with the production SQL database and BI reporting layer.
+
+```text
++-----------------------------------+
+|  Historical Usage & Service Logs  |
+|  (MySQL / SQL Server)             |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Python Feature & ML Pipeline     |
+|  - Data Cleaning & Validation     |
+|  - Usage-Rate Feature Engineering |
+|  - Predictive Servicing Model     |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Prediction Output Tables         |
+|  (SQL Server / MySQL Write-back)  |
++-----------------+-----------------+
+                  |
+                  v
++-----------------------------------+
+|  Power BI Maintenance Dashboard   |
+|  - Upcoming Replacement Alerts    |
+|  - Equipment Priority Queues      |
++-----------------------------------+
+```
+
+### Implementation Highlights
+
+1. **Feature Engineering from Operational Logs:** Extracted historical device utilization patterns and past maintenance events from MySQL/SQL Server, handling missing timestamps, irregular usage cycles, and outlier records.
+2. **Automated Python Batch Scoring:** Packaged the training and inference workflow into repeatable Python scripts scheduled to run automatically without manual notebook execution.
+3. **Database Write-Back for BI Consumption:** Wrote structured prediction outputs (expected replacement windows and equipment risk priority) back into dedicated SQL tables so Power BI could refresh seamlessly alongside operational KPIs.
+4. **Actionable Executive & Ops Views:** Visualized forecasted chemical and battery replacement timelines directly in Power BI, enabling maintenance planners to prioritize upcoming servicing schedules at a glance.
+
+## Impact: Before vs. After
+
+| Dimension | Before | After |
+| --- | --- | --- |
+| **Maintenance Planning** | Reactive replacement or fixed manual checklists | Proactive servicing schedules driven by historical usage patterns |
+| **Model Accessibility** | Isolated analysis requiring manual script runs | Automated Python batch pipeline writing directly to SQL |
+| **Team Visibility** | Separate logs disconnected from BI reporting | Integrated directly into Power BI alongside daily operational dashboards |
+
+## Key Takeaways
+
+A predictive model only creates operational value when its outputs land where decision-makers already work. Writing Python ML forecasts back to SQL and surfacing them inside Power BI bridged the gap between data science experimentation and day-to-day healthcare operations.

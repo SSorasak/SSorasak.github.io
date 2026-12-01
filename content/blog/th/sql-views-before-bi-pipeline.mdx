@@ -1,0 +1,79 @@
+---
+title: "ทำไมการวาง Business Logic ไว้ใน SQL Views ถึงช่วยให้ Power BI เร็วและดูแลง่ายขึ้นมาก"
+slug: "sql-views-before-bi-pipeline"
+summary: "แนวทางปฏิบัติในการใช้ SQL Views และ Stored Procedures เป็นชั้นเตรียมข้อมูลก่อนเข้า Power BI ช่วยลดปัญหา Refresh ล่ม ลดสูตรซ้ำซ้อน และทำให้โครงสร้างข้อมูลรองรับการขยายตัวในระยะยาว"
+publishedAt: "2026-06-22"
+updatedAt: "2026-06-22"
+tags:
+  - SQL
+  - SQL Server
+  - MySQL
+  - Data Engineering
+  - Power BI
+coverImage: ""
+draft: false
+---
+
+ปัญหาที่พบบ่อยมากในทีมข้อมูลที่เริ่มขยายขนาด คือการต่อ Power BI ตรงเข้ากับตารางดิบ (Raw Operational Tables) ใน MySQL หรือ SQL Server แล้วเขียนขั้นตอนแปลงข้อมูลยาวเหยียดไว้ใน Power Query วิธีนี้อาจดูเร็วในรายงานชิ้นแรก แต่เมื่อมี Dashboard มากขึ้นและโครงสร้างฐานข้อมูลเริ่มเปลี่ยนแปลง ปัญหาจะตามมาทันที
+
+การคั่นกลางด้วย **SQL Views และ Stored Procedures** เป็นชั้นเตรียมข้อมูลก่อนเข้า Power BI คือแนวทางที่ช่วยแก้ปัญหานี้ได้อย่างยั่งยืน
+
+## จะเกิดอะไรขึ้นเมื่อ Business Logic อยู่ในไฟล์ `.pbix` ทั้งหมด?
+
+1. **นิยามข้อมูลซ้ำซ้อนและไม่ตรงกัน:** เมื่อมี 3–4 Dashboard ที่ต้องกรองรายการยกเลิกหรือข้อมูลทดสอบแยกกันเอง ไม่ช้าก็เร็วจะมีสักรายงานที่ตัวเลขไม่ตรงกับรายงานอื่น
+2. **Query Folding พังและโหลดช้า:** การใส่ขั้นตอน Transform ใน Power Query ผิดลำดับทำให้ระบบไม่สามารถส่งเงื่อนไขกลับไปประมวลผลที่ฐานข้อมูลได้ Power BI จึงต้องดึงข้อมูลดิบทั้งตารางผ่าน On-premises Data Gateway
+3. **แก้โครงสร้างฐานข้อมูลทีเดียวพังหลายไฟล์:** แค่เปลี่ยนชื่อคอลัมน์ในฐานข้อมูลต้นทางเพียงคอลัมน์เดียว คุณอาจต้องไล่เปิดและแก้ไฟล์ `.pbix` นับสิบไฟล์
+
+## รูปแบบ SQL Analytical Layer ที่ใช้งานได้จริง
+
+แทนที่จะดึงตารางดิบเข้า Power BI โดยตรง ให้สร้าง View เฉพาะสำหรับงาน BI (เช่น ตั้งชื่อขึ้นต้นด้วย `vw_bi_`) เพื่อจัดรูปข้อมูลให้เป็น Fact และ Dimension ที่สะอาดพร้อมใช้
+
+```sql
+-- ตัวอย่าง: แยก Business Rules มาไว้ใน SQL View ก่อนส่งเข้า Power BI
+CREATE OR ALTER VIEW dbo.vw_bi_equipment_operations AS
+SELECT
+    o.operation_id,
+    CAST(o.event_timestamp AS DATE) AS event_date,
+    o.equipment_id,
+    e.equipment_category,
+    o.department_code,
+    o.cycle_duration_minutes,
+    CASE
+        WHEN o.status_code = 'COMPLETED' AND o.cycle_duration_minutes <= e.sla_minutes
+        THEN 1 ELSE 0
+    END AS is_on_time
+FROM dbo.raw_equipment_operations AS o
+INNER JOIN dbo.dim_equipment AS e
+    ON o.equipment_id = e.equipment_id
+WHERE o.is_test_record = 0
+  AND o.status_code <> 'VOID';
+```
+
+### ข้อดีที่เห็นผลทันที
+
+- **ใช้มาตรฐานเดียวร่วมกันได้ทุกระบบ:** ไม่ว่าจะเป็น Power BI, การ Export Excel หรือสคริปต์ Python ML ที่ดึงข้อมูลจาก `vw_bi_equipment_operations` จะได้เงื่อนไข `is_on_time` และการตัดข้อมูลทดสอบแบบเดียวกัน 100%
+- **Refresh ผ่าน Data Gateway เร็วและเสถียรขึ้น:** งาน Join, Filter และ Cast ชนิดข้อมูลถูกประมวลผลด้วย Index และ Query Optimizer ของฐานข้อมูลโดยตรง ทำให้ข้อมูลที่วิ่งผ่าน Gateway มีขนาดเล็กและพร้อมใช้งาน
+- **เป็นกันชนเมื่อฐานข้อมูลต้นทางเปลี่ยน (Schema Insulation):** หากตารางต้นทางเปลี่ยนชื่อคอลัมน์ เราแก้แค่ใน SQL View จุดเดียว โดยไม่ต้องรื้อไฟล์ Power BI หลายไฟล์
+
+## เมื่อไรควรขยับจาก View เป็น Stored Procedure + Summary Table?
+
+SQL View เหมาะมากกับข้อมูลขนาดกลางและเงื่อนไขที่ต้องการเห็นผลทันที แต่เมื่อข้อมูลเริ่มมีหลายล้านแถวหรือมีการคำนวณย้อนหลังที่ซับซ้อน (เช่น การคำนวณรอบการใช้งานสะสมสำหรับ Predictive Maintenance) การใช้ **Stored Procedure** รันตามรอบเวลาเพื่อสรุปผลลงตาราง Reporting ที่มี Index จะช่วยให้ Power BI Refresh ได้เร็วขึ้นอย่างชัดเจน
+
+```text
+ตารางข้อมูลดิบ (Raw Operational Tables)
+        │
+        ▼  (SQL Views / Scheduled Stored Procedures)
+ชั้นเตรียมข้อมูลกลาง (vw_bi_* / rpt_*)
+        │
+        ▼  (Power BI On-premises Data Gateway)
+Power BI Star Schema & Executive Dashboards
+```
+
+## เช็กลิสต์ก่อนเชื่อมต่อข้อมูลเข้า Power BI
+
+1. หลีกเลี่ยงการต่อ Production Dashboard เข้ากับตารางดิบโดยตรง
+2. ระบุชื่อคอลัมน์ใน SQL View ให้ชัดเจนเสมอ (ไม่ใช้ `SELECT *`)
+3. ผลักเงื่อนไขการกรองข้อมูลทดสอบและรายการยกเลิกไปไว้ใน SQL
+4. เก็บขั้นตอนใน Power Query ให้สั้นที่สุด เน้นแค่การเลือก View และตรวจชนิดข้อมูล
+
+เมื่อคุณใช้ SQL เป็นชั้นสัญญากลางของข้อมูล Power BI จะเปลี่ยนจากไฟล์รายงานที่เปราะบาง กลายเป็นระบบ BI ที่ขยายต่อและดูแลรักษาได้ง่ายในระยะยาวครับ

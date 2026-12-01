@@ -1,0 +1,204 @@
+'use client';
+
+import { useState } from 'react';
+import { Award, ExternalLink } from 'lucide-react';
+import type { Certification, CertificationCategory } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
+
+const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
+  'All',
+  'Professional',
+  'Google Cloud',
+  'CMU Data & AI',
+  'CMU Professional',
+] as const;
+
+interface CertificationsSectionProps {
+  certifications: Certification[];
+  locale: Locale;
+  featuredLabel: string;
+  allLabel: string;
+  filterAllLabel: string;
+  verifyLabel: string;
+}
+
+// ส่วนแสดงใบรับรองทั้งหมด 41 รายการ แบ่งเป็น Featured ด้านบน และตัวกรองตามหมวดหมู่ด้านล่างพร้อมลิงก์ตรวจสอบจริง
+export function CertificationsSection({
+  certifications,
+  locale,
+  featuredLabel,
+  allLabel,
+  filterAllLabel,
+  verifyLabel,
+}: CertificationsSectionProps) {
+  const [activeCategory, setActiveCategory] = useState<
+    'All' | CertificationCategory
+  >('All');
+
+  const featuredCerts = certifications.filter((c) => c.featured);
+  const filteredCerts =
+    activeCategory === 'All'
+      ? certifications
+      : certifications.filter((c) => c.category === activeCategory);
+
+  const getCount = (cat: 'All' | CertificationCategory) =>
+    cat === 'All'
+      ? certifications.length
+      : certifications.filter((c) => c.category === cat).length;
+
+  const formatPeriod = (cert: Certification) => {
+    const monthStr = locale === 'th' ? cert.monthTh || cert.month : cert.month;
+    return monthStr ? `${monthStr} ${cert.year}` : String(cert.year);
+  };
+
+  return (
+    <div className="space-y-10">
+      {/* ส่วนที่ 1: Featured Certifications */}
+      <div>
+        <div className="mb-4 flex items-center gap-2">
+          <span
+            className="inline-block h-2 w-2 rounded-full bg-crimsonAccent"
+            aria-hidden="true"
+          />
+          <h3 className="text-base font-semibold text-ink">
+            {featuredLabel}{' '}
+            <span className="font-mono text-xs font-normal text-ink-muted tabular-nums">
+              ({featuredCerts.length})
+            </span>
+          </h3>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredCerts.map((cert) => (
+            <div
+              key={cert.id}
+              className="print-avoid-break flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-card p-4 transition-colors hover:border-primary/40"
+            >
+              <div>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 rounded bg-emeraldAccent/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emeraldAccent">
+                    <Award className="h-3 w-3" aria-hidden="true" />
+                    {cert.category}
+                  </span>
+                  <span className="font-mono text-xs text-ink-muted tabular-nums">
+                    {formatPeriod(cert)}
+                  </span>
+                </div>
+                <h4 className="text-sm font-semibold leading-snug text-ink">
+                  {cert.title}
+                </h4>
+                <p className="mt-1 text-xs text-ink-muted">{cert.issuer}</p>
+              </div>
+
+              {cert.url && (
+                <div className="no-print mt-3 border-t border-border-subtle pt-2.5">
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary-hover"
+                  >
+                    <span>{verifyLabel}</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ส่วนที่ 2: All 41 Certifications พร้อม Category Filter Tabs */}
+      <div>
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-base font-semibold text-ink">
+            {allLabel}{' '}
+            <span className="font-mono text-xs font-normal text-ink-muted tabular-nums">
+              ({certifications.length})
+            </span>
+          </h3>
+
+          <div
+            role="tablist"
+            aria-label="Certification categories"
+            className="no-print flex flex-wrap gap-1.5"
+          >
+            {CERT_CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat;
+              const label = cat === 'All' ? filterAllLabel : cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    isActive
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border-subtle bg-surface-card text-ink-muted hover:border-primary/40 hover:text-ink'
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span
+                    className={`rounded px-1 font-mono text-[11px] tabular-nums ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-surface text-ink-muted'
+                    }`}
+                  >
+                    {getCount(cat)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface-card">
+          {filteredCerts.map((cert) => (
+            <div
+              key={cert.id}
+              className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-ink">
+                    {cert.title}
+                  </span>
+                  {cert.featured && (
+                    <span
+                      className="inline-block h-1.5 w-1.5 rounded-full bg-crimsonAccent"
+                      title="Featured"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                  <span>{cert.issuer}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono text-[11px]">{cert.category}</span>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-4">
+                <span className="font-mono text-xs text-ink-muted tabular-nums">
+                  {formatPeriod(cert)}
+                </span>
+                {cert.url && (
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-print inline-flex items-center gap-1 rounded-md border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:text-primary-hover"
+                  >
+                    <span>{verifyLabel}</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

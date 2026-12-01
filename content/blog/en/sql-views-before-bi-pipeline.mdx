@@ -1,0 +1,80 @@
+---
+title: "Why Putting Business Logic in SQL Views Makes Power BI Faster and Easier to Maintain"
+slug: "sql-views-before-bi-pipeline"
+summary: "A practical guide to structuring SQL Views and Stored Procedures as a semantic prep layer before Power BI—reducing refresh failures, eliminating duplicate logic, and keeping datasets fast."
+publishedAt: "2026-06-22"
+updatedAt: "2026-06-22"
+tags:
+  - SQL
+  - SQL Server
+  - MySQL
+  - Data Engineering
+  - Power BI
+coverImage: ""
+draft: false
+---
+
+A common anti-pattern in growing BI teams is pointing Power BI directly at raw operational tables in MySQL or SQL Server, then stacking dozens of Power Query steps on top. It works for the first report—until you have five dashboards sharing the same operational database and a schema column changes.
+
+Putting a clean **SQL Views & Stored Procedures layer** between your operational database and Power BI solves this cleanly.
+
+## What Happens When Logic Lives Only Inside `.pbix` Files?
+
+When transformations and business rules live exclusively inside Power Query:
+1. **Duplicated definitions:** If three dashboards filter out canceled or test records separately, one report inevitably drifts out of sync.
+2. **Broken Query Folding:** Adding complex M transformations in the wrong order breaks query folding, forcing Power BI to pull entire raw tables over the On-premises Data Gateway before filtering.
+3. **Painful schema changes:** Renaming a single column in the source database breaks every `.pbix` file that references it directly.
+
+## The SQL Analytical Layer Pattern
+
+Instead of connecting Power BI directly to raw transactional tables, expose dedicated analytical views (for example, prefixed with `vw_bi_`) that represent clean Fact and Dimension tables.
+
+```sql
+-- Example: Clean analytical view separating business rules from Power BI
+CREATE OR ALTER VIEW dbo.vw_bi_equipment_operations AS
+SELECT
+    o.operation_id,
+    CAST(o.event_timestamp AS DATE) AS event_date,
+    o.equipment_id,
+    e.equipment_category,
+    o.department_code,
+    o.cycle_duration_minutes,
+    CASE
+        WHEN o.status_code = 'COMPLETED' AND o.cycle_duration_minutes <= e.sla_minutes
+        THEN 1 ELSE 0
+    END AS is_on_time
+FROM dbo.raw_equipment_operations AS o
+INNER JOIN dbo.dim_equipment AS e
+    ON o.equipment_id = e.equipment_id
+WHERE o.is_test_record = 0
+  AND o.status_code <> 'VOID';
+```
+
+### Why This Pattern Pays Off Immediately
+
+- **Single source of truth across dashboards:** Every Power BI report, ad-hoc Excel export, or Python ML script querying `vw_bi_equipment_operations` inherits the exact same `is_on_time` rule and test-record exclusion.
+- **Faster gateway refreshes:** Filtering, joining, and casting happen inside SQL Server or MySQL—where indexes and query optimizers are built for heavy workloads—so only compact, analysis-ready rows travel through the Data Gateway.
+- **Schema insulation:** If an upstream table name or column changes, you update the SQL View once instead of opening and republishing ten separate `.pbix` files.
+
+## When to Use a Stored Procedure + Summary Table
+
+SQL Views are ideal for moderate data volumes and live definitions. However, when a view aggregates millions of rows or combines heavy historical calculations (such as rolling usage windows for predictive maintenance), materialize the output on a schedule using a **Stored Procedure** writing into an indexed reporting table.
+
+```text
+Raw Operational Tables
+        │
+        ▼  (Indexed Views / Scheduled Stored Procedures)
+Analytical SQL Layer (vw_bi_* / rpt_*)
+        │
+        ▼  (Power BI On-premises Data Gateway)
+Power BI Star Schema & Executive Dashboards
+```
+
+## Practical Checklist Before Connecting Power BI
+
+1. Never point production dashboards directly at raw transactional tables.
+2. Expose explicit column lists in SQL Views (avoid `SELECT *` so schema changes never silently break Power BI).
+3. Push row exclusions (test data, voided records, soft deletes) into SQL.
+4. Keep Power Query steps minimal—ideally just selecting the view and verifying data types.
+
+Treating SQL as your shared analytical contract turns Power BI from a collection of fragile files into a scalable, maintainable BI platform.

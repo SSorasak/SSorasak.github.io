@@ -1,0 +1,70 @@
+---
+title: "Lessons from Building 25+ Executive Power BI Dashboards in Production"
+slug: "designing-executive-power-bi-dashboards"
+summary: "Practical architectural and UX lessons learned from delivering 25+ Power BI dashboards for hospital, hotel, and internal executives—covering single source of truth, DAX vs. SQL separation, and reliable scheduled refreshes."
+publishedAt: "2026-06-15"
+updatedAt: "2026-06-15"
+tags:
+  - Power BI
+  - Business Intelligence
+  - DAX
+  - Data Modeling
+  - Executive Dashboards
+coverImage: ""
+draft: false
+---
+
+When you build your first Power BI dashboard, it is tempting to focus on custom visuals, color gradients, and clever DAX tricks. After building and maintaining **25+ production dashboards** used by 5–10 executives and managers per meeting, I learned that the dashboards leaders actually trust and open every week succeed because of four unglamorous fundamentals.
+
+## 1. Replace Scattered Files with One Clear Meeting Flow
+
+Before most BI projects begin, operational teams live in a maze of exported Excel sheets and PDF summaries. Simply replicating an Excel spreadsheet inside Power BI does not solve the problem.
+
+Instead, design every executive page around a **top-down decision flow**:
+- **Top row (KPI Cards):** 4–5 headline numbers with clear comparison periods (MoM, YoY, or vs. target).
+- **Middle section (Trends & Exceptions):** Line or bar charts that highlight anomalies, bottlenecks, or shifts over time.
+- **Bottom / Drill-through layer (Operational Detail):** Filtered tables that let managers inspect specific items when a headline KPI looks unusual.
+
+If an executive can answer *"Are we on track, and where should I look next?"* within 10 seconds, the dashboard will get used in every meeting.
+
+## 2. Separate SQL Preparation from DAX Calculation
+
+One of the fastest ways to make a Power BI report slow and fragile is stuffing complex multi-table joins and business-rule filters into Power Query or nested DAX iterators.
+
+A cleaner boundary scales much better:
+- **SQL Views / Stored Procedures:** Handle joins, deduplication, status standardization, and row-level business filters.
+- **Power BI Star Schema + DAX:** Handle dynamic aggregations, time intelligence, and interactive slicer ratios.
+
+```dax
+// Clean DAX measure built on top of a well-modeled star schema
+OnTime Completion Rate =
+VAR CompletedOnTime =
+    CALCULATE(
+        COUNTROWS(FactOperations),
+        FactOperations[IsOnTime] = 1
+    )
+VAR TotalCompleted =
+    COUNTROWS(FactOperations)
+RETURN
+    DIVIDE(CompletedOnTime, TotalCompleted, 0)
+```
+
+When the underlying table is already shaped cleanly in SQL, your DAX measures stay short, readable, and easy to audit.
+
+## 3. Treat Scheduled Refresh as a First-Class Feature
+
+A beautiful dashboard with stale data loses executive trust immediately. In on-premises environments (MySQL or SQL Server), reliability comes from engineering the refresh pipeline carefully:
+- Install and monitor the **Power BI On-premises Data Gateway** on a stable host.
+- Stagger refresh schedules so heavy SQL views do not collide during peak operational hours.
+- Use **Power Automate** for controlled refresh triggers and automated Excel exports when stakeholders still need tabular attachments for downstream workflows.
+
+## 4. Design for Maintenance, Not Just Launch Day
+
+Once you maintain 20+ dashboards across different departments and client organizations, consistency saves hours every month:
+- Keep a **shared date dimension** and consistent naming conventions for measures.
+- Document metric definitions alongside the SQL view so nobody debates why two reports show different numbers.
+- Avoid unnecessary custom visuals that break or slow down on updates.
+
+## Summary
+
+Great executive BI is quiet, fast, and dependable. Focus on a clear top-down layout, push heavy data shaping upstream into SQL, keep DAX focused on dynamic ratios, and automate your refresh pipeline so leadership always walks into meetings with numbers they can trust.

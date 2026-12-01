@@ -1,0 +1,315 @@
+{
+  "name": "สรศักดิ์ ทรายอินทร์",
+  "nativeName": "Sorasak Sai-in",
+  "role": "Data Analyst · BI Developer · Data Engineering & ML",
+  "tagline": "สาย Hybrid สถิติ + วิทยาการคอมพิวเตอร์ ที่เปลี่ยนข้อมูลซับซ้อนด้าน Healthcare และธุรกิจให้กลายเป็น Dashboard สำหรับผู้บริหาร, SQL Pipeline อัตโนมัติ และโมเดลทำนายผลที่ใช้งานได้จริง",
+  "location": "จังหวัดแพร่, ประเทศไทย",
+  "availabilityBadge": "เปิดรับงานประจำ & ฟรีแลนซ์",
+  "avatar": "/images/profile.jpg",
+  "hero": {
+    "greeting": "สวัสดีครับ ผมสรศักดิ์ ทรายอินทร์",
+    "headline": "เปลี่ยนข้อมูลซับซ้อนให้ชัดเจน พร้อมใช้ตัดสินใจและทำงานอัตโนมัติ",
+    "subheadline": "Data Analyst & Power BI Developer ประสบการณ์ 2 ปีในสาย Healthcare Tech จบวิทยาศาสตรบัณฑิต สาขาสถิติ (วิชาโทวิทยาการคอมพิวเตอร์) ม.เชียงใหม่ พร้อมผลงานวิจัยตีพิมพ์ระดับวารสาร เชี่ยวชาญการสร้าง BI Dashboard, SQL Pipeline และโมเดล Python ML",
+    "primaryCta": "ดูผลงานและ Case Study",
+    "secondaryCta": "ติดต่อร่วมงาน"
+  },
+  "highlights": [
+    {
+      "value": "25+",
+      "label": "Production Dashboards",
+      "detail": "Client Dashboard สำหรับโรงพยาบาล/โรงแรม ~20 ชุด และ Internal BI ภายใน ~5 ชุด"
+    },
+    {
+      "value": "2+ ปี",
+      "label": "ประสบการณ์ Healthcare Tech",
+      "detail": "ระบบติดตามเครื่องมือแพทย์, หน่วยจ่ายกลาง (CSSD) และการบริหารจัดการผ้าลินิน"
+    },
+    {
+      "value": "1",
+      "label": "งานวิจัยตีพิมพ์ในวารสาร",
+      "detail": "วารสารสุขภาพจิตแห่งประเทศไทย ปีที่ 32 ฉบับที่ 3 (2567) ข้อมูลคลินิก 8 จังหวัด"
+    },
+    {
+      "value": "41",
+      "label": "ใบรับรองที่ตรวจสอบได้จริง",
+      "detail": "Google Data Analytics, BI, Python Automation, BigQuery ML, MongoDB และ ม.เชียงใหม่"
+    }
+  ],
+  "about": {
+    "summary": [
+      "ผมเป็น Data Analyst และ Power BI Developer ที่ผสานพื้นฐานเชิงลึกด้านสถิติ (วท.บ. สถิติ เกียรตินิยมอันดับ 2 เกรดเฉลี่ย 3.44) เข้ากับทักษะด้านวิทยาการคอมพิวเตอร์และวิศวกรรมข้อมูลจากมหาวิทยาลัยเชียงใหม่",
+      "ตลอด 2 ปีที่ผ่านมาในตำแหน่ง Data Analyst & Power BI Developer ที่บริษัท Pose Intelligence Co., Ltd. ผมได้ออกแบบและส่งมอบ Power BI Dashboard ใช้งานจริงกว่า 25 ชุด วางระบบดึงข้อมูลอัตโนมัติจากฐานข้อมูล On-premises และพัฒนาโมเดล Python Predictive Maintenance เพื่อช่วยเปลี่ยนไฟล์ Excel/PDF ที่กระจัดกระจายให้กลายเป็นระบบข้อมูลที่ผู้บริหารใช้ตัดสินใจได้ทันที"
+    ],
+    "valuePropositions": [
+      {
+        "title": "Statistics + CS Hybrid",
+        "description": "ผสานความแม่นยำทางสถิติ (Regression, Generalized Linear Models, Multivariate) เข้ากับทักษะวิศวกรรมข้อมูล (SQL Views, Stored Procedures, ETL และ Data Gateway) ในคนเดียว"
+      },
+      {
+        "title": "ประสบการณ์ตรงในสาย Healthcare Tech",
+        "description": "เข้าใจบริบทข้อมูลโรงพยาบาลและอุปกรณ์การแพทย์ตลอด 2 ปี ทั้งการติดตามเครื่องมือแพทย์ กระบวนการฆ่าเชื้อ (CSSD) และข้อมูลปฏิบัติการของลูกค้าองค์กร"
+      },
+      {
+        "title": "ดูแลครบวงจรตั้งแต่ SQL ถึง Executive BI",
+        "description": "รับผิดชอบได้ตั้งแต่การออกแบบโครงสร้าง SQL, ติดตั้ง Power BI On-premises Data Gateway, ตั้งค่า Scheduled Refresh ด้วย Power Automate ไปจนถึงการออกแบบ DAX และหน้าตา Dashboard"
+      },
+      {
+        "title": "มาตรฐานการวิเคราะห์ระดับงานวิจัย",
+        "description": "มีประสบการณ์วิเคราะห์ข้อมูลคลินิก 8 จังหวัดด้วยภาษา R จนได้รับการตีพิมพ์ในวารสารวิชาการ พร้อมการเรียนรู้อย่างต่อเนื่องกว่า 41 ใบรับรองด้าน Cloud AI, BigQuery ML และ Python"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Data Analyst & Power BI Developer",
+      "company": "Pose Intelligence Co., Ltd.",
+      "period": "มิ.ย. 2024 – มิ.ย. 2026",
+      "duration": "2 ปี",
+      "industry": "Healthcare Technology / ระบบบริหารจัดการเครื่องมือแพทย์",
+      "location": "ประเทศไทย",
+      "summary": "รับผิดชอบการพัฒนา Power BI Dashboard, การเตรียมข้อมูลด้วย SQL, ระบบอัปเดตข้อมูลอัตโนมัติ และโมเดลทำนายการบำรุงรักษาอุปกรณ์สำหรับกลุ่มโรงพยาบาลและโรงแรม (ไม่เปิดเผยชื่อลูกค้าตามข้อตกลง NDA)",
+      "highlights": [
+        "ออกแบบและพัฒนา Power BI Dashboard ใช้งานจริงกว่า 25 ชุด แบ่งเป็น Client Dashboard ~20 ชุด สำหรับโรงพยาบาลและโรงแรม (ติดตามเครื่องมือแพทย์, หน่วยจ่ายกลาง CSSD และผ้าลินิน) และ Internal Dashboard ~5 ชุด สำหรับฝ่ายขาย ราคา จัดซื้อ และการผลิต",
+        "รองรับผู้ใช้งานระดับผู้บริหารและผู้จัดการประมาณ 5–10 คนต่อ Dashboard ช่วยเปลี่ยนการทำงานเดิมที่ข้อมูลกระจายอยู่ในไฟล์ Excel และ PDF ให้รวมอยู่ในมุมมองเดียวที่เปิดดูได้ทันทีในการประชุม",
+        "พัฒนา Python Predictive Maintenance Model สำหรับทำนายรอบเวลาการดูแลอุปกรณ์ เช่น การเปลี่ยนน้ำยาและแบตเตอรี่ โดยบันทึกผลลัพธ์ลงฐานข้อมูล MySQL/SQL Server เพื่อแสดงผลบน Power BI",
+        "เขียน SQL Views และ Stored Procedures บน MySQL และ SQL Server เพื่อรวมข้อมูลจากหลายแหล่งให้พร้อมใช้งานและดูแลรักษาง่าย",
+        "ติดตั้งและตั้งค่า Power BI On-premises Data Gateway ร่วมกับ Power Automate เพื่อทำ Scheduled Data Refresh และรันสคริปต์ Python อัตโนมัติ"
+      ],
+      "tools": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SQL Server",
+        "MySQL",
+        "Python",
+        "Power Automate",
+        "On-premises Data Gateway",
+        "Excel"
+      ]
+    },
+    {
+      "role": "นักศึกษาฝึกงานผู้ช่วยวิจัย (Research Assistant Intern)",
+      "company": "สถาบันพัฒนาการเด็กราชนครินทร์ (RICD) เชียงใหม่",
+      "period": "เม.ย. 2023 – ต.ค. 2023",
+      "duration": "7 เดือน",
+      "industry": "สาธารณสุข / วิจัยพัฒนาการเด็ก",
+      "location": "เชียงใหม่, ประเทศไทย",
+      "summary": "วางแผนการเก็บข้อมูล ทำความสะอาดข้อมูลคลินิก และวิเคราะห์ทางสถิติในโครงการติดตามการกระตุ้นพัฒนาการเด็กด้วยเครื่องมือ TEDA4I ในเขตสุขภาพที่ 1",
+      "highlights": [
+        "ออกแบบแผนการรวบรวมและทำความสะอาดข้อมูลคลินิกจาก 8 จังหวัดในเขตสุขภาพที่ 1",
+        "วิเคราะห์ความสัมพันธ์ของปัจจัยต่าง ๆ ด้วยภาษา R โดยใช้สถิติ Chi-square และ Logistic Regression",
+        "มีส่วนร่วมในงานวิจัยที่ได้รับการตีพิมพ์ในวารสารสุขภาพจิตแห่งประเทศไทย (Journal of Mental Health of Thailand) ปีที่ 32 ฉบับที่ 3 ปี 2024"
+      ],
+      "tools": [
+        "R",
+        "Chi-square Test",
+        "Logistic Regression",
+        "Clinical Data Cleaning",
+        "Statistical Research"
+      ]
+    },
+    {
+      "role": "ผู้ช่วยสอนและเจ้าหน้าที่สารสนเทศ (Teaching Assistant & IT Staff)",
+      "company": "คณะวิทยาศาสตร์ มหาวิทยาลัยเชียงใหม่",
+      "period": "ส.ค. 2020 – มี.ค. 2023",
+      "duration": "2 ปี 7 เดือน",
+      "industry": "อุดมศึกษา / วิชาการ",
+      "location": "เชียงใหม่, ประเทศไทย",
+      "summary": "ปฏิบัติงานควบคู่ 3 บทบาท ทั้งผู้ช่วยสอนภาควิชาสถิติ ผู้ช่วยสอนภาควิชาวิทยาการคอมพิวเตอร์ และเจ้าหน้าที่ดูแลอุปกรณ์ IT ของคณะ",
+      "highlights": [
+        "ผู้ช่วยสอนภาควิชาสถิติ: ตรวจงานนักศึกษาระดับปริญญาตรี จัดเตรียมสื่อการสอน รวบรวมและวิเคราะห์ข้อมูลวิจัย พร้อมจัดทำสไลด์นำเสนอผลการศึกษา",
+        "ผู้ช่วยสอนภาควิชาวิทยาการคอมพิวเตอร์: จัดทำสื่อประกอบการสอน เช่น แผนภาพ ER Diagram สำหรับรายวิชาการออกแบบฐานข้อมูล และค้นคว้าข้อมูลเชิงลึกประกอบบทเรียน",
+        "เจ้าหน้าที่ IT คณะวิทยาศาสตร์: ดูแลระบบยืม-คืนอุปกรณ์สารสนเทศ แก้ไขปัญหาเบื้องต้น และสนับสนุนการใช้งานอุปกรณ์ของแต่ละภาควิชา"
+      ],
+      "tools": [
+        "Statistics",
+        "Database Design",
+        "ER Diagrams",
+        "IT Operations",
+        "Data Presentation"
+      ]
+    },
+    {
+      "role": "ผู้ประสานงานนักศึกษา — STATCMU(63)",
+      "company": "ภาควิชาสถิติ มหาวิทยาลัยเชียงใหม่",
+      "period": "พ.ย. 2021 – มี.ค. 2024",
+      "duration": "2 ปี 4 เดือน",
+      "industry": "กิจกรรมนักศึกษาและภาวะผู้นำ",
+      "location": "เชียงใหม่, ประเทศไทย",
+      "summary": "ประสานงานและจัดกิจกรรมส่งเสริมความสัมพันธ์และชุมชนการเรียนรู้ของนักศึกษาภาควิชาสถิติ รหัสนักศึกษา 63",
+      "highlights": [
+        "วางแผนและประสานงานกิจกรรมหลากหลายรูปแบบสำหรับนักศึกษาภาควิชาสถิติ",
+        "เชื่อมโยงการสื่อสารระหว่างคณาจารย์และนักศึกษาในชั้นปีอย่างราบรื่น"
+      ],
+      "tools": [
+        "การประสานงานโครงการ",
+        "การวางแผนกิจกรรม",
+        "การสื่อสารกับผู้มีส่วนได้ส่วนเสีย"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "วิทยาศาสตรบัณฑิต สาขาวิชาสถิติ (B.Sc. Statistics)",
+    "minor": "วิชาโท วิทยาการคอมพิวเตอร์ (Computer Science)",
+    "institution": "มหาวิทยาลัยเชียงใหม่ (Chiang Mai University)",
+    "faculty": "คณะวิทยาศาสตร์",
+    "period": "ก.ค. 2020 – มี.ค. 2024",
+    "gpa": "3.44",
+    "honors": "เกียรตินิยมอันดับ 2 (เทอมสุดท้าย GPA 4.00)",
+    "thesisTitle": "ปัจจัยที่มีความสัมพันธ์ต่อการติดตามเด็กที่ได้รับการคัดกรองพัฒนาการและเป็นเป้าหมายการกระตุ้นพัฒนาการด้วย TEDA4I ในเขตสุขภาพที่ 1 (2564–2565)",
+    "courseworkHighlights": [
+      "Generalized Linear Models (A)",
+      "Statistical Data Processing (A)",
+      "Data Warehousing (A)",
+      "Data Engineering (A)",
+      "Simulation and Modelling (A)",
+      "Applied Linear Algebra (A)",
+      "Regression Analysis (B+)",
+      "Database Management (B+)"
+    ]
+  },
+  "publications": [
+    {
+      "title": "ปัญหา อุปสรรค และแรงจูงใจของผู้ปกครองในการพาเด็กกลุ่มเป้าหมายมากระตุ้นพัฒนาการด้วย TEDA4I ตามนัดหมาย ในช่วงปีงบประมาณ 2564–2565 ในเขตสุขภาพที่ 1",
+      "journal": "วารสารสุขภาพจิตแห่งประเทศไทย (Journal of Mental Health of Thailand)",
+      "volume": "ปีที่ 32 ฉบับที่ 3, 2024",
+      "role": "ผู้ร่วมเขียน (Co-author)",
+      "institution": "สถาบันพัฒนาการเด็กราชนครินทร์ (RICD) เชียงใหม่",
+      "summary": "งานวิจัยติดตามข้อมูลคลินิกครอบคลุม 8 จังหวัดในเขตสุขภาพที่ 1 วิเคราะห์ปัจจัยที่มีผลต่อการพาเด็กมากระตุ้นพัฒนาการตามนัดหมายด้วย Chi-square และ Logistic Regression ในภาษา R"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Business Intelligence & Data Visualization",
+      "level": "เชี่ยวชาญ (Advanced)",
+      "items": [
+        "Power BI (DAX, Power Query)",
+        "Looker (LookML)",
+        "Tableau",
+        "Excel Dashboards & Pivot Tables",
+        "การออกแบบ KPI และ Executive Storytelling"
+      ]
+    },
+    {
+      "category": "Programming & Scripting",
+      "level": "กลาง–สูง (Intermediate–Advanced)",
+      "items": [
+        "SQL",
+        "Python",
+        "R",
+        "Excel VBA",
+        "JavaScript",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "category": "Databases & Data Engineering",
+      "level": "กลาง–สูง (Intermediate–Advanced)",
+      "items": [
+        "SQL Server (Views, Stored Procedures)",
+        "MySQL",
+        "MongoDB",
+        "Data Warehousing",
+        "ETL Pipelines & Data Cleaning",
+        "Database Design & ER Diagrams"
+      ]
+    },
+    {
+      "category": "Cloud & AI / ML",
+      "level": "พื้นฐาน–กลาง (Foundational–Intermediate)",
+      "items": [
+        "Google Cloud Platform",
+        "BigQuery & BigQuery ML",
+        "Predictive Maintenance Modeling",
+        "TensorFlow",
+        "Cloud Vision & Natural Language API"
+      ]
+    },
+    {
+      "category": "Statistical Methods",
+      "level": "เชี่ยวชาญ (Advanced)",
+      "items": [
+        "Hypothesis Testing & Chi-square",
+        "Linear & Logistic Regression",
+        "Generalized Linear Models (GLM)",
+        "Time Series Analysis",
+        "Multivariate & Non-Parametric Statistics",
+        "Experimental Design & Sampling"
+      ]
+    },
+    {
+      "category": "Automation & Reporting Ops",
+      "level": "ระดับกลาง (Intermediate)",
+      "items": [
+        "Power BI On-premises Data Gateway",
+        "Power Automate Scheduled Refresh",
+        "การรันสคริปต์ Python ML อัตโนมัติ",
+        "ระบบ Export รายงาน Excel อัตโนมัติและ Ad-hoc"
+      ]
+    }
+  ],
+  "softSkills": [
+    "การคิดวิเคราะห์และแก้ปัญหาอย่างเป็นระบบ",
+    "การตั้งคำถามให้ตรงประเด็นทางธุรกิจและข้อมูล",
+    "การเล่าเรื่องด้วยข้อมูลและการนำเสนอต่อผู้บริหาร",
+    "ระเบียบวิธีวิจัยและการตัดสินใจบนพื้นฐานข้อมูล",
+    "การทำงานร่วมกับทีมและการฟังอย่างใส่ใจ",
+    "การวางแผนโครงการและความยืดหยุ่นในการปรับตัว"
+  ],
+  "languages": [
+    {
+      "name": "ภาษาไทย (Thai)",
+      "level": "ภาษาแม่ (Native)",
+      "note": "สื่อสาร อ่าน เขียน และนำเสนอรายงานต่อผู้บริหารได้อย่างคล่องแคล่ว"
+    },
+    {
+      "name": "ภาษาอังกฤษ (English)",
+      "level": "พื้นฐาน / อ่านเอกสารเทคนิคได้ (Basic / Technical Reading)",
+      "note": "สามารถอ่านคู่มือเทคนิค Documentation สาย Data/Programming และเขียนอีเมลโดยใช้เครื่องมือช่วยได้"
+    }
+  ],
+  "services": [
+    {
+      "id": "bi-dashboards",
+      "title": "ออกแบบและพัฒนา BI & Executive Dashboards",
+      "description": "เปลี่ยนไฟล์ Excel ที่กระจัดกระจายและข้อมูลจากระบบปฏิบัติการให้กลายเป็น Power BI หรือ Looker Dashboard ที่อ่านง่าย โหลดเร็ว และพร้อมใช้ในการประชุมผู้บริหาร",
+      "deliverables": [
+        "ออกแบบตัวชี้วัด KPI และโครงสร้าง Data Model แบบ Star Schema",
+        "เขียนสูตร DAX และหน้าจอ Drill-through ที่ตอบโจทย์การใช้งานจริง",
+        "จัดวางหน้าตา Dashboard ที่สะอาดตา เหมาะกับการนำเสนอผู้บริหาร"
+      ],
+      "tools": ["Power BI", "DAX", "Power Query", "Looker", "Excel"]
+    },
+    {
+      "id": "sql-pipelines",
+      "title": "วางระบบ SQL & Automated Data Pipelines",
+      "description": "สร้างชั้นเตรียมข้อมูลด้วย SQL ที่ดูแลรักษาง่าย พร้อมตั้งค่าการอัปเดตข้อมูลอัตโนมัติ ลดภาระการดึงไฟล์และคัดลอกข้อมูลด้วยมือ",
+      "deliverables": [
+        "เขียน SQL Views และ Stored Procedures บน MySQL / SQL Server",
+        "ติดตั้งและตั้งค่า Power BI On-premises Data Gateway",
+        "ตั้งเวลาอัปเดตข้อมูลและ Export รายงานอัตโนมัติด้วย Power Automate"
+      ],
+      "tools": ["SQL Server", "MySQL", "Power Automate", "Data Gateway", "BigQuery"]
+    },
+    {
+      "id": "predictive-modeling",
+      "title": "สร้างโมเดลทำนายผลและวิเคราะห์ข้อมูลเชิงสถิติ",
+      "description": "ประยุกต์ใช้สถิติขั้นสูงและ Machine Learning เพื่อทำนายรอบการบำรุงรักษา วิเคราะห์ปัจจัยที่มีผลต่อธุรกิจ หรือวิเคราะห์ข้อมูลงานวิจัยอย่างเป็นระบบ",
+      "deliverables": [
+        "ทำความสะอาดข้อมูล สำรวจข้อมูล และทดสอบสมมติฐานด้วย R / Python",
+        "พัฒนาโมเดล Regression, GLM, Time Series หรือ Predictive Maintenance",
+        "เชื่อมผลลัพธ์การทำนายกลับเข้าฐานข้อมูล SQL และแสดงผลบน Dashboard"
+      ],
+      "tools": ["Python", "R", "BigQuery ML", "Statistical Modeling", "Power BI"]
+    }
+  ],
+  "contact": {
+    "email": "sorasak.works@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sorasak-sai-in",
+    "github": "https://github.com/SSorasak",
+    "location": "จังหวัดแพร่, ประเทศไทย",
+    "lineId": "",
+    "resumePdfUrl": "",
+    "phone": ""
+  }
+}
