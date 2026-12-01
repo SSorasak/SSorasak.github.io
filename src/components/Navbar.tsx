@@ -40,14 +40,23 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-border-subtle bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* โลโก้ชื่อพร้อมจุดสีแดงนำโชค */}
+        {/* โลโก้และชื่อพร้อมจุดสีแดงนำโชค */}
         <Link
           href={`/${locale}/`}
-          className="group flex items-center text-lg font-bold tracking-tight text-ink transition-opacity hover:opacity-90"
+          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink transition-opacity hover:opacity-90"
         >
-          <span>Sorasak</span>
-          <span className="text-crimsonAccent" aria-hidden="true">
-            .
+          <img
+            src="/images/logo.png"
+            alt="Sorasak logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full object-cover ring-1 ring-border-subtle"
+          />
+          <span className="flex items-center">
+            <span>Sorasak</span>
+            <span className="text-crimsonAccent" aria-hidden="true">
+              .
+            </span>
           </span>
         </Link>
 

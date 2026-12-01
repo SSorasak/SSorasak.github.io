@@ -1,7 +1,7 @@
 ---
-title: "Lessons from Building 25+ Executive Power BI Dashboards in Production"
+title: "Lessons from Building Executive Power BI Dashboards in Production"
 slug: "designing-executive-power-bi-dashboards"
-summary: "Practical architectural and UX lessons learned from delivering 25+ Power BI dashboards for hospital, hotel, and internal executives—covering single source of truth, DAX vs. SQL separation, and reliable scheduled refreshes."
+summary: "Practical architectural and UX lessons learned from delivering production Power BI dashboards for hospital, hotel, and internal executives—covering single source of truth, DAX vs. SQL separation, and reliable scheduled refreshes."
 publishedAt: "2026-06-15"
 updatedAt: "2026-06-15"
 tags:
@@ -14,7 +14,7 @@ coverImage: ""
 draft: false
 ---
 
-When you build your first Power BI dashboard, it is tempting to focus on custom visuals, color gradients, and clever DAX tricks. After building and maintaining **25+ production dashboards** used by 5–10 executives and managers per meeting, I learned that the dashboards leaders actually trust and open every week succeed because of four unglamorous fundamentals.
+When you build your first Power BI dashboard, it is tempting to focus on custom visuals, color gradients, and clever DAX tricks. After building and maintaining **production executive dashboards** for leadership and operational managers, I learned that the dashboards leaders actually trust and open every week succeed because of four unglamorous fundamentals.
 
 ## 1. Replace Scattered Files with One Clear Meeting Flow
 
@@ -60,7 +60,7 @@ A beautiful dashboard with stale data loses executive trust immediately. In on-p
 
 ## 4. Design for Maintenance, Not Just Launch Day
 
-Once you maintain 20+ dashboards across different departments and client organizations, consistency saves hours every month:
+Once you maintain multiple dashboards across different departments and client organizations, consistency saves hours every month:
 - Keep a **shared date dimension** and consistent naming conventions for measures.
 - Document metric definitions alongside the SQL view so nobody debates why two reports show different numbers.
 - Avoid unnecessary custom visuals that break or slow down on updates.

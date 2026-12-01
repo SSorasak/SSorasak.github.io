@@ -1,18 +1,19 @@
 ---
-title: "TEDA4I Child Development Follow-up Study (8-Province Clinical Analysis in R)"
+title: "Factor Analysis of Early Child Development Follow-up (TEDA4I) in Health Region 1 (8 Provinces)"
 slug: "teda4i-child-development-research"
-summary: "Cleaned and statistically analyzed multi-province clinical follow-up data across 8 Northern Thailand provinces using R (Chi-square & Logistic Regression), contributing to a peer-reviewed publication in the Journal of Mental Health of Thailand."
+summary: "Collected and analyzed clinical and interview data to identify causes and factors behind missed TEDA4I developmental follow-ups during a cooperative education internship at RICD, culminating in a peer-reviewed publication in the Journal of Mental Health of Thailand (Vol. 32, Issue 3, 2024)."
 date: "2024-09-01"
 period: "Apr 2023 – Oct 2023 (Published 2024)"
-role: "Research Assistant & Co-author"
+role: "Lead Researcher (Co-op Thesis) & Co-author (Journal Article)"
 category: "Research"
 featured: true
 tags:
   - R
-  - Logistic Regression
   - Chi-square Test
+  - Wilcoxon Rank-Sum Test
+  - Mixed-Methods
   - Public Health
-  - Clinical Data Cleaning
+  - HDC Service
   - Peer-Reviewed Research
 coverImage: ""
 githubUrl: ""
@@ -20,67 +21,57 @@ demoUrl: ""
 embedUrl: ""
 embedProvider: ""
 metrics:
-  - label: "Coverage"
-    value: "8 Provinces"
-  - label: "Publication"
+  - label: "Sample Size"
+    value: "1,061 Parents (8 Provinces)"
+  - label: "Journal Publication"
     value: "Vol. 32(3), 2024"
-  - label: "Core Methods"
-    value: "Chi-square & Logistic"
+  - label: "Statistical Methods"
+    value: "Chi-square & Wilcoxon"
 ---
 
-## Research Background & Objective
+## Research Project Overview
 
-Early developmental screening and timely stimulation are critical for children identified with potential developmental delays. Under the **Rajanagarindra Institute of Child Development (RICD)** in Chiang Mai, this public health study investigated the factors associated with parental follow-up compliance for children screened and targeted for developmental stimulation using the **TEDA4I** protocol across **Health Region 1** (fiscal years 2021–2022).
+- **Project:** Factors and Barriers in Early Child Development Follow-up (TEDA4I) in Health Region 1
+- **Institutions:** Rajanagarindra Institute of Child Development (RICD), Department of Mental Health, and Department of Statistics, Faculty of Science, Chiang Mai University
+- **Dataset:** Health Data Center (**HDC Service**) records combined with parent interviews covering **1,061 respondents** across **8 Northern Thailand provinces** (Chiang Mai, Chiang Rai, Lamphun, Lampang, Phrae, Nan, Phayao, and Mae Hong Son) during fiscal years 2021–2022
 
-This work also formed the foundation of my B.Sc. Statistics undergraduate thesis at Chiang Mai University and was co-authored and published in the peer-reviewed **Journal of Mental Health of Thailand, Vol. 32(3), 2024**:
-> *"Barriers, Facilitators, and Motivation of Parents in Bringing Target Children for Developmental Stimulation Using TEDA4I During Fiscal Year 2021–2022 in Health Region 1"*
+This project consists of **two connected outputs** bridging my cooperative education research into a peer-reviewed national journal publication.
 
-## Analytical Workflow
+---
 
-Working with real-world clinical and public health records across 8 provinces required careful data governance, consistent coding, and transparent statistical methodology.
+## Output 1: Cooperative Education Research Report (Lead Author)
 
-```text
-+-----------------------------------+
-|  Multi-Province Clinical Records  |
-|  (8 Provinces, Health Region 1)   |
-+-----------------+-----------------+
-                  |
-                  v
-+-----------------------------------+
-|  Data Collection & Cleaning (R)   |
-|  - Schema Standardization         |
-|  - Missing-Value & Outlier Audit  |
-|  - Categorical Coding Validation  |
-+-----------------+-----------------+
-                  |
-                  v
-+-----------------------------------+
-|  Statistical Modeling (R)         |
-|  - Descriptive Cohort Profiling   |
-|  - Bivariate Chi-square Tests     |
-|  - Multivariable Logistic Model   |
-+-----------------+-----------------+
-                  |
-                  v
-+-----------------------------------+
-|  Peer-Reviewed Evidence           |
-|  - Odds Ratios & 95% CI Reporting |
-|  - Published in JMHT Vol. 32(3)   |
-+-----------------------------------+
-```
+- **Title:** *Factors Associated with Follow-up of Children Screened for Developmental Delay and Targeted for Developmental Stimulation Using TEDA4I in Health Region 1 (Fiscal Years 2021–2022)*
+- **Role:** Lead Researcher & Author (Cooperative Education Report, Department of Statistics, Faculty of Science, Chiang Mai University, 2023)
+- **Methodology:** Audited data completeness, structured categorical variables, and analyzed associations between child follow-up status (**52% followed up vs. 48% lost to follow-up**) across **27 variables** using descriptive statistics and **Chi-square tests** at a **0.05** significance level.
 
-### Statistical Methodology
+### Key Findings (Output 1)
+- Identified **6 statistically significant factors** associated with follow-up compliance:
+  1. Most recent developmental screening result
+  2. Seeking developmental stimulation at other facilities
+  3. Average monthly childcare expenses
+  4. Travel distance to the service facility
+  5. Follow-up contact from healthcare staff
+  6. Parents' overall perception of their child's development
+- **Recommendations:** Proposed an online/mobile follow-up system and inter-agency data exchange to reduce travel burden and household costs.
 
-1. **Multi-Center Data Preparation:** Assisted in designing the structured data collection plan and consolidating clinical datasets from 8 provinces into an analysis-ready format in R.
-2. **Bivariate Screening (Chi-square Tests):** Evaluated associations between demographic, caregiver, and healthcare-access variables against follow-up attendance outcomes to identify candidate predictors.
-3. **Multivariable Modeling (Logistic Regression):** Fitted Logistic Regression models in R to quantify independent predictors (barriers, facilitators, and motivational factors) while controlling for confounding variables, reporting interpretable Odds Ratios and confidence intervals for public health practitioners.
+---
 
-## Outcomes & Impact
+## Output 2: Peer-Reviewed Journal Publication (Co-author)
 
-- **8-Province Evidence Base:** Delivered a clean, reproducible analytical dataset covering Health Region 1 in Northern Thailand.
-- **Peer-Reviewed Publication (2024):** Findings were published in the *Journal of Mental Health of Thailand* (Vol. 32, Issue 3, 2024), providing actionable insights for public health teams to improve follow-up care rates for children with developmental delays.
-- **Academic Excellence:** Served as the basis of my undergraduate Statistics thesis at Chiang Mai University (graduated with Second-Class Honors, GPA 3.44, Final Semester GPA 4.00).
+- **Article Title:** *Barriers, Facilitators, and Motivation of Parents in Bringing Target Children for Developmental Stimulation Using TEDA4I During Fiscal Year 2021–2022 in Health Region 1*
+- **Journal:** *Journal of Mental Health of Thailand*, Vol. 32, Issue 3 (2024), pp. 247–260
+- **Role:** **Co-author** — responsible for interpreting statistical findings and drafting the initial manuscript
+- **Methodology:** **Mixed-methods** research utilizing descriptive statistics, **Chi-square tests**, and **Wilcoxon rank-sum tests**.
 
-## Key Takeaways
+### Key Findings (Output 2)
+- **43.6% of parents** were unable to bring their children to scheduled developmental stimulation appointments, primarily due to lack of time, financial costs, and travel barriers.
+- Statistically significant factors associated with appointment attendance included **child's gender, child's age, developmental assessment results, and travel distance** (especially distances of **30 kilometers or more**).
+- **Policy Impact:** Provided an evidence base for designing digital developmental surveillance systems and decentralized local service networks closer to families.
 
-Public health research demands both statistical rigor and empathy for real-world data imperfections. This experience built my discipline in data validation, hypothesis framing, and translating statistical models into clear recommendations for non-technical stakeholders.
+---
+
+## Official Journal Links (TCI-ThaiJO)
+
+- [Read Full Article (pp. 247–260) on ThaiJO](https://he01.tci-thaijo.org/index.php/jmht/article/view/270888/184298)
+- [View Journal of Mental Health of Thailand, Vol. 32, Issue 3 (July – September 2024)](https://he01.tci-thaijo.org/index.php/jmht/issue/view/18117/5413)

@@ -129,6 +129,15 @@ export default async function HomePage({ params }: HomePageProps) {
                   <MapPin className="h-3.5 w-3.5 text-crimsonAccent" aria-hidden="true" />
                   <span>{profile.location}</span>
                 </span>
+                {profile.contact.email && (
+                  <a
+                    href={`mailto:${profile.contact.email}`}
+                    className="inline-flex items-center gap-1 transition-colors hover:text-primary"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{profile.contact.email}</span>
+                  </a>
+                )}
                 {profile.contact.linkedin && (
                   <a
                     href={profile.contact.linkedin}

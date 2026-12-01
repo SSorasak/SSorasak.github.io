@@ -21,11 +21,20 @@ export function Footer({ locale, dict, name, contact }: FooterProps) {
           <div>
             <Link
               href={`/${locale}/`}
-              className="inline-flex items-center text-base font-bold tracking-tight text-ink"
+              className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-ink"
             >
-              <span>Sorasak</span>
-              <span className="text-crimsonAccent" aria-hidden="true">
-                .
+              <img
+                src="/images/logo.png"
+                alt="Sorasak logo"
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-full object-cover ring-1 ring-border-subtle"
+              />
+              <span className="flex items-center">
+                <span>Sorasak</span>
+                <span className="text-crimsonAccent" aria-hidden="true">
+                  .
+                </span>
               </span>
             </Link>
             <p className="mt-1 text-xs text-ink-muted">{dict.footer.builtWith}</p>

@@ -15,7 +15,7 @@
   },
   "highlights": [
     {
-      "value": "25+",
+      "value": "End-to-End",
       "label": "Production Dashboards",
       "detail": "Client BI: Dashboards for hospital & hotel clients managing medical devices, CSSD sterilization, and linen operations.\nInternal Executive BI: Sales, procurement, and production analytics supporting internal executive decision-making."
     },
@@ -38,7 +38,7 @@
   "about": {
     "summary": [
       "I am a Data Analyst and Power BI Developer combining a rigorous academic foundation in Statistics (B.Sc., Second-Class Honors, GPA 3.44) with practical Computer Science and Data Engineering skills from Chiang Mai University.",
-      "Over the past two years at Pose Intelligence Co., Ltd., I delivered 25+ production Power BI dashboards, automated on-premises SQL data pipelines, and built Python predictive maintenance models for healthcare and hospitality operations — transforming scattered Excel and PDF reports into reliable, executive-ready decision systems."
+      "Over the past two years at Pose Intelligence Co., Ltd., I delivered production Power BI dashboards for both clients and internal leadership, automated on-premises SQL data pipelines, and built Python predictive maintenance models for healthcare and hospitality operations — transforming scattered Excel and PDF reports into reliable, executive-ready decision systems."
     ],
     "valuePropositions": [
       {
@@ -47,7 +47,7 @@
       },
       {
         "title": "Healthcare Domain Expertise",
-        "description": "Two years of production analytics in Healthcare Technology covering medical device tracking, Central Sterile Supply Department (CSSD) workflows, and hospital operations."
+        "description": "Two years of production analytics in Healthcare Technology covering medical device management, Central Sterile Supply Department (CSSD) workflows, and medical product sales, procurement, and production analytics."
       },
       {
         "title": "End-to-End BI & Pipeline Delivery",
@@ -55,7 +55,7 @@
       },
       {
         "title": "Research-Grade Analytical Rigor",
-        "description": "Co-authored peer-reviewed public health research across 8 provinces using R, Chi-square testing, and Logistic Regression, alongside 41 verified certifications in Cloud AI, BigQuery ML, and Python."
+        "description": "Co-authored peer-reviewed public health research across 8 provinces using R, Chi-square, and Wilcoxon rank-sum tests, alongside 41 verified certifications in Cloud AI, BigQuery ML, and Python."
       }
     ]
   },
@@ -69,8 +69,8 @@
       "location": "Thailand",
       "summary": "Owned end-to-end BI dashboard development, SQL data modeling, automated refresh pipelines, and predictive maintenance analytics for healthcare and hospitality operations (details anonymized per NDA).",
       "highlights": [
-        "Designed and deployed 25+ production Power BI dashboards (~20 client-facing dashboards for hospitals and hotels tracking medical devices, CSSD sterilization, and linen operations; ~5 internal dashboards covering sales, pricing, procurement, and production analytics).",
-        "Served 5–10 executive and operational manager users per dashboard, replacing scattered Excel and PDF files with a unified single-source-of-truth view for leadership meetings.",
+        "Designed and deployed production Power BI dashboards across client-facing operations (hospitals and hotels tracking medical devices, CSSD sterilization, and linen operations) and internal executive analytics (sales, pricing, procurement, and production).",
+        "Served executive and operational manager stakeholders, replacing scattered Excel and PDF files with a unified single-source-of-truth view for leadership meetings.",
         "Developed Python predictive maintenance models to forecast equipment servicing intervals (chemical and battery replacement), writing predictions to MySQL/SQL Server for Power BI reporting.",
         "Authored reusable SQL Views and Stored Procedures in MySQL and SQL Server to consolidate multi-source operational data into clean analytical layers.",
         "Configured Power BI On-premises Data Gateway and Power Automate workflows for scheduled data refreshes and automated Python model execution."
@@ -97,13 +97,13 @@
       "summary": "Conducted clinical data preparation and statistical modeling for the TEDA4I child developmental stimulation follow-up study across Health Region 1.",
       "highlights": [
         "Designed the data collection workflow and cleaned multi-center clinical datasets spanning 8 provinces in Northern Thailand (Health Region 1).",
-        "Performed statistical hypothesis testing and modeling in R (Chi-square tests and Logistic Regression) to identify key factors associated with parental follow-up compliance.",
+        "Performed statistical hypothesis testing in R (descriptive statistics, Chi-square, and Wilcoxon rank-sum tests) to identify key factors associated with parental follow-up compliance.",
         "Co-authored peer-reviewed findings published in the Journal of Mental Health of Thailand, Vol. 32(3), 2024."
       ],
       "tools": [
         "R",
         "Chi-square Test",
-        "Logistic Regression",
+        "Wilcoxon Rank-Sum Test",
         "Clinical Data Cleaning",
         "Statistical Research"
       ]
@@ -115,7 +115,7 @@
       "duration": "2 Years 7 Months",
       "industry": "Higher Education / Academic",
       "location": "Chiang Mai, Thailand",
-      "summary": "Held three concurrent academic and technical support roles across the Department of Statistics, Department of Computer Science, and Faculty IT operations.",
+      "summary": "Worked part-time across academic and technical support roles—as a Teaching Assistant in the Department of Statistics and Department of Computer Science, and as Faculty IT Staff.",
       "highlights": [
         "Department of Statistics TA: Graded undergraduate coursework, curated teaching materials, gathered and analyzed research data, and prepared analytical presentations.",
         "Department of Computer Science TA: Developed instructional materials including Entity-Relationship (ER) diagrams for database design courses.",
@@ -172,10 +172,11 @@
     {
       "title": "Barriers, Facilitators, and Motivation of Parents in Bringing Target Children for Developmental Stimulation Using TEDA4I During Fiscal Year 2021–2022 in Health Region 1",
       "journal": "Journal of Mental Health of Thailand",
-      "volume": "Vol. 32(3), 2024",
+      "volume": "Vol. 32(3), 2024, pp. 247–260",
       "role": "Co-author",
-      "institution": "Rajanagarindra Institute of Child Development (RICD), Chiang Mai",
-      "summary": "Multi-province clinical follow-up study analyzing factors affecting parental adherence to child developmental stimulation appointments across 8 provinces using Chi-square and Logistic Regression in R."
+      "institution": "Rajanagarindra Institute of Child Development (RICD), Department of Mental Health",
+      "summary": "Mixed-methods study combining HDC Service records and interviews with 1,061 parents across 8 Northern Thailand provinces using descriptive statistics, Chi-square, and Wilcoxon rank-sum tests—identifying travel distance (≥ 30 km), cost, time, and assessment results as key factors.",
+      "url": "https://he01.tci-thaijo.org/index.php/jmht/article/view/270888/184298"
     }
   ],
   "skills": [
