@@ -1,0 +1,92 @@
+---
+title: "ระบบจองห้องค้นคว้า สำนักหอสมุด มช. (Interactive SVG + Supabase + LINE LIFF)"
+slug: "cmul-room-reservation"
+summary: "เว็บแอปพลิเคชันจองห้องอ่านหนังสือ 28 ห้องบนผัง Interactive SVG 3 ผัง รองรับทั้งเว็บและ LINE LIFF พร้อมกฎการจองจริง ระบบตัดสิทธิ์ No-Show อัตโนมัติด้วย PostgreSQL pg_cron และ Admin Panel ส่งออก CSV พัฒนาและใช้งานจริงด้วยงบประมาณ 0 บาท"
+date: "2026-12-02"
+period: "2026"
+role: "Full-Stack & Data Systems Developer"
+category: "DE"
+featured: true
+tags:
+  - React 19
+  - TypeScript
+  - Supabase
+  - PostgreSQL
+  - pg_cron
+  - LINE LIFF
+  - Interactive SVG
+  - Tailwind CSS
+  - Vitest
+coverImage: ""
+githubUrl: "https://github.com/SSorasak/cmul-room-reservation"
+demoUrl: "https://cmul-room-reservation.vercel.app/"
+embedUrl: ""
+embedProvider: ""
+metrics:
+  - label: "ห้องบนผัง Interactive SVG"
+    value: "28 ห้อง (3 ผัง)"
+  - label: "ต้นทุนระบบจริง"
+    value: "0 บาท (Free Stack)"
+  - label: "ช่องทางใช้งาน"
+    value: "Web + LINE LIFF"
+---
+
+## ภาพรวมและโจทย์ของระบบ (Overview & Problem)
+
+การจองห้องค้นคว้าในห้องสมุดมหาวิทยาลัยมักมีเงื่อนไขทางธุรกิจที่ซับซ้อนกว่าการจองคิวทั่วไป ทั้งจำนวนสมาชิกขั้นต่ำของห้องกลุ่ม การเชิญเพื่อนมายืนยันสิทธิ์ โควต้าการจองต่อวัน เวลาเปิด-ปิดที่เปลี่ยนตามช่วงเปิดภาคเรียน/ปิดภาคเรียน/ช่วงสอบ 24 ชั่วโมง รวมถึงปัญหา **No-Show** ที่จองห้องไว้แต่ไม่มาใช้งานจริง
+
+โปรเจกต์ **CMUL Room Reservation** ถูกออกแบบและพัฒนาขึ้นโดยอ้างอิงข้อมูลห้องและเงื่อนไขจริงจากสำนักหอสมุดกลาง มหาวิทยาลัยเชียงใหม่ ผสานดีไซน์จากห้องสมุดคณะเภสัชศาสตร์ เพื่อสร้างระบบจองห้องแบบ Responsive ที่ใช้งานได้ทั้งผ่าน **เว็บเบราว์เซอร์** และ **LINE Official Account (LINE LIFF)** ด้วยสถาปัตยกรรม **งบประมาณ 0 บาท**
+
+- **ทดลองใช้งานจริง (Web):** [cmul-room-reservation.vercel.app](https://cmul-room-reservation.vercel.app/)
+- **LINE Official Account:** แอดไลน์ **`@572yhqqh`** ([เปิดผ่าน LINE](https://line.me/R/ti/p/@572yhqqh)) แล้วกดเมนูในแชทเพื่อเปิดหน้าจองผ่าน LINE LIFF
+- **Source Code:** [github.com/SSorasak/cmul-room-reservation](https://github.com/SSorasak/cmul-room-reservation)
+
+---
+
+## สถาปัตยกรรมระบบงบ 0 บาท (Zero-Cost Production Architecture)
+
+```text
++-------------------------------------------------------+
+|  ผู้ใช้งาน (Web Browser / LINE OA Rich Menu → LIFF)    |
+|  React 19 + TypeScript + Vite 6 + Tailwind CSS v4     |
+|  - Interactive SVG Floor Plan (28 ห้อง / 3 ผัง)        |
+|  - 2 ภาษา (TH / EN) + Mock Demo Mode ในตัว            |
++---------------------------+---------------------------+
+                            | HTTPS (Vercel Free Hosting)
+                            v
++-------------------------------------------------------+
+|  Supabase (PostgreSQL + Auth + Realtime + pg_cron)    |
+|  - Email & Google OAuth Login                         |
+|  - Business Rules & Role-based Access (Admin/True/User)|
+|  - pg_cron: ตรวจจับ No-Show 15 นาที → แบน 30 วันทุก 5 นาที|
++---------------------------+---------------------------+
+                            ^
+                            | Daily Ping (ป้องกัน Free Tier หยุดทำงานหลัง 7 วัน)
++---------------------------+---------------------------+
+|  GitHub Actions (.github/workflows/keep-alive.yml)    |
++-------------------------------------------------------+
+```
+
+---
+
+## ฟีเจอร์หลักและตรรกะทางธุรกิจ (Key Features)
+
+### 1. แผนผังห้องแบบ Interactive SVG 3 ผัง ตามแปลนจริง (28 ห้อง)
+- **ชั้น 1 — `True Lab@CMU`:** ผัง `9` (GS3), `10` (GS2), `11` (GS1) ขั้นต่ำ 3 คน และผัง `12` (GS4) ห้องพิเศษเฉพาะผู้มีสิทธิ์โครงการความร่วมมือ มช.–ทรู
+- **ชั้น 2 — `Group Study`:** ผัง `11` (GS1), `14` (GS2), `13` (GS3), `12` (GS4) ขั้นต่ำ 5 คน
+- **ชั้น 2 — `Individual Study โซน 15`:** ครบ **20 ห้อง (`205`–`224`)** จัดเรียงตำแหน่ง Top View ตามผังห้องจริง
+
+### 2. กฎการจองและการจัดการสิทธิ์ครบวงจร
+- **เวลาเปิด-ปิดแบบไดนามิก:** รองรับโหมดเปิดเทอม, ปิดเทอม, ช่วงสอบ 24 ชั่วโมง และปิดจองวันหยุดราชการไทยอัตโนมัติ
+- **โควต้าและระบบยืนยันกลุ่ม:** จองล่วงหน้าสูงสุด 7 วัน, โควต้า 1 ห้อง/วัน และระบบเชิญเพื่อนยืนยันสมาชิกแบบ **ใครครบจำนวนก่อนได้สิทธิ์ห้องก่อน** พร้อมปุ่มคัดลอกโค้ด/ลิงก์แชร์
+- **ระบบป้องกัน No-Show อัตโนมัติ:** ยกเลิกได้ก่อนเวลาเริ่ม 15 นาที หากไม่เช็กอินภายใน 15 นาที ระบบ `pg_cron` บน PostgreSQL จะตัดสิทธิ์และแบน 30 วันโดยอัตโนมัติ
+- **Virtual Key:** เปิดใช้งานกุญแจดิจิทัลได้เฉพาะช่วงเวลาที่จองจริงเท่านั้น
+
+### 3. Admin Panel และการส่งออกข้อมูล
+- ดูประวัติการใช้งานย้อนหลังทั้งหมดพร้อม **Export CSV** สำหรับนำไปวิเคราะห์ต่อใน Power BI หรือ Excel
+- จัดการสมาชิกและสิทธิ์พิเศษ (Admin, โครงการ True-CMU, สถานะการระงับสิทธิ์)
+- ตั้งค่าปฏิทินเปิด/ปิดภาคเรียน, โหมด 24 ชั่วโมง, วันหยุดเพิ่มเติม และเปิด–ปิดการใช้งานแยกตามอาคาร/ชั้น/ห้อง
+
+### 4. Dual Mode & Automated Testing
+- **Mock Demo Mode:** เปิดรันและทดลองกดจอง จำลองเพื่อนยืนยันสมาชิก และเปิด Admin Panel ได้ทันทีโดยไม่ต้องตั้งค่า Environment Key
+- **Vitest Unit Tests:** ทดสอบ Business Logic สำคัญของระบบจองห้องด้วย `vitest` เพื่อความถูกต้องของเงื่อนไขเวลาและโควต้า

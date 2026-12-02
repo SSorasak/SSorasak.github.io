@@ -1,0 +1,76 @@
+---
+title: "เบื้องหลังการสร้างระบบจองห้องสมุด มช. งบ 0 บาท ด้วย React, Supabase (pg_cron) และ LINE LIFF"
+slug: "building-zero-cost-room-reservation-supabase-liff"
+summary: "ถอดบทเรียนสถาปัตยกรรมและการออกแบบฐานข้อมูลจากการสร้างระบบจองห้องค้นคว้า 28 ห้องบนผัง Interactive SVG ที่ใช้งานจริงได้ทั้งเว็บและ LINE LIFF พร้อมระบบตัดสิทธิ์ No-Show อัตโนมัติด้วย pg_cron โดยไม่เสียค่าเซิร์ฟเวอร์เลยสักบาท"
+publishedAt: "2026-12-02"
+updatedAt: "2026-12-02"
+tags:
+  - Supabase
+  - PostgreSQL
+  - pg_cron
+  - LINE LIFF
+  - React
+  - System Design
+coverImage: ""
+draft: false
+---
+
+หลายคนมักคิดว่าถ้าจะทำเว็บแอปที่มีทั้งระบบล็อกอิน ฐานข้อมูลแบบ Realtime งานรันอัตโนมัติเบื้องหลัง (Cron Job) แผนผังห้องแบบกดเลือกได้ และเชื่อมกับ LINE OA ต้องมีค่าเช่าเซิร์ฟเวอร์รายเดือน แต่ในโปรเจกต์ **[CMUL Room Reservation](https://github.com/SSorasak/cmul-room-reservation)** ผมลองออกแบบระบบจองห้องอ่านหนังสือ 28 ห้องตามเงื่อนไขจริงของสำนักหอสมุดกลาง มช. ให้รันได้ครบวงจรด้วย **งบประมาณ 0 บาท**
+
+บทความนี้จะสรุป 5 แนวคิดสำคัญเบื้องหลังการออกแบบระบบนี้ครับ
+
+---
+
+## 1. เลือก Stack ที่ทำงานร่วมกันได้ฟรีและไม่ต้องดูแลเซิร์ฟเวอร์
+
+แทนที่จะเช่า VPS เพื่อรันทั้ง Backend, Database และ Cron เอง ผมแบ่งหน้าที่ให้บริการ Free Tier ที่เสถียร 4 ตัวทำงานร่วมกัน:
+
+| หน้าที่ในระบบ | เครื่องมือที่ใช้ | เหตุผลที่เลือก |
+| --- | --- | --- |
+| **Frontend & Interactive SVG** | React 19 + TypeScript + Vite + Tailwind CSS v4 | โหลดเร็ว เขียนแผนผัง SVG ผูกสถานะห้องได้ตรงๆ |
+| **Web Hosting (HTTPS)** | Vercel Free Tier | รองรับ HTTPS อัตโนมัติ ซึ่งเป็นเงื่อนไขบังคับของ LINE LIFF |
+| **Database + Auth + Cron** | Supabase (PostgreSQL + `pg_cron`) | ได้ฐานข้อมูลจริง, Google Login, Realtime และ Cron Job ในที่เดียว |
+| **Mobile Entry Point** | LINE OA + LINE LIFF | นักศึกษาเปิดจองจากเมนูในแชท LINE ได้ทันทีโดยไม่ต้องโหลดแอปเพิ่ม |
+
+---
+
+## 2. เปลี่ยนตารางรายชื่อห้อง เป็น Interactive SVG Floor Plan
+
+เวลาจองห้องอ่านหนังสือ สิ่งที่ผู้ใช้ต้องการรู้ไม่ใช่แค่รหัสห้อง `205` หรือ `GS2` แต่คือ **"ห้องนี้อยู่ตรงไหน ใกล้ทางเข้าหรือมุมสงบ และตอนนี้ว่างกี่โมง"**
+
+ผมจึงสร้างแผนผังแบบ **Interactive SVG 3 ผัง** ครอบคลุมทั้ง 28 ห้อง (ชั้น 1 True Lab@CMU, ชั้น 2 Group Study, และชั้น 2 Individual Study โซน 15 ครบ 20 ห้อง) โดยแต่ละ Element ใน SVG ผูกตรงกับสถานะจริงจากฐานข้อมูล ทำให้เห็นภาพรวมทั้งชั้นได้ในครั้งเดียว และรองรับทั้งหน้าจอมือถือใน LINE LIFF และหน้าจอคอม
+
+---
+
+## 3. ใช้ PostgreSQL `pg_cron` จัดการ No-Show อัตโนมัติโดยไม่ต้องตั้ง Backend Server
+
+หนึ่งในโจทย์ยากของระบบจองห้องคือ **No-Show** (จองแล้วไม่มาเช็กอินภายใน 15 นาที ทำให้คนอื่นเสียโอกาส) ซึ่งปกติมักต้องเขียน Worker หรือเซิร์ฟเวอร์คอยเช็กเวลาตลอด 24 ชั่วโมง
+
+วิธีที่เบาและเสถียรกว่ามากคือเปิด Extension **`pg_cron`** บน Supabase PostgreSQL เพื่อรัน SQL Job ทุก 5 นาที ตรวจหารายการที่เลยเวลาเช็กอิน 15 นาที แล้วยกเลิกห้องคืนกลับเข้าระบบพร้อมบันทึกสถานะระงับสิทธิ์ 30 วันโดยตรงที่ชั้นฐานข้อมูล ทำให้ไม่ต้องเสียค่า Backend Server เลย
+
+---
+
+## 4. ทริคสำคัญของสาย Free Tier: ป้องกัน Supabase หลับด้วย GitHub Actions
+
+ข้อจำกัดของ Supabase แผนฟรีคือถ้าไม่มี Traffic ติดต่อกัน 7 วัน ฐานข้อมูลจะถูก Pause ชั่วคราว
+
+ทางแก้ที่เรียบง่ายมากคือเพิ่ม Workflow `.github/workflows/keep-alive.yml` บน GitHub Actions ให้ยิง Ping เบาๆ ไปที่ Supabase วันละ 1 ครั้งโดยเก็บคีย์ไว้ใน GitHub Secrets ช่วยให้โปรเจกต์ Portfolio และระบบ Demo ออนไลน์พร้อมทดลองใช้งานได้ตลอดเวลา
+
+---
+
+## 5. ใส่ Mock Demo Mode + Vitest เพื่อให้ทุกคนลองเล่นและตรวจสอบตรรกะได้ทันที
+
+สำหรับงาน Portfolio ปัญหาที่เจอบ่อยคือคนที่เข้ามาดูโค้ดหรือ HR อยากลองกดใช้งานจริง แต่ติดหน้าล็อกอินหรือต้องตั้งค่า `.env` ยุ่งยาก
+
+ผมจึงออกแบบระบบให้มี **2 โหมด**:
+- **Mock Demo Mode:** รันในเครื่องหรือเปิดผ่านเว็บแล้วทดลองจองห้อง จำลองเพื่อนกดยืนยันกลุ่ม และเปิด Admin Panel ส่งออก CSV ได้ทันที
+- **Production Mode:** เพียงใส่ `VITE_SUPABASE_URL` และ `VITE_SUPABASE_ANON_KEY` ระบบจะสลับไปเชื่อมฐานข้อมูลจริงอัตโนมัติ
+
+พร้อมเขียนชุดทดสอบด้วย **Vitest (`npm test`)** เพื่อคุมความถูกต้องของ Business Logic ที่ซับซ้อน เช่น โควต้า 1 ห้อง/วัน, เวลาเปิด-ปิดช่วงสอบ 24 ชม. และวันหยุดราชการไทย
+
+---
+
+## ลองใช้งานและดูซอร์สโค้ด
+- **Live Demo:** [https://cmul-room-reservation.vercel.app/](https://cmul-room-reservation.vercel.app/)
+- **LINE OA:** `@572yhqqh` ([เพิ่มเพื่อนเพื่อลอง LINE LIFF](https://line.me/R/ti/p/@572yhqqh))
+- **GitHub Repository:** [https://github.com/SSorasak/cmul-room-reservation](https://github.com/SSorasak/cmul-room-reservation)

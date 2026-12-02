@@ -1,0 +1,72 @@
+---
+title: "How I Built a Zero-Cost University Library Room Reservation System with React, Supabase (pg_cron), and LINE LIFF"
+slug: "building-zero-cost-room-reservation-supabase-liff"
+summary: "Architectural lessons from building a 28-room interactive SVG reservation app for CMU Central Library with automated PostgreSQL pg_cron No-Show enforcement, LINE LIFF integration, and CSV admin reporting—running on a 0 THB stack."
+publishedAt: "2026-12-02"
+updatedAt: "2026-12-02"
+tags:
+  - Supabase
+  - PostgreSQL
+  - pg_cron
+  - LINE LIFF
+  - React
+  - System Design
+coverImage: ""
+draft: false
+---
+
+Building an application with user authentication, real-time room availability, automated background jobs, interactive floor maps, and LINE Official Account integration usually sounds like it requires paid servers. In **[CMUL Room Reservation](https://github.com/SSorasak/cmul-room-reservation)**, I designed and deployed a 28-room study booking system modeled on Chiang Mai University Central Library's real rules on a **0 THB infrastructure stack**.
+
+Here are the five architectural decisions that made it work cleanly.
+
+---
+
+## 1. Composing a Zero-Cost, Zero-Server Stack
+
+Instead of provisioning a VPS to maintain a custom backend, database, and cron daemon, I split responsibilities across four reliable free-tier platforms:
+
+| Layer | Technology | Why It Fits |
+| --- | --- | --- |
+| **Frontend & Interactive SVG** | React 19 + TypeScript + Vite + Tailwind CSS v4 | Fast builds and direct state binding to SVG floor maps |
+| **Web Hosting (HTTPS)** | Vercel Free Tier | Automatic HTTPS required by LINE LIFF |
+| **Database + Auth + Cron** | Supabase (PostgreSQL + `pg_cron`) | Relational DB, Google OAuth, Realtime, and scheduled jobs in one place |
+| **Mobile Entry Point** | LINE OA + LINE LIFF | Students launch the booking UI straight from LINE chat without installing a new app |
+
+---
+
+## 2. Replacing Room Dropdowns with Interactive SVG Floor Plans
+
+When booking a study room, users care about spatial context—not just a room ID like `205` or `GS2`. They want to see where the room sits on the floor and which adjacent rooms are free.
+
+I built **three interactive SVG floor plans** covering all **28 rooms** (Floor 1 True Lab@CMU, Floor 2 Group Study, and Floor 2 Individual Study Zone 15 with 20 rooms). Binding live availability state directly to SVG elements makes the UI intuitive on both desktop browsers and mobile screens inside LINE LIFF.
+
+---
+
+## 3. Enforcing No-Show Policies Inside PostgreSQL with `pg_cron`
+
+A classic pain point in university booking systems is **No-Shows**: users reserve a room and never check in, blocking other students. Normally this requires a dedicated backend worker polling every few minutes.
+
+By enabling the **`pg_cron`** extension directly inside Supabase PostgreSQL, a lightweight scheduled SQL job runs every 5 minutes to release unconfirmed bookings past the 15-minute grace period and apply the 30-day No-Show suspension automatically—with zero backend server maintenance.
+
+---
+
+## 4. Preventing Free-Tier Database Pauses with GitHub Actions
+
+Supabase's free tier pauses inactive databases after 7 days without traffic. To keep the live portfolio demo always responsive, a tiny GitHub Actions workflow (`.github/workflows/keep-alive.yml`) sends a lightweight daily ping using repository secrets.
+
+---
+
+## 5. Dual Mode (Mock Demo + Production) and Automated Logic Tests
+
+For portfolio projects, reviewers and recruiters rarely want to configure `.env` keys just to try the app. I built the system with two seamless modes:
+- **Mock Demo Mode:** Zero configuration required—try booking, simulate group member confirmations, and explore the Admin Panel with CSV exports immediately.
+- **Production Mode:** Adding `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` automatically switches the app to the live Supabase backend.
+
+Core business rules—such as 1 room/day quotas, 24-hour exam schedules, and Thai public holidays—are backed by **Vitest (`npm test`)** unit tests to prevent regressions.
+
+---
+
+## Try the Live Demo & Explore the Code
+- **Live Web App:** [https://cmul-room-reservation.vercel.app/](https://cmul-room-reservation.vercel.app/)
+- **LINE OA:** `@572yhqqh` ([Open in LINE](https://line.me/R/ti/p/@572yhqqh))
+- **GitHub Repository:** [https://github.com/SSorasak/cmul-room-reservation](https://github.com/SSorasak/cmul-room-reservation)

@@ -1,0 +1,92 @@
+---
+title: "CMU Library Room Reservation System (Interactive SVG + Supabase + LINE LIFF)"
+slug: "cmul-room-reservation"
+summary: "A zero-cost responsive study-room booking web app and LINE LIFF experience featuring 28 rooms across 3 interactive SVG floor plans, real university booking rules, automated PostgreSQL pg_cron No-Show enforcement, and an Admin Panel with CSV export."
+date: "2026-12-02"
+period: "2026"
+role: "Full-Stack & Data Systems Developer"
+category: "DE"
+featured: true
+tags:
+  - React 19
+  - TypeScript
+  - Supabase
+  - PostgreSQL
+  - pg_cron
+  - LINE LIFF
+  - Interactive SVG
+  - Tailwind CSS
+  - Vitest
+coverImage: ""
+githubUrl: "https://github.com/SSorasak/cmul-room-reservation"
+demoUrl: "https://cmul-room-reservation.vercel.app/"
+embedUrl: ""
+embedProvider: ""
+metrics:
+  - label: "Interactive SVG Rooms"
+    value: "28 Rooms (3 Maps)"
+  - label: "Infrastructure Cost"
+    value: "0 THB (Free Stack)"
+  - label: "Access Channels"
+    value: "Web + LINE LIFF"
+---
+
+## Overview & Problem
+
+University library room booking involves significantly more operational complexity than simple time-slot scheduling: group minimum member quotas, peer confirmation workflows, daily booking limits, dynamic operating hours (regular semester, break, 24-hour exam periods, and public holidays), and recurring **No-Show** issues that waste limited study space.
+
+**CMUL Room Reservation** was engineered based on Chiang Mai University Central Library's real room catalog and booking policies—combining visual inspiration from the Faculty of Pharmacy Library—into a responsive **Web + LINE LIFF** application deployed on a **0 THB production architecture**.
+
+- **Live Web Demo:** [cmul-room-reservation.vercel.app](https://cmul-room-reservation.vercel.app/)
+- **LINE Official Account:** Add **`@572yhqqh`** ([Open in LINE](https://line.me/R/ti/p/@572yhqqh)) and tap the chat menu to launch the booking app inside LINE LIFF
+- **Source Code:** [github.com/SSorasak/cmul-room-reservation](https://github.com/SSorasak/cmul-room-reservation)
+
+---
+
+## Zero-Cost Production Architecture
+
+```text
++-------------------------------------------------------+
+|  Clients (Web Browser / LINE OA Rich Menu → LIFF)     |
+|  React 19 + TypeScript + Vite 6 + Tailwind CSS v4     |
+|  - Interactive SVG Floor Plans (28 Rooms / 3 Maps)    |
+|  - Bilingual (TH / EN) + Built-in Mock Demo Mode      |
++---------------------------+---------------------------+
+                            | HTTPS (Vercel Free Hosting)
+                            v
++-------------------------------------------------------+
+|  Supabase (PostgreSQL + Auth + Realtime + pg_cron)    |
+|  - Email & Google OAuth Authentication                |
+|  - Role-Based Access (Admin / True-CMU / Standard)    |
+|  - pg_cron: 15-min No-Show Check → Auto 30-day Ban    |
++---------------------------+---------------------------+
+                            ^
+                            | Daily Keep-Alive Ping (Prevents 7-day Pause)
++---------------------------+---------------------------+
+|  GitHub Actions (.github/workflows/keep-alive.yml)    |
++-------------------------------------------------------+
+```
+
+---
+
+## Core Features & Business Logic
+
+### 1. Three Interactive SVG Floor Plans (28 Rooms)
+- **Floor 1 — `True Lab@CMU`:** Rooms `9` (GS3), `10` (GS2), `11` (GS1) requiring ≥ 3 members, plus special room `12` (GS4) restricted to True–CMU collaborative project members.
+- **Floor 2 — `Group Study`:** Rooms `11` (GS1), `14` (GS2), `13` (GS3), `12` (GS4) requiring ≥ 5 members.
+- **Floor 2 — `Individual Study Zone 15`:** All **20 individual rooms (`205`–`224`)** mapped accurately in a top-view interactive SVG layout.
+
+### 2. End-to-End Reservation Rules & Enforcement
+- **Dynamic Operating Schedules:** Adapts automatically across regular semesters, breaks, 24-hour exam modes, and Thai national holidays.
+- **Quotas & Group Confirmation:** Book up to 7 days in advance, 1 room/day quota, and a first-group-to-confirm-quorum-wins workflow with one-click invite code/link sharing.
+- **Automated No-Show Enforcement (`pg_cron`):** Free cancellation up to 15 minutes before start; unconfirmed No-Shows past 15 minutes trigger an automated 30-day suspension job running every 5 minutes in PostgreSQL.
+- **Virtual Key:** Digital room access unlocks strictly within the reserved time window.
+
+### 3. Admin Panel & Data Export
+- Full reservation history with **CSV Export** ready for downstream BI reporting in Power BI or Excel.
+- Member & permission management (Admin roles, True–CMU eligibility, suspension status).
+- Calendar and facility controls: semester/24h date ranges, custom holidays, and granular building/floor/room availability toggles.
+
+### 4. Dual Mode & Automated Testing
+- **Mock Demo Mode:** Test room booking, simulate group confirmations, and explore the Admin Panel out-of-the-box with zero API keys.
+- **Vitest Business Logic Suite:** Automated unit tests verifying time-slot, quota, and booking-rule edge cases.
