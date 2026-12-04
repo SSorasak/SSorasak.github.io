@@ -149,7 +149,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </header>
 
             <div
-              className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-primary prose-code:font-mono prose-pre:border prose-pre:border-border-subtle prose-table:text-sm"
+              className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-primary prose-img:w-full prose-img:rounded-2xl prose-img:border prose-img:border-border-subtle prose-code:font-mono prose-pre:border prose-pre:border-border-subtle prose-table:text-sm"
               dangerouslySetInnerHTML={{ __html: post.htmlContent }}
             />
           </article>
