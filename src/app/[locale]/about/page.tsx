@@ -38,7 +38,7 @@ export async function generateMetadata({
   });
 }
 
-// หน้าประวัติและ Web Resume ที่รองรับการสั่งพิมพ์เป็น PDF สวยงาม พร้อมประสบการณ์ การศึกษา งานวิจัย ทักษะ และใบรับรอง 41 รายการ
+// หน้าประวัติและ Web Resume ที่รองรับการสั่งพิมพ์เป็น PDF สวยงาม พร้อมประสบการณ์ การศึกษา งานวิจัย ทักษะ และใบรับรองทั้งหมด
 export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params;
   if (!isValidLocale(locale)) {
@@ -380,7 +380,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </div>
         </section>
 
-        {/* ใบรับรองทั้งหมด 41 รายการ */}
+        {/* ใบรับรองทั้งหมด */}
         <section>
           <SectionHeading
             title={dict.about.certificationsTitle}

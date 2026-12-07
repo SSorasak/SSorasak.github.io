@@ -128,7 +128,8 @@ export type CertificationCategory =
   | 'Professional'
   | 'Google Cloud'
   | 'CMU Data & AI'
-  | 'CMU Professional';
+  | 'CMU Professional'
+  | 'TH-AI Passport';
 
 export interface Certification {
   id: string;

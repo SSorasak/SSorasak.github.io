@@ -11,6 +11,7 @@ const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
   'Google Cloud',
   'CMU Data & AI',
   'CMU Professional',
+  'TH-AI Passport',
 ] as const;
 
 interface CertificationsSectionProps {
@@ -22,7 +23,7 @@ interface CertificationsSectionProps {
   verifyLabel: string;
 }
 
-// ส่วนแสดงใบรับรองทั้งหมด 41 รายการ แบ่งเป็น Featured ด้านบน และตัวกรองตามหมวดหมู่ด้านล่างพร้อมลิงก์ตรวจสอบจริง
+// ส่วนแสดงใบรับรองทั้งหมด แบ่งเป็น Featured ด้านบน และตัวกรองตามหมวดหมู่ด้านล่างพร้อมลิงก์ตรวจสอบจริง
 export function CertificationsSection({
   certifications,
   locale,
@@ -108,7 +109,7 @@ export function CertificationsSection({
         </div>
       </div>
 
-      {/* ส่วนที่ 2: All 41 Certifications พร้อม Category Filter Tabs */}
+      {/* ส่วนที่ 2: All Certifications พร้อม Category Filter Tabs */}
       <div>
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="text-base font-semibold text-ink">

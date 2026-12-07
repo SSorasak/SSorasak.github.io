@@ -30,9 +30,9 @@
       "detail": "วารสารสุขภาพจิตแห่งประเทศไทย ปีที่ 32 ฉบับที่ 3 (2567) ข้อมูลคลินิก 8 จังหวัด"
     },
     {
-      "value": "41",
+      "value": "145",
       "label": "ใบรับรองที่ตรวจสอบได้จริง",
-      "detail": "Google Data Analytics, BI, Python Automation, BigQuery ML, MongoDB และ ม.เชียงใหม่"
+      "detail": "Google Data Analytics, BI, Python Automation, BigQuery ML, MongoDB, ม.เชียงใหม่ และ TH-AI Passport"
     }
   ],
   "about": {
@@ -55,7 +55,7 @@
       },
       {
         "title": "มาตรฐานการวิเคราะห์ระดับงานวิจัย",
-        "description": "มีประสบการณ์วิเคราะห์ข้อมูลคลินิก 8 จังหวัดด้วยภาษา R จนได้รับการตีพิมพ์ในวารสารวิชาการ พร้อมการเรียนรู้อย่างต่อเนื่องกว่า 41 ใบรับรองด้าน Cloud AI, BigQuery ML และ Python"
+        "description": "มีประสบการณ์วิเคราะห์ข้อมูลคลินิก 8 จังหวัดด้วยภาษา R จนได้รับการตีพิมพ์ในวารสารวิชาการ พร้อมการเรียนรู้อย่างต่อเนื่องกว่า 145 ใบรับรองด้าน Cloud AI, BigQuery ML, Python และ TH-AI Passport"
       }
     ]
   },

@@ -268,7 +268,7 @@ content:
   # 3. รายการใบรับรองทั้งหมด (Certifications JSON)
   # =========================================================
   - name: certifications
-    label: Certifications (41+)
+    label: Certifications (145+)
     type: file
     path: content/certifications.json
     fields:
@@ -295,6 +295,7 @@ content:
                 - Google Cloud
                 - CMU Data & AI
                 - CMU Professional
+                - TH-AI Passport
           - { name: featured, label: Featured on Top, type: boolean, default: false }
           - { name: url, label: Credential Verification URL, type: string }
 
