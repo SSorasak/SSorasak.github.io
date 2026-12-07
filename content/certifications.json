@@ -456,7 +456,7 @@
     {
       "id": 42,
       "title": "AI Skills for Business Professionals",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -468,7 +468,7 @@
     {
       "id": 43,
       "title": "AI Skills for Everyone",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -480,7 +480,7 @@
     {
       "id": 44,
       "title": "AI Basic: ทักษะเอไอระดับพื้นฐาน",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -492,7 +492,7 @@
     {
       "id": 45,
       "title": "Prompt Engineering with GitHub Copilot",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -504,7 +504,7 @@
     {
       "id": 46,
       "title": "Enhance Pipeline Security with Azure DevOps",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -516,7 +516,7 @@
     {
       "id": 47,
       "title": "Cloud-native with Azure Container Apps",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -528,7 +528,7 @@
     {
       "id": 48,
       "title": "AI Skills for Social Impact",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -540,7 +540,7 @@
     {
       "id": 49,
       "title": "Azure AI - Zero to Hero",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -552,7 +552,7 @@
     {
       "id": 50,
       "title": "Microsoft 365 Copilots with Use Cases",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -564,7 +564,7 @@
     {
       "id": 51,
       "title": "Power BI for Beginners",
-      "issuer": "TH-AI Passport · Microsoft",
+      "issuer": "Microsoft",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -576,7 +576,7 @@
     {
       "id": 52,
       "title": "ปัญญาประดิษฐ์เพื่อนคู่คิด Tool Kit เพื่อความสุขสำเร็จ",
-      "issuer": "TH-AI Passport · Google",
+      "issuer": "Google",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -588,7 +588,7 @@
     {
       "id": 53,
       "title": "อัปเกรดชีวิตมหาวิทยาลัยให้ง่ายและไวขึ้นด้วย Gemini และ Notebook LM",
-      "issuer": "TH-AI Passport · Google",
+      "issuer": "Google",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -600,7 +600,7 @@
     {
       "id": 54,
       "title": "AI Capabilities and Limitations",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -612,7 +612,7 @@
     {
       "id": 55,
       "title": "AI Fluency for Builders",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -624,7 +624,7 @@
     {
       "id": 56,
       "title": "Claude Code 101",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -636,7 +636,7 @@
     {
       "id": 57,
       "title": "Claude Code in Action",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -648,7 +648,7 @@
     {
       "id": 58,
       "title": "Claude Platform 101",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -660,7 +660,7 @@
     {
       "id": 59,
       "title": "AI Fluency for Small Businesses",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -672,7 +672,7 @@
     {
       "id": 60,
       "title": "AI Fluency for pK-12 Educators",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -684,7 +684,7 @@
     {
       "id": 61,
       "title": "Introduction to agent skills",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -696,7 +696,7 @@
     {
       "id": 62,
       "title": "Introduction to subagents",
-      "issuer": "TH-AI Passport · Anthropic",
+      "issuer": "Anthropic",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -708,7 +708,7 @@
     {
       "id": 63,
       "title": "จัดระเบียบงานและสร้างระบบอัตโนมัติด้วย AI",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -720,7 +720,7 @@
     {
       "id": 64,
       "title": "ใช้ AI ช่วยทำงานกลุ่มและจัดการโปรเจกต์",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -732,7 +732,7 @@
     {
       "id": 65,
       "title": "เทคนิคการเขียน Prompt เบื้องต้น",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -744,7 +744,7 @@
     {
       "id": 66,
       "title": "ใช้ AI ช่วยค้นคว้า เขียนงาน และเตรียมสอบอย่างมีประสิทธิภาพ",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -756,7 +756,7 @@
     {
       "id": 67,
       "title": "ปลดล็อก ChatGPT ขั้นสูง",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -768,7 +768,7 @@
     {
       "id": 68,
       "title": "แนะนำการใช้งาน ChatGPT สำหรับผู้เริ่มต้น",
-      "issuer": "TH-AI Passport · OpenAI",
+      "issuer": "OpenAI",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1128,7 +1128,7 @@
     {
       "id": 98,
       "title": "ทำงานให้ smart กว่าเดิมด้วย AI",
-      "issuer": "TH-AI Passport · Canva",
+      "issuer": "Canva",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1152,7 +1152,7 @@
     {
       "id": 100,
       "title": "Data Science, Engineer, Big Data & Visualization",
-      "issuer": "TH-AI Passport · AIAT",
+      "issuer": "AIAT",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1164,7 +1164,7 @@
     {
       "id": 101,
       "title": "Machine Learning",
-      "issuer": "TH-AI Passport · AIAT",
+      "issuer": "AIAT",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1296,7 +1296,7 @@
     {
       "id": 112,
       "title": "Prompt analysis: Prompt นี้ดีแล้วหรือยัง?",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1308,7 +1308,7 @@
     {
       "id": 113,
       "title": "ปรับวิธีคิดจาก Coder สู่ AI Orchestrator เพื่อพัฒนาซอฟต์แวร์อย่างมืออาชีพ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1320,7 +1320,7 @@
     {
       "id": 114,
       "title": "การตรวจสอบความครอบคลุมของโค้ด และตรวจช่องโหว่ Web App ตามมาตรฐาน OWASP",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1332,7 +1332,7 @@
     {
       "id": 115,
       "title": "การบริหาร Context window เพื่อการใช้ AI อย่างคุ้มค่า",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1344,7 +1344,7 @@
     {
       "id": 116,
       "title": "แก้ปมโค้ดตกรุ่นและปัญหา Syntax เก่าด้วย MCP และเครื่องมือ Context7",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1356,7 +1356,7 @@
     {
       "id": 117,
       "title": "การตรวจสอบและปรับปรุงผลลัพธ์จาก AI ฉบับเริ่มต้น",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1368,7 +1368,7 @@
     {
       "id": 118,
       "title": "สูตรลับสั่งงาน AI ให้ได้งานตรงใจ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1380,7 +1380,7 @@
     {
       "id": 119,
       "title": "คุยกับ AI ด้วยเสียง เร็วกว่าพิมพ์หลายเท่า",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1392,7 +1392,7 @@
     {
       "id": 120,
       "title": "รู้จัก AI ผู้ช่วยคนใหม่ที่ทำงานให้คุณได้ 24 ชั่วโมง",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1404,7 +1404,7 @@
     {
       "id": 121,
       "title": "เริ่มแชตแรกอย่างมั่นใจ ใน 5 นาที",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1416,7 +1416,7 @@
     {
       "id": 122,
       "title": "เขียนงานคู่กับ AI เหมือนมีบรรณาธิการส่วนตัว",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1428,7 +1428,7 @@
     {
       "id": 123,
       "title": "แนวคิดพื้นฐาน Software Engineering และการออกแบบลูปงาน SDLC ด้วย AI",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1440,7 +1440,7 @@
     {
       "id": 124,
       "title": "เทคนิคการจัดการ Context และการออกแบบระบบการทำงานร่วมกับ AI",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1452,7 +1452,7 @@
     {
       "id": 125,
       "title": "เสกภาพสวยด้วยคำพูด ไม่ต้องเป็นดีไซเนอร์",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1464,7 +1464,7 @@
     {
       "id": 126,
       "title": "จากไอเดียในหัว สู่สไลด์พร้อมนำเสนอ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1476,7 +1476,7 @@
     {
       "id": 127,
       "title": "ปรับ AI ให้รู้ใจ เหมือนผู้ช่วยที่ทำงานด้วยกันมาหลายปี",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1488,7 +1488,7 @@
     {
       "id": 128,
       "title": "ค้นให้ไว วิจัยให้ลึก ได้รายงานพร้อมอ้างอิงในไม่กี่นาที",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1500,7 +1500,7 @@
     {
       "id": 129,
       "title": "จัดระเบียบงานให้ AI รู้บริบทครบ จบในที่เดียว",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1512,7 +1512,7 @@
     {
       "id": 130,
       "title": "คลังคำสั่งเด็ด ใช้ได้จริงทุกวัน ทุกอาชีพ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1524,7 +1524,7 @@
     {
       "id": 131,
       "title": "การใช้ AI Workflow ช่วยแตกรายการงานย่อย จาก Requirement และกระบวนการ Code Review",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1536,7 +1536,7 @@
     {
       "id": 132,
       "title": "เวิร์กชอปการเขียนระบบทดสอบ และการใช้ AI ค้นหา Coverage Gap พร้อม Refactor โค้ด",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1548,7 +1548,7 @@
     {
       "id": 133,
       "title": "เทคนิคสั่ง AI เจนโค้ดและวางโครงสร้างระบบ (System Architecture) จากเอกสาร PRD",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1560,7 +1560,7 @@
     {
       "id": 134,
       "title": "การออกแบบ Test Case, Test Data และการสร้าง AI Workflow เพื่อแก้บั๊กและทดสอบระบบ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1572,7 +1572,7 @@
     {
       "id": 135,
       "title": "ควบคุมต้นทุนและประสิทธิภาพ AI อย่าง Professional",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1584,7 +1584,7 @@
     {
       "id": 136,
       "title": "การแกะระบบโค้ดเก่าและวิเคราะห์ผลกระทบด้วย AI",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1596,7 +1596,7 @@
     {
       "id": 137,
       "title": "การแนบไฟล์สร้าง Context ให้ AI เพื่อผลลัพธ์ที่มีคุณภาพ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1608,7 +1608,7 @@
     {
       "id": 138,
       "title": "เทคนิคการใช้ Gen AI สำหรับมือใหม่",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1620,7 +1620,7 @@
     {
       "id": 139,
       "title": "คู่มือสร้างทักษะการใช้ AI อย่างเป็นระบบ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1632,7 +1632,7 @@
     {
       "id": 140,
       "title": "สร้างผู้ช่วย AI เฉพาะทางในแบบของคุณ",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1644,7 +1644,7 @@
     {
       "id": 141,
       "title": "AI เพื่อการส่งมอบและดูแลระบบซอฟต์แวร์ (AI for Software Delivery)",
-      "issuer": "TH-AI Passport · SKILLOGY",
+      "issuer": "SKILLOGY",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1656,7 +1656,7 @@
     {
       "id": 142,
       "title": "มารู้จักกับ Canva Visual Suite",
-      "issuer": "TH-AI Passport · Canva",
+      "issuer": "Canva",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1668,7 +1668,7 @@
     {
       "id": 143,
       "title": "ทำคอนเทนต์ให้ปังด้วย Canva",
-      "issuer": "TH-AI Passport · Canva",
+      "issuer": "Canva",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1680,7 +1680,7 @@
     {
       "id": 144,
       "title": "Data Science",
-      "issuer": "TH-AI Passport · AIAT",
+      "issuer": "AIAT",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",
@@ -1692,7 +1692,7 @@
     {
       "id": 145,
       "title": "แพลนการสอนได้ง่ายขึ้นกว่าเดิมด้วย Canva AI",
-      "issuer": "TH-AI Passport · Canva",
+      "issuer": "Canva",
       "year": 2026,
       "month": "Dec",
       "monthTh": "ธ.ค.",

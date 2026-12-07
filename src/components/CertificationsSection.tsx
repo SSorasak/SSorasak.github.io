@@ -255,8 +255,14 @@ export function CertificationsSection({
                 </div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
                   <span>{cert.issuer}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono text-[11px]">{cert.category}</span>
+                  {cert.issuer !== cert.category && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono text-[11px]">
+                        {cert.category}
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
 
