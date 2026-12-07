@@ -2,7 +2,11 @@
 
 import { useState } from 'react';
 import { Award, ExternalLink } from 'lucide-react';
-import type { Certification, CertificationCategory } from '@/lib/content';
+import type {
+  Certification,
+  CertificationCategory,
+  CertificationSubCategory,
+} from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
 
 const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
@@ -11,6 +15,16 @@ const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
   'Google Cloud',
   'CMU Data & AI',
   'CMU Professional',
+  'TH-AI Passport',
+] as const;
+
+// กลุ่มย่อยสำหรับหมวดหมู่ TH-AI Passport
+const TH_AI_SUBCATEGORIES: readonly ('All' | CertificationSubCategory)[] = [
+  'All',
+  'Microsoft',
+  'Google',
+  'Anthropic',
+  'OpenAI',
   'TH-AI Passport',
 ] as const;
 
@@ -35,17 +49,39 @@ export function CertificationsSection({
   const [activeCategory, setActiveCategory] = useState<
     'All' | CertificationCategory
   >('All');
+  const [activeSubCategory, setActiveSubCategory] = useState<
+    'All' | CertificationSubCategory
+  >('All');
 
   const featuredCerts = certifications.filter((c) => c.featured);
-  const filteredCerts =
-    activeCategory === 'All'
-      ? certifications
-      : certifications.filter((c) => c.category === activeCategory);
+  const thAiCerts = certifications.filter(
+    (c) => c.category === 'TH-AI Passport'
+  );
+
+  const filteredCerts = certifications.filter((c) => {
+    if (activeCategory === 'All') return true;
+    if (c.category !== activeCategory) return false;
+    if (activeCategory === 'TH-AI Passport' && activeSubCategory !== 'All') {
+      return (c.subCategory ?? 'TH-AI Passport') === activeSubCategory;
+    }
+    return true;
+  });
 
   const getCount = (cat: 'All' | CertificationCategory) =>
     cat === 'All'
       ? certifications.length
       : certifications.filter((c) => c.category === cat).length;
+
+  const getSubCount = (sub: 'All' | CertificationSubCategory) =>
+    sub === 'All'
+      ? thAiCerts.length
+      : thAiCerts.filter((c) => (c.subCategory ?? 'TH-AI Passport') === sub)
+          .length;
+
+  const handleCategoryChange = (cat: 'All' | CertificationCategory) => {
+    setActiveCategory(cat);
+    setActiveSubCategory('All');
+  };
 
   const formatPeriod = (cert: Certification) => {
     const monthStr = locale === 'th' ? cert.monthTh || cert.month : cert.month;
@@ -133,7 +169,7 @@ export function CertificationsSection({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => handleCategoryChange(cat)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                     isActive
                       ? 'border-primary bg-primary text-white'
@@ -153,6 +189,50 @@ export function CertificationsSection({
             })}
           </div>
         </div>
+
+        {/* ตัวกรองกลุ่มย่อยเฉพาะเมื่อเลือกหมวด TH-AI Passport */}
+        {activeCategory === 'TH-AI Passport' && (
+          <div className="no-print mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
+            <span className="text-xs font-medium text-ink-muted">
+              {locale === 'th' ? 'กลุ่มย่อย:' : 'Provider:'}
+            </span>
+            <div
+              role="tablist"
+              aria-label="TH-AI Passport provider filter"
+              className="flex flex-wrap gap-1.5"
+            >
+              {TH_AI_SUBCATEGORIES.map((sub) => {
+                const isActive = activeSubCategory === sub;
+                const label = sub === 'All' ? filterAllLabel : sub;
+                return (
+                  <button
+                    key={sub}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveSubCategory(sub)}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium transition-colors ${
+                      isActive
+                        ? 'border-emeraldAccent bg-emeraldAccent/15 text-emeraldAccent'
+                        : 'border-border-subtle bg-surface-card text-ink-muted hover:border-emeraldAccent/40 hover:text-ink'
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span
+                      className={`rounded px-1 font-mono text-[11px] tabular-nums ${
+                        isActive
+                          ? 'bg-emeraldAccent/20 text-emeraldAccent'
+                          : 'bg-surface text-ink-muted'
+                      }`}
+                    >
+                      {getSubCount(sub)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface-card">
           {filteredCerts.map((cert) => (

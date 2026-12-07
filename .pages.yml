@@ -296,6 +296,18 @@ content:
                 - CMU Data & AI
                 - CMU Professional
                 - TH-AI Passport
+          - name: subCategory
+            label: Sub-Category (TH-AI Passport)
+            type: select
+            required: false
+            options:
+              values:
+                - ""
+                - Microsoft
+                - Google
+                - Anthropic
+                - OpenAI
+                - TH-AI Passport
           - { name: featured, label: Featured on Top, type: boolean, default: false }
           - { name: url, label: Credential Verification URL, type: string }
 

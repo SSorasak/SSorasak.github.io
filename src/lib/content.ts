@@ -131,6 +131,13 @@ export type CertificationCategory =
   | 'CMU Professional'
   | 'TH-AI Passport';
 
+export type CertificationSubCategory =
+  | 'Microsoft'
+  | 'Google'
+  | 'Anthropic'
+  | 'OpenAI'
+  | 'TH-AI Passport';
+
 export interface Certification {
   id: string;
   title: string;
@@ -139,6 +146,7 @@ export interface Certification {
   month: string;
   monthTh: string;
   category: CertificationCategory;
+  subCategory?: CertificationSubCategory;
   featured: boolean;
   url: string;
 }
