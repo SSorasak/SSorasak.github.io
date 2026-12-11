@@ -16,9 +16,10 @@ const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
   'CMU Data & AI',
   'CMU Professional',
   'TH-AI Passport',
+  'ThaiMOOC',
 ] as const;
 
-// กลุ่มย่อยสำหรับหมวดหมู่ TH-AI Passport
+// ลำดับกลุ่มย่อยสำหรับหมวดหมู่ TH-AI Passport
 const TH_AI_SUBCATEGORIES: readonly ('All' | CertificationSubCategory)[] = [
   'All',
   'Microsoft',
@@ -54,15 +55,42 @@ export function CertificationsSection({
   >('All');
 
   const featuredCerts = certifications.filter((c) => c.featured);
-  const thAiCerts = certifications.filter(
-    (c) => c.category === 'TH-AI Passport'
-  );
+
+  // รายการใบรับรองในหมวดหมู่หลักที่กำลังเลือก (สำหรับสร้างและนับจำนวนกลุ่มย่อย)
+  const categoryCerts =
+    activeCategory === 'All'
+      ? certifications
+      : certifications.filter((c) => c.category === activeCategory);
+
+  // สร้างรายการกลุ่มย่อยตามหมวดหมู่ที่เลือก (รองรับทั้ง TH-AI Passport และ ThaiMOOC)
+  const subCategories: readonly ('All' | CertificationSubCategory)[] = (() => {
+    if (activeCategory === 'TH-AI Passport') {
+      return TH_AI_SUBCATEGORIES;
+    }
+    if (activeCategory === 'ThaiMOOC') {
+      const seen = new Set<string>();
+      const orgs: string[] = [];
+      for (const c of categoryCerts) {
+        const sub = c.subCategory || c.issuer;
+        if (sub && !seen.has(sub)) {
+          seen.add(sub);
+          orgs.push(sub);
+        }
+      }
+      return ['All', ...orgs];
+    }
+    return [];
+  })();
+
+  const hasSubCategories = subCategories.length > 1;
 
   const filteredCerts = certifications.filter((c) => {
     if (activeCategory === 'All') return true;
     if (c.category !== activeCategory) return false;
-    if (activeCategory === 'TH-AI Passport' && activeSubCategory !== 'All') {
-      return (c.subCategory ?? 'TH-AI Passport') === activeSubCategory;
+    if (hasSubCategories && activeSubCategory !== 'All') {
+      const fallbackSub =
+        activeCategory === 'TH-AI Passport' ? 'TH-AI Passport' : c.issuer;
+      return (c.subCategory ?? fallbackSub) === activeSubCategory;
     }
     return true;
   });
@@ -72,11 +100,14 @@ export function CertificationsSection({
       ? certifications.length
       : certifications.filter((c) => c.category === cat).length;
 
-  const getSubCount = (sub: 'All' | CertificationSubCategory) =>
-    sub === 'All'
-      ? thAiCerts.length
-      : thAiCerts.filter((c) => (c.subCategory ?? 'TH-AI Passport') === sub)
-          .length;
+  const getSubCount = (sub: 'All' | CertificationSubCategory) => {
+    if (sub === 'All') return categoryCerts.length;
+    return categoryCerts.filter((c) => {
+      const fallbackSub =
+        activeCategory === 'TH-AI Passport' ? 'TH-AI Passport' : c.issuer;
+      return (c.subCategory ?? fallbackSub) === sub;
+    }).length;
+  };
 
   const handleCategoryChange = (cat: 'All' | CertificationCategory) => {
     setActiveCategory(cat);
@@ -190,18 +221,24 @@ export function CertificationsSection({
           </div>
         </div>
 
-        {/* ตัวกรองกลุ่มย่อยเฉพาะเมื่อเลือกหมวด TH-AI Passport */}
-        {activeCategory === 'TH-AI Passport' && (
+        {/* ตัวกรองกลุ่มย่อยเฉพาะเมื่อเลือกหมวดที่มีกลุ่มย่อย (TH-AI Passport / ThaiMOOC) */}
+        {hasSubCategories && (
           <div className="no-print mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5">
             <span className="text-xs font-medium text-ink-muted">
-              {locale === 'th' ? 'กลุ่มย่อย:' : 'Provider:'}
+              {activeCategory === 'ThaiMOOC'
+                ? locale === 'th'
+                  ? 'หน่วยงาน:'
+                  : 'Institution:'
+                : locale === 'th'
+                  ? 'กลุ่มย่อย:'
+                  : 'Provider:'}
             </span>
             <div
               role="tablist"
-              aria-label="TH-AI Passport provider filter"
+              aria-label={`${activeCategory} sub-category filter`}
               className="flex flex-wrap gap-1.5"
             >
-              {TH_AI_SUBCATEGORIES.map((sub) => {
+              {subCategories.map((sub) => {
                 const isActive = activeSubCategory === sub;
                 const label = sub === 'All' ? filterAllLabel : sub;
                 return (

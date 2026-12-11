@@ -129,14 +129,10 @@ export type CertificationCategory =
   | 'Google Cloud'
   | 'CMU Data & AI'
   | 'CMU Professional'
-  | 'TH-AI Passport';
+  | 'TH-AI Passport'
+  | 'ThaiMOOC';
 
-export type CertificationSubCategory =
-  | 'Microsoft'
-  | 'Google'
-  | 'Anthropic'
-  | 'OpenAI'
-  | 'TH-AI Passport';
+export type CertificationSubCategory = string;
 
 export interface Certification {
   id: string;

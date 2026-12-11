@@ -268,7 +268,7 @@ content:
   # 3. รายการใบรับรองทั้งหมด (Certifications JSON)
   # =========================================================
   - name: certifications
-    label: Certifications (145+)
+    label: Certifications (151+)
     type: file
     path: content/certifications.json
     fields:
@@ -296,18 +296,8 @@ content:
                 - CMU Data & AI
                 - CMU Professional
                 - TH-AI Passport
-          - name: subCategory
-            label: Sub-Category (TH-AI Passport)
-            type: select
-            required: false
-            options:
-              values:
-                - ""
-                - Microsoft
-                - Google
-                - Anthropic
-                - OpenAI
-                - TH-AI Passport
+                - ThaiMOOC
+          - { name: subCategory, label: Sub-Category / Institution (TH-AI Passport or ThaiMOOC), type: string }
           - { name: featured, label: Featured on Top, type: boolean, default: false }
           - { name: url, label: Credential Verification URL, type: string }
 
