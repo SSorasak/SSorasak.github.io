@@ -1,5 +1,5 @@
 {
-  "total": 151,
+  "total": 152,
   "updatedAt": "2026-12",
   "items": [
     {
@@ -572,6 +572,18 @@
       "subCategory": "Microsoft",
       "featured": false,
       "url": "https://de.aipass.net/lms/share/certificate/dc92445275774040af94fe5ecf492aff"
+    },
+    {
+      "id": 152,
+      "title": "Gemini Enterprise",
+      "issuer": "Google",
+      "year": 2026,
+      "month": "Dec",
+      "monthTh": "ธ.ค.",
+      "category": "TH-AI Passport",
+      "subCategory": "Google",
+      "featured": false,
+      "url": "https://de.aipass.net/lms/share/certificate/fb0b704d661528b9f9fdc7ba88e003ce"
     },
     {
       "id": 52,

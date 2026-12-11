@@ -149,7 +149,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       languagesTitle: 'Languages',
       certificationsTitle: 'Verified Certifications',
       certificationsSubtitle:
-        'All 151 verifiable credentials across Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport, and ThaiMOOC.',
+        'All 152 verifiable credentials across Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport, and ThaiMOOC.',
       featuredCertsLabel: 'Featured Certifications',
       allCertsLabel: 'All Certifications',
       verifyCredential: 'Verify',
@@ -248,7 +248,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       languagesTitle: 'ทักษะทางภาษา',
       certificationsTitle: 'ใบรับรองและวุฒิบัตรที่ตรวจสอบได้',
       certificationsSubtitle:
-        'รวมใบรับรองทั้งหมด 151 รายการ ด้าน Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport และ ThaiMOOC พร้อมลิงก์ตรวจสอบจริง',
+        'รวมใบรับรองทั้งหมด 152 รายการ ด้าน Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport และ ThaiMOOC พร้อมลิงก์ตรวจสอบจริง',
       featuredCertsLabel: 'ใบรับรองสำคัญ (Featured)',
       allCertsLabel: 'ใบรับรองทั้งหมด',
       verifyCredential: 'ตรวจสอบลิงก์',

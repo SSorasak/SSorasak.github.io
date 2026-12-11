@@ -268,7 +268,7 @@ content:
   # 3. รายการใบรับรองทั้งหมด (Certifications JSON)
   # =========================================================
   - name: certifications
-    label: Certifications (151+)
+    label: Certifications (152+)
     type: file
     path: content/certifications.json
     fields:
