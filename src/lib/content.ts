@@ -6,8 +6,11 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeHighlight from 'rehype-highlight';
+import rehypeExternalLinks from 'rehype-external-links';
 import rehypeStringify from 'rehype-stringify';
+import { z } from 'zod';
 import type { Locale } from './i18n';
 
 // ตำแหน่งโฟลเดอร์ content หลักของโปรเจกต์
@@ -186,6 +189,8 @@ export interface ProjectItem extends ProjectFrontmatter {
   readingTimeMinutes: number;
 }
 
+export type ProjectSummary = Omit<ProjectItem, 'content' | 'htmlContent'>;
+
 export interface BlogFrontmatter {
   title: string;
   slug: string;
@@ -194,6 +199,7 @@ export interface BlogFrontmatter {
   updatedAt?: string;
   tags: string[];
   coverImage?: string;
+  featured?: boolean;
   draft?: boolean;
 }
 
@@ -211,9 +217,302 @@ export interface BlogPost extends BlogFrontmatter {
   headings: TocHeading[];
 }
 
+export type BlogPostSummary = Omit<BlogPost, 'content' | 'htmlContent' | 'headings'>;
+
 // =========================================================
-// Helper Functions สำหรับ Markdown, Reading Time และ Table of Contents
+// Zod Runtime Schemas สำหรับตรวจสอบความถูกต้องของเนื้อหาตอน Build Time
 // =========================================================
+
+const dateLikeToString = z
+  .union([z.string(), z.date()])
+  .transform((val) => (val instanceof Date ? val.toISOString().slice(0, 10) : val));
+
+const optionalNonEmptyString = z
+  .string()
+  .optional()
+  .nullable()
+  .transform((val) => (val && val.trim().length > 0 ? val : undefined));
+
+const ProfileSchema = z.object({
+  name: z.string().min(1),
+  nativeName: z.string().default(''),
+  role: z.string().min(1),
+  tagline: z.string().min(1),
+  location: z.string().default(''),
+  availabilityBadge: z.string().default(''),
+  avatar: z.string().default('/images/profile.jpg?v=2'),
+  hero: z.object({
+    greeting: z.string().default(''),
+    headline: z.string().min(1),
+    subheadline: z.string().min(1),
+    primaryCta: z.string().default(''),
+    secondaryCta: z.string().default(''),
+  }),
+  highlights: z
+    .array(
+      z.object({
+        value: z.string().min(1),
+        label: z.string().min(1),
+        detail: z.string().default(''),
+      })
+    )
+    .default([]),
+  about: z.object({
+    summary: z.array(z.string()).default([]),
+    valuePropositions: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          description: z.string().min(1),
+        })
+      )
+      .default([]),
+  }),
+  experience: z
+    .array(
+      z.object({
+        role: z.string().min(1),
+        company: z.string().min(1),
+        period: z.string().min(1),
+        duration: z.string().default(''),
+        industry: z.string().default(''),
+        location: z.string().default(''),
+        summary: z.string().default(''),
+        highlights: z.array(z.string()).default([]),
+        tools: z.array(z.string()).default([]),
+      })
+    )
+    .default([]),
+  education: z.object({
+    degree: z.string().min(1),
+    minor: z.string().default(''),
+    institution: z.string().min(1),
+    faculty: z.string().default(''),
+    period: z.string().min(1),
+    gpa: z.string().default(''),
+    honors: z.string().default(''),
+    thesisTitle: z.string().default(''),
+    courseworkHighlights: z.array(z.string()).default([]),
+  }),
+  publications: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        journal: z.string().min(1),
+        volume: z.string().default(''),
+        role: z.string().default(''),
+        institution: z.string().default(''),
+        summary: z.string().default(''),
+        url: optionalNonEmptyString,
+      })
+    )
+    .default([]),
+  skills: z
+    .array(
+      z.object({
+        category: z.string().min(1),
+        level: z.string().default(''),
+        items: z.array(z.string()).default([]),
+      })
+    )
+    .default([]),
+  softSkills: z.array(z.string()).default([]),
+  languages: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        level: z.string().min(1),
+        note: z.string().default(''),
+      })
+    )
+    .default([]),
+  services: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        title: z.string().min(1),
+        description: z.string().min(1),
+        deliverables: z.array(z.string()).default([]),
+        tools: z.array(z.string()).default([]),
+      })
+    )
+    .default([]),
+  contact: z.object({
+    email: z.string().min(1),
+    linkedin: z.string().default(''),
+    github: z.string().default(''),
+    location: z.string().default(''),
+    lineId: z.string().default(''),
+    resumePdfUrl: z.string().default(''),
+    phone: z.string().default(''),
+  }),
+});
+
+const CertificationCategoryEnum = z.enum([
+  'Professional',
+  'Google Cloud',
+  'CMU Data & AI',
+  'CMU Professional',
+  'TH-AI Passport',
+  'ThaiMOOC',
+]);
+
+const CertificationSchema = z.object({
+  id: z.union([z.string().min(1), z.number()]).transform(String),
+  title: z.string().min(1),
+  issuer: z.string().min(1),
+  year: z.coerce.number().int(),
+  month: z.string().default(''),
+  monthTh: z.string().default(''),
+  category: CertificationCategoryEnum,
+  subCategory: optionalNonEmptyString,
+  featured: z.boolean().default(false),
+  url: z.string().default(''),
+});
+
+const CertificationsFileSchema = z.union([
+  z.array(CertificationSchema).transform((items) => ({
+    total: items.length,
+    updatedAt: '',
+    items,
+  })),
+  z
+    .object({
+      total: z.number().int().optional(),
+      updatedAt: z.string().optional().default(''),
+      items: z.array(CertificationSchema).default([]),
+    })
+    .transform((data) => ({
+      total: data.total ?? data.items.length,
+      updatedAt: data.updatedAt,
+      items: data.items,
+    })),
+]);
+
+const ProjectCategoryEnum = z.enum(['DA/BI', 'DE', 'DS/ML', 'Research']);
+const EmbedProviderEnum = z.enum(['powerbi', 'looker', 'tableau', 'other', '']);
+
+const ProjectFrontmatterSchema = z.object({
+  title: z.string().min(1).optional(),
+  slug: z.string().min(1).optional(),
+  summary: z.string().default(''),
+  date: dateLikeToString.optional().default(''),
+  period: optionalNonEmptyString,
+  role: optionalNonEmptyString,
+  category: ProjectCategoryEnum.default('DA/BI'),
+  featured: z.boolean().optional().default(false),
+  tags: z.array(z.string()).optional().default([]),
+  coverImage: optionalNonEmptyString,
+  githubUrl: optionalNonEmptyString,
+  demoUrl: optionalNonEmptyString,
+  embedUrl: optionalNonEmptyString,
+  embedProvider: EmbedProviderEnum.optional()
+    .nullable()
+    .transform((val) => (val || undefined) as EmbedProvider | undefined),
+  metrics: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        value: z.string().min(1),
+      })
+    )
+    .optional(),
+});
+
+const BlogFrontmatterSchema = z.object({
+  title: z.string().min(1).optional(),
+  slug: z.string().min(1).optional(),
+  summary: z.string().default(''),
+  publishedAt: dateLikeToString.optional().default(''),
+  updatedAt: dateLikeToString
+    .optional()
+    .nullable()
+    .transform((val) => (val && val.trim().length > 0 ? val : undefined)),
+  tags: z.array(z.string()).optional().default([]),
+  coverImage: optionalNonEmptyString,
+  featured: z.boolean().optional().default(false),
+  draft: z.boolean().optional().default(false),
+});
+
+// =========================================================
+// Helper Functions สำหรับ Markdown, Sanitization, Reading Time และ TOC
+// =========================================================
+
+// กฎ rehype-sanitize ที่ปลอดภัยแต่ยังคง id ของ headings, language-* class ของโค้ด และโครงสร้างตาราง GFM
+type SanitizeSchema = NonNullable<Parameters<typeof rehypeSanitize>[0]>;
+
+const SANITIZE_SCHEMA: SanitizeSchema = {
+  ...defaultSchema,
+  clobberPrefix: '',
+  attributes: {
+    ...defaultSchema.attributes,
+    h1: [...(defaultSchema.attributes?.h1 || []), 'id'],
+    h2: [...(defaultSchema.attributes?.h2 || []), 'id'],
+    h3: [...(defaultSchema.attributes?.h3 || []), 'id'],
+    h4: [...(defaultSchema.attributes?.h4 || []), 'id'],
+    h5: [...(defaultSchema.attributes?.h5 || []), 'id'],
+    h6: [...(defaultSchema.attributes?.h6 || []), 'id'],
+    code: [...(defaultSchema.attributes?.code || []), ['className', /^language-./]],
+    pre: [...(defaultSchema.attributes?.pre || []), ['className', /^language-./]],
+    th: [...(defaultSchema.attributes?.th || []), 'align'],
+    td: [...(defaultSchema.attributes?.td || []), 'align'],
+    img: [...(defaultSchema.attributes?.img || []), 'src', 'alt', 'title', 'width', 'height'],
+  },
+};
+
+interface HastNode {
+  type: string;
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+/**
+ * Rehype plugin สำหรับเพิ่มประสิทธิภาพรูปภาพใน Markdown (loading="lazy", decoding="async")
+ * และห่อแท็ก <table> ด้วย <div class="overflow-x-auto"> เพื่อไม่ให้ตารางล้นจอมือถือ
+ */
+function rehypeEnhanceMediaAndTables() {
+  const transformChildren = (parent: HastNode) => {
+    if (!Array.isArray(parent.children)) return;
+
+    for (let i = 0; i < parent.children.length; i++) {
+      const node = parent.children[i];
+      if (node.type !== 'element') continue;
+
+      if (node.tagName === 'img') {
+        node.properties = {
+          ...(node.properties || {}),
+          loading: 'lazy',
+          decoding: 'async',
+        };
+      }
+
+      if (node.tagName === 'table') {
+        const parentClasses = Array.isArray(parent.properties?.className)
+          ? parent.properties?.className
+          : [];
+        const alreadyWrapped =
+          parent.tagName === 'div' && parentClasses.includes('overflow-x-auto');
+
+        if (!alreadyWrapped) {
+          parent.children[i] = {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['overflow-x-auto'] },
+            children: [node],
+          };
+          continue;
+        }
+      }
+
+      transformChildren(node);
+    }
+  };
+
+  return (tree: HastNode) => {
+    transformChildren(tree);
+  };
+}
 
 /**
  * คำนวณเวลาในการอ่านโดยประมาณ (รองรับทั้งภาษาอังกฤษและภาษาไทย)
@@ -254,7 +553,9 @@ function extractHeadingsFromHtml(html: string): TocHeading[] {
 }
 
 /**
- * แปลงเนื้อหา Markdown / MDX เป็น Static HTML พร้อมตาราง GFM, Heading IDs และ Syntax Highlighting
+ * แปลงเนื้อหา Markdown / MDX เป็น Static HTML อย่างปลอดภัย
+ * พร้อมตาราง GFM (ห่อ overflow-x-auto), Heading IDs, Sanitization, Syntax Highlighting,
+ * External Link Safety และ Lazy-loaded Images
  */
 export async function markdownToHtml(
   markdown: string
@@ -264,7 +565,13 @@ export async function markdownToHtml(
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeSanitize, SANITIZE_SCHEMA)
     .use(rehypeHighlight, { detect: true, ignoreMissing: true })
+    .use(rehypeExternalLinks, {
+      target: '_blank',
+      rel: ['noopener', 'noreferrer'],
+    })
+    .use(rehypeEnhanceMediaAndTables)
     .use(rehypeStringify)
     .process(markdown);
 
@@ -293,13 +600,13 @@ function findFileBySlug(dirPath: string, slug: string): string | null {
 }
 
 // =========================================================
-// Static Content Loaders (อ่านจากไฟล์ใน content/ ตอน Build Time)
+// Static Content Loaders (อ่านและ Validate ด้วย Zod ตอน Build Time)
 // =========================================================
 
 export function getProfile(locale: Locale): ProfileData {
   const filePath = path.join(CONTENT_DIR, 'profile', `${locale}.json`);
   const raw = fs.readFileSync(filePath, 'utf-8');
-  return JSON.parse(raw) as ProfileData;
+  return ProfileSchema.parse(JSON.parse(raw));
 }
 
 export function getCertificationsData(): CertificationsFile {
@@ -308,16 +615,7 @@ export function getCertificationsData(): CertificationsFile {
     return { total: 0, updatedAt: '', items: [] };
   }
   const raw = fs.readFileSync(filePath, 'utf-8');
-  const parsed = JSON.parse(raw) as Certification[] | CertificationsFile;
-  if (Array.isArray(parsed)) {
-    return { total: parsed.length, updatedAt: '', items: parsed };
-  }
-  const items = Array.isArray(parsed.items) ? parsed.items : [];
-  return {
-    total: parsed.total ?? items.length,
-    updatedAt: parsed.updatedAt ?? '',
-    items,
-  };
+  return CertificationsFileSchema.parse(JSON.parse(raw));
 }
 
 export function getCertifications(): Certification[] {
@@ -333,6 +631,56 @@ export function getAllProjectSlugs(locale: Locale): string[] {
   return listContentFiles(dirPath).map((file) => file.replace(/\.(mdx|md)$/, ''));
 }
 
+function parseProjectSummaryFromFile(
+  locale: Locale,
+  slug: string,
+  filePath: string
+): { summaryItem: ProjectSummary; content: string } {
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const { data, content } = matter(raw);
+  const frontmatter = ProjectFrontmatterSchema.parse(data);
+
+  const summaryItem: ProjectSummary = {
+    title: frontmatter.title ?? slug,
+    slug: frontmatter.slug ?? slug,
+    summary: frontmatter.summary,
+    date: frontmatter.date,
+    period: frontmatter.period,
+    role: frontmatter.role,
+    category: frontmatter.category,
+    featured: frontmatter.featured,
+    tags: frontmatter.tags,
+    coverImage: frontmatter.coverImage,
+    githubUrl: frontmatter.githubUrl,
+    demoUrl: frontmatter.demoUrl,
+    embedUrl: frontmatter.embedUrl,
+    embedProvider: frontmatter.embedProvider,
+    metrics: frontmatter.metrics,
+    locale,
+    readingTimeMinutes: calculateReadingTime(content),
+  };
+
+  return { summaryItem, content };
+}
+
+/**
+ * ดึงรายการสรุปผลงาน (ไม่รวม content/htmlContent) สำหรับส่งให้ Client Component ลดขนาด RSC Payload
+ */
+export function getProjectSummaries(locale: Locale): ProjectSummary[] {
+  const dirPath = path.join(CONTENT_DIR, 'projects', locale);
+  const slugs = getAllProjectSlugs(locale);
+
+  const items: ProjectSummary[] = [];
+  for (const slug of slugs) {
+    const filePath = findFileBySlug(dirPath, slug);
+    if (!filePath) continue;
+    const { summaryItem } = parseProjectSummaryFromFile(locale, slug, filePath);
+    items.push(summaryItem);
+  }
+
+  return items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+
 export async function getProjectBySlug(
   locale: Locale,
   slug: string
@@ -343,31 +691,13 @@ export async function getProjectBySlug(
     return null;
   }
 
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(raw);
-  const frontmatter = data as Partial<ProjectFrontmatter>;
+  const { summaryItem, content } = parseProjectSummaryFromFile(locale, slug, filePath);
   const { html } = await markdownToHtml(content);
 
   return {
-    title: frontmatter.title ?? slug,
-    slug: frontmatter.slug ?? slug,
-    summary: frontmatter.summary ?? '',
-    date: frontmatter.date ? String(frontmatter.date) : '',
-    period: frontmatter.period || undefined,
-    role: frontmatter.role || undefined,
-    category: (frontmatter.category as ProjectCategory) ?? 'DA/BI',
-    featured: Boolean(frontmatter.featured),
-    tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
-    coverImage: frontmatter.coverImage || undefined,
-    githubUrl: frontmatter.githubUrl || undefined,
-    demoUrl: frontmatter.demoUrl || undefined,
-    embedUrl: frontmatter.embedUrl || undefined,
-    embedProvider: (frontmatter.embedProvider as EmbedProvider) || undefined,
-    metrics: Array.isArray(frontmatter.metrics) ? frontmatter.metrics : undefined,
-    locale,
+    ...summaryItem,
     content,
     htmlContent: html,
-    readingTimeMinutes: calculateReadingTime(content),
   };
 }
 
@@ -401,6 +731,60 @@ export function getAllBlogSlugs(locale: Locale, includeDrafts = false): string[]
     .filter((slug): slug is string => slug !== null);
 }
 
+function parseBlogSummaryFromFile(
+  locale: Locale,
+  slug: string,
+  filePath: string,
+  includeDrafts = false
+): { summaryItem: BlogPostSummary; content: string } | null {
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const { data, content } = matter(raw);
+  const frontmatter = BlogFrontmatterSchema.parse(data);
+
+  if (!includeDrafts && frontmatter.draft === true) {
+    return null;
+  }
+
+  const summaryItem: BlogPostSummary = {
+    title: frontmatter.title ?? slug,
+    slug: frontmatter.slug ?? slug,
+    summary: frontmatter.summary,
+    publishedAt: frontmatter.publishedAt,
+    updatedAt: frontmatter.updatedAt,
+    tags: frontmatter.tags,
+    coverImage: frontmatter.coverImage,
+    featured: frontmatter.featured,
+    draft: frontmatter.draft,
+    locale,
+    readingTimeMinutes: calculateReadingTime(content),
+  };
+
+  return { summaryItem, content };
+}
+
+/**
+ * ดึงรายการสรุปบทความ (ไม่รวม content/htmlContent/headings) สำหรับส่งให้ Client Component ลดขนาด RSC Payload
+ */
+export function getBlogPostSummaries(
+  locale: Locale,
+  includeDrafts = false
+): BlogPostSummary[] {
+  const dirPath = path.join(CONTENT_DIR, 'blog', locale);
+  const slugs = getAllBlogSlugs(locale, includeDrafts);
+
+  const items: BlogPostSummary[] = [];
+  for (const slug of slugs) {
+    const filePath = findFileBySlug(dirPath, slug);
+    if (!filePath) continue;
+    const parsed = parseBlogSummaryFromFile(locale, slug, filePath, includeDrafts);
+    if (parsed) {
+      items.push(parsed.summaryItem);
+    }
+  }
+
+  return items.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+}
+
 export async function getBlogPostBySlug(
   locale: Locale,
   slug: string,
@@ -412,29 +796,17 @@ export async function getBlogPostBySlug(
     return null;
   }
 
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(raw);
-  const frontmatter = data as Partial<BlogFrontmatter>;
-
-  if (!includeDrafts && frontmatter.draft === true) {
+  const parsed = parseBlogSummaryFromFile(locale, slug, filePath, includeDrafts);
+  if (!parsed) {
     return null;
   }
 
-  const { html, headings } = await markdownToHtml(content);
+  const { html, headings } = await markdownToHtml(parsed.content);
 
   return {
-    title: frontmatter.title ?? slug,
-    slug: frontmatter.slug ?? slug,
-    summary: frontmatter.summary ?? '',
-    publishedAt: frontmatter.publishedAt ? String(frontmatter.publishedAt) : '',
-    updatedAt: frontmatter.updatedAt ? String(frontmatter.updatedAt) : undefined,
-    tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
-    coverImage: frontmatter.coverImage || undefined,
-    draft: Boolean(frontmatter.draft),
-    locale,
-    content,
+    ...parsed.summaryItem,
+    content: parsed.content,
     htmlContent: html,
-    readingTimeMinutes: calculateReadingTime(content),
     headings,
   };
 }

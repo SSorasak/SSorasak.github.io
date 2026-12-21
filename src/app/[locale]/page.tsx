@@ -7,6 +7,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -16,10 +17,10 @@ import { JsonLd } from '@/components/JsonLd';
 import { ProjectCard } from '@/components/ProjectCard';
 import { SectionHeading } from '@/components/SectionHeading';
 import {
-  getBlogPosts,
+  getBlogPostSummaries,
   getFeaturedCertifications,
-  getFeaturedProjects,
   getProfile,
+  getProjectSummaries,
 } from '@/lib/content';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import {
@@ -58,8 +59,19 @@ export default async function HomePage({ params }: HomePageProps) {
 
   const dict = getDictionary(locale);
   const profile = getProfile(locale);
-  const featuredProjects = (await getFeaturedProjects(locale)).slice(0, 3);
-  const latestPosts = (await getBlogPosts(locale)).slice(0, 3);
+  const allProjects = await getProjectSummaries(locale);
+  // แสดง Featured Projects ครบ 4 ชิ้นใน 2x2 Grid เพื่อให้งานวิจัยตีพิมพ์ขึ้นหน้าแรกด้วย
+  const featuredProjects = allProjects.filter((p) => p.featured).slice(0, 4);
+
+  const allPosts = await getBlogPostSummaries(locale);
+  // ให้ความสำคัญกับบทความ featured (สาย Data/BI/SQL) ขึ้นก่อน แล้วจึงเรียงตามวันที่ล่าสุด
+  const latestPosts = [...allPosts]
+    .sort((a, b) => {
+      const featuredDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      if (featuredDiff !== 0) return featuredDiff;
+      return (b.publishedAt || '').localeCompare(a.publishedAt || '');
+    })
+    .slice(0, 3);
   const featuredCerts = getFeaturedCertifications();
 
   const personJsonLd = buildPersonJsonLd(profile, locale, featuredCerts);
@@ -106,18 +118,25 @@ export default async function HomePage({ params }: HomePageProps) {
                 </p>
               </div>
 
-              {/* ปุ่ม CTA หลัก 2 ปุ่ม */}
+              {/* ปุ่ม CTA หลัก: ดูผลงาน, ดูเรซูเม่ และติดต่อร่วมงาน */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={`/${locale}/projects/`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary-hover"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>{profile.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
+                  href={`/${locale}/about/`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>{dict.home.viewResume}</span>
+                </Link>
+                <Link
                   href={`/${locale}/contact/`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-medium text-ink-muted transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>{profile.hero.secondaryCta}</span>
                 </Link>
@@ -170,6 +189,9 @@ export default async function HomePage({ params }: HomePageProps) {
                   <img
                     src={profile.avatar || '/images/profile.jpg'}
                     alt={`${profile.name} — ${profile.role}`}
+                    width={400}
+                    height={400}
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
@@ -218,7 +240,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
         </section>
 
-        {/* 3. Featured Projects (3 ชิ้น) */}
+        {/* 3. Featured Projects (4 ชิ้นแบบ 2x2 Grid) */}
         <section className="py-14">
           <SectionHeading
             title={dict.home.featuredProjectsTitle}
@@ -227,7 +249,7 @@ export default async function HomePage({ params }: HomePageProps) {
             actionHref={`/${locale}/projects/`}
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {featuredProjects.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -307,57 +329,77 @@ export default async function HomePage({ params }: HomePageProps) {
               accent="emerald"
             />
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {latestPosts.map((post) => (
                 <article
                   key={post.slug}
-                  className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-6 transition-all hover:border-primary/40 hover:shadow-sm"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-surface-card transition-all hover:border-primary/40 hover:shadow-sm"
                 >
-                  <div>
-                    <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted tabular-nums">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                        <time dateTime={post.publishedAt}>
-                          {formatDate(post.publishedAt)}
-                        </time>
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>
-                          {post.readingTimeMinutes} {dict.blog.readingTimeSuffix}
-                        </span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-primary">
-                      <Link href={`/${locale}/blog/${post.slug}/`}>
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {post.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {post.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  {post.coverImage && (
                     <Link
                       href={`/${locale}/blog/${post.slug}/`}
-                      aria-label={post.title}
-                      className="text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="block aspect-video w-full overflow-hidden border-b border-border-subtle bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <img
+                        src={post.coverImage}
+                        alt={post.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
                     </Link>
+                  )}
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted tabular-nums">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                          <time dateTime={post.publishedAt}>
+                            {formatDate(post.publishedAt)}
+                          </time>
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {post.readingTimeMinutes} {dict.blog.readingTimeSuffix}
+                          </span>
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-primary">
+                        <Link
+                          href={`/${locale}/blog/${post.slug}/`}
+                          className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          {post.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">
+                        {post.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {post.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/${locale}/blog/${post.slug}/`}
+                        aria-label={post.title}
+                        className="rounded text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}

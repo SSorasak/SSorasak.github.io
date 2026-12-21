@@ -3,16 +3,23 @@ import { notFound } from 'next/navigation';
 import {
   BookOpen,
   Briefcase,
+  CheckCircle2,
+  ExternalLink,
   Globe,
   GraduationCap,
   Layers,
   MapPin,
+  Sparkles,
 } from 'lucide-react';
 import { CertificationsSection } from '@/components/CertificationsSection';
 import { JsonLd } from '@/components/JsonLd';
 import { ResumeActions } from '@/components/ResumeActions';
 import { SectionHeading } from '@/components/SectionHeading';
-import { getCertifications, getProfile } from '@/lib/content';
+import {
+  getCertifications,
+  getFeaturedCertifications,
+  getProfile,
+} from '@/lib/content';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildPageMetadata, buildProfilePageJsonLd } from '@/lib/seo';
 
@@ -48,10 +55,16 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const dict = getDictionary(locale);
   const profile = getProfile(locale);
   const certifications = getCertifications();
+  // ส่งเฉพาะ Featured Certifications เข้า JSON-LD เพื่อลดขนาด HTML ของหน้า About
+  const featuredCerts = getFeaturedCertifications();
   const profilePageJsonLd = buildProfilePageJsonLd(
     profile,
     locale,
-    certifications
+    featuredCerts
+  );
+  const certificationsSubtitle = dict.about.certificationsSubtitleTemplate.replace(
+    '{count}',
+    String(certifications.length)
   );
 
   return (
@@ -65,6 +78,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
             <img
               src={profile.avatar || '/images/profile.jpg'}
               alt={profile.name}
+              width={96}
+              height={96}
               className="h-24 w-24 shrink-0 rounded-2xl border border-border-subtle object-cover object-top"
             />
             <div>
@@ -114,7 +129,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </div>
 
           {profile.about.valuePropositions.length > 0 && (
-            <div className="grid gap-4 pt-2 sm:grid-cols-3">
+            <div className="grid gap-4 pt-2 sm:grid-cols-2">
               {profile.about.valuePropositions.map((vp) => (
                 <div
                   key={vp.title}
@@ -302,6 +317,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
                       <p className="text-sm leading-relaxed text-ink-muted">
                         {pub.summary}
                       </p>
+                      {pub.url && (
+                        <div className="no-print pt-1">
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          >
+                            <span>{dict.about.readPublication}</span>
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -351,6 +379,30 @@ export default async function AboutPage({ params }: AboutPageProps) {
             ))}
           </div>
 
+          {/* จุดแข็งและทักษะการทำงาน (Soft Skills) */}
+          {profile.softSkills && profile.softSkills.length > 0 && (
+            <div className="print-avoid-break mt-6 rounded-2xl border border-border-subtle bg-surface-card p-5">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
+                <Sparkles className="h-4 w-4 text-emeraldAccent" aria-hidden="true" />
+                <span>{dict.about.softSkillsTitle}</span>
+              </h3>
+              <ul className="grid gap-2.5 sm:grid-cols-2">
+                {profile.softSkills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex items-start gap-2 text-sm text-ink-muted"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emeraldAccent"
+                      aria-hidden="true"
+                    />
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* ทักษะทางภาษา (ระบุตามความเป็นจริงอย่างซื่อสัตย์) */}
           <div className="print-avoid-break mt-6 rounded-2xl border border-border-subtle bg-surface-card p-5">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
@@ -384,7 +436,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <section>
           <SectionHeading
             title={dict.about.certificationsTitle}
-            subtitle={dict.about.certificationsSubtitle}
+            subtitle={certificationsSubtitle}
             accent="crimson"
           />
 
@@ -395,6 +447,10 @@ export default async function AboutPage({ params }: AboutPageProps) {
             allLabel={dict.about.allCertsLabel}
             filterAllLabel={dict.about.filterAll}
             verifyLabel={dict.about.verifyCredential}
+            searchPlaceholder={dict.about.searchCertsPlaceholder}
+            showMoreLabel={dict.about.showMoreCerts}
+            showingCountTemplate={dict.about.showingCountTemplate}
+            noCertsFoundLabel={dict.about.noCertsFound}
           />
         </section>
       </div>

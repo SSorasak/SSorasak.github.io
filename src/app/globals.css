@@ -15,7 +15,7 @@
 
   --color-primary: #1D4ED8;
   --color-primary-hover: #1E40AF;
-  --color-emerald: #059669;
+  --color-emerald: #047857;
   --color-crimson: #DC2626;
 }
 
@@ -26,10 +26,20 @@
   --text-secondary: #94A3B8;
   --border-subtle: #1E293B;
 
-  --color-primary: #3B82F6;
-  --color-primary-hover: #60A5FA;
+  --color-primary: #60A5FA;
+  --color-primary-hover: #93C5FD;
   --color-emerald: #10B981;
   --color-crimson: #EF4444;
+}
+
+/* ปรับพื้นหลังปุ่ม Primary ใน Dark Mode ให้ผ่านเกณฑ์ WCAG 2.1 AA (>= 4.5:1 กับข้อความสีขาว) */
+.dark .bg-primary {
+  background-color: #2563EB;
+}
+
+.dark .bg-primary:hover,
+.dark .hover\:bg-primary-hover:hover {
+  background-color: #1D4ED8;
 }
 
 @layer base {
@@ -132,9 +142,29 @@
   color: #FCA5A5;
 }
 
+/* จัดการตารางในเนื้อหา Markdown/MDX ให้เลื่อนแนวนอนได้บนหน้าจอมือถือโดยไม่ล้นจอ */
+.prose .overflow-x-auto {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose > table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose table th,
+.prose table td {
+  white-space: normal;
+  min-width: 7rem;
+}
+
 /* =========================================================
  * Print Styles สำหรับหน้า Web Resume (/about)
  * สั่งพิมพ์หรือบันทึกเป็น PDF ได้สะอาดตา ไม่มี Navbar/Footer เกะกะ
+ * หมายเหตุ: ไม่ซ่อนแท็ก header เพื่อให้ส่วนหัวของ Resume (ชื่อ รูป ตำแหน่ง อีเมล) แสดงครบถ้วน
  * ========================================================= */
 @media print {
   @page {
@@ -159,7 +189,6 @@
     line-height: 1.45;
   }
 
-  header,
   nav,
   footer,
   .no-print {

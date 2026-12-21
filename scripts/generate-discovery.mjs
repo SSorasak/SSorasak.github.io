@@ -10,6 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT_DIR, 'content');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
+// ซิงก์ SITE_URL ให้ตรงกับ src/lib/seo.ts (ตั้งค่าผ่าน NEXT_PUBLIC_SITE_URL เมื่อย้ายโดเมนหรือใช้ Cloudflare Pages)
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://ssorasak.github.io'
 ).replace(/\/+$/, '');

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProjectsFilter } from '@/components/ProjectsFilter';
 import { SectionHeading } from '@/components/SectionHeading';
-import { getProjects } from '@/lib/content';
+import { getProjectSummaries } from '@/lib/content';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -35,11 +35,12 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
   }
 
   const dict = getDictionary(locale);
-  const projects = await getProjects(locale);
+  const projects = await getProjectSummaries(locale);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeading
+        as="h1"
         title={dict.projects.title}
         subtitle={dict.projects.subtitle}
       />

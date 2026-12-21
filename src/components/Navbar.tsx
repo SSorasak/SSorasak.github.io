@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -13,21 +13,54 @@ import {
 
 interface NavbarProps {
   locale: Locale;
-  dict: Dictionary;
+  /** รับเฉพาะส่วน nav เพื่อลดขนาด RSC payload ที่ส่งเข้า Client Component */
+  navLabels: Dictionary['nav'];
   availableTranslations: AvailableTranslations;
 }
 
-// แถบนำทางหลัก (Sticky Header) รองรับทั้ง Desktop และ Mobile พร้อมปุ่มสลับภาษาและโหมดสี
-export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
+// แถบนำทางหลัก (Sticky Header) รองรับทั้ง Desktop และ Mobile พร้อมปุ่มสลับภาษา โหมดสี และการปิดเมนูด้วย Escape / คลิกนอกพื้นที่
+export function Navbar({
+  locale,
+  navLabels,
+  availableTranslations,
+}: NavbarProps) {
   const pathname = usePathname() || `/${locale}/`;
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // ปิดเมนูมือถือเมื่อกดปุ่ม Escape หรือคลิกนอกพื้นที่ Header
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [mobileOpen]);
 
   const navItems = [
-    { href: `/${locale}/`, label: dict.nav.home, exact: true },
-    { href: `/${locale}/about/`, label: dict.nav.about, exact: false },
-    { href: `/${locale}/projects/`, label: dict.nav.projects, exact: false },
-    { href: `/${locale}/blog/`, label: dict.nav.blog, exact: false },
-    { href: `/${locale}/contact/`, label: dict.nav.contact, exact: false },
+    { href: `/${locale}/`, label: navLabels.home, exact: true },
+    { href: `/${locale}/about/`, label: navLabels.about, exact: false },
+    { href: `/${locale}/projects/`, label: navLabels.projects, exact: false },
+    { href: `/${locale}/blog/`, label: navLabels.blog, exact: false },
+    { href: `/${locale}/contact/`, label: navLabels.contact, exact: false },
   ];
 
   const isActive = (href: string, exact: boolean) => {
@@ -38,12 +71,15 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border-subtle bg-surface/85 backdrop-blur-md">
+    <header
+      ref={headerRef}
+      className="no-print sticky top-0 z-40 border-b border-border-subtle bg-surface/85 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* โลโก้และชื่อพร้อมจุดสีแดงนำโชค */}
         <Link
           href={`/${locale}/`}
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink transition-opacity hover:opacity-90"
+          className="group flex items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <img
             src="/images/logo.png"
@@ -69,7 +105,7 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   active
                     ? 'bg-primary/10 text-primary'
                     : 'text-ink-muted hover:bg-surface-card hover:text-ink'
@@ -85,17 +121,18 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
         <div className="flex items-center gap-2">
           <LanguageSwitcher
             locale={locale}
-            label={dict.nav.switchLanguage}
+            label={navLabels.switchLanguage}
             availableTranslations={availableTranslations}
           />
-          <ThemeToggle label={dict.nav.toggleTheme} />
+          <ThemeToggle label={navLabels.toggleTheme} />
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-ink-muted transition-colors hover:text-ink md:hidden"
+            aria-controls="mobile-navigation-menu"
+            aria-label={mobileOpen ? navLabels.closeMenu : navLabels.openMenu}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-ink-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -109,6 +146,7 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
       {/* เมนูสำหรับหน้าจอมือถือ */}
       {mobileOpen && (
         <nav
+          id="mobile-navigation-menu"
           aria-label="Mobile"
           className="border-t border-border-subtle bg-surface-card px-4 py-3 md:hidden"
         >
@@ -121,7 +159,7 @@ export function Navbar({ locale, dict, availableTranslations }: NavbarProps) {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     active
                       ? 'bg-primary/10 text-primary'
                       : 'text-ink-muted hover:bg-surface hover:text-ink'

@@ -24,11 +24,13 @@ export interface Dictionary {
     switchLanguage: string;
     openMenu: string;
     closeMenu: string;
+    skipToContent: string;
   };
   home: {
     featuredProjectsTitle: string;
     featuredProjectsSubtitle: string;
     viewAllProjects: string;
+    viewResume: string;
     servicesTitle: string;
     servicesSubtitle: string;
     latestBlogTitle: string;
@@ -48,20 +50,27 @@ export interface Dictionary {
     thesisLabel: string;
     gpaLabel: string;
     publicationTitle: string;
+    readPublication: string;
     skillsTitle: string;
+    softSkillsTitle: string;
     languagesTitle: string;
     certificationsTitle: string;
-    certificationsSubtitle: string;
+    certificationsSubtitleTemplate: string;
     featuredCertsLabel: string;
     allCertsLabel: string;
     verifyCredential: string;
     filterAll: string;
+    searchCertsPlaceholder: string;
+    showMoreCerts: string;
+    showingCountTemplate: string;
+    noCertsFound: string;
   };
   projects: {
     title: string;
     subtitle: string;
     filterAll: string;
     readCaseStudy: string;
+    readingTimeSuffix: string;
     viewGithub: string;
     liveDemo: string;
     interactiveDashboard: string;
@@ -69,6 +78,11 @@ export interface Dictionary {
     metricsTitle: string;
     backToProjects: string;
     noProjects: string;
+    previousProject: string;
+    nextProject: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaButton: string;
   };
   blog: {
     title: string;
@@ -80,11 +94,18 @@ export interface Dictionary {
     tocTitle: string;
     backToBlog: string;
     noPosts: string;
+    previousArticle: string;
+    nextArticle: string;
+    aboutAuthor: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaButton: string;
   };
   contact: {
     title: string;
     subtitle: string;
     emailLabel: string;
+    sendEmail: string;
     copyEmail: string;
     copiedEmail: string;
     linkedinLabel: string;
@@ -116,18 +137,20 @@ const dictionaries: Record<Locale, Dictionary> = {
       switchLanguage: 'Switch to Thai',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
+      skipToContent: 'Skip to main content',
     },
     home: {
       featuredProjectsTitle: 'Featured Case Studies',
       featuredProjectsSubtitle:
-        'Real-world BI systems, predictive models, and peer-reviewed statistical research.',
+        'Real-world BI systems, predictive models, full-stack data apps, and peer-reviewed statistical research.',
       viewAllProjects: 'View all projects',
+      viewResume: 'View Resume',
       servicesTitle: 'How I Can Help',
       servicesSubtitle:
         'Available for full-time Data roles and focused freelance engagements.',
       latestBlogTitle: 'Latest Writing',
       latestBlogSubtitle:
-        'Practical notes on Power BI architecture, SQL pipelines, and applied statistics.',
+        'Practical notes on Power BI architecture, SQL pipelines, applied systems, and AI trends.',
       viewAllPosts: 'Read all articles',
       contactCtaTitle: 'Looking for a Data Analyst, BI Developer, or Freelance Partner?',
       contactCtaSubtitle:
@@ -145,15 +168,21 @@ const dictionaries: Record<Locale, Dictionary> = {
       thesisLabel: 'Senior Thesis',
       gpaLabel: 'GPA',
       publicationTitle: 'Peer-Reviewed Publication',
+      readPublication: 'Read Full Article',
       skillsTitle: 'Technical Skills',
+      softSkillsTitle: 'Core Strengths & Working Style',
       languagesTitle: 'Languages',
       certificationsTitle: 'Verified Certifications',
-      certificationsSubtitle:
-        'All 152 verifiable credentials across Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport, and ThaiMOOC.',
+      certificationsSubtitleTemplate:
+        'All {count} verifiable credentials across Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport, and ThaiMOOC.',
       featuredCertsLabel: 'Featured Certifications',
       allCertsLabel: 'All Certifications',
       verifyCredential: 'Verify',
       filterAll: 'All',
+      searchCertsPlaceholder: 'Search certifications by title or issuer...',
+      showMoreCerts: 'Show more',
+      showingCountTemplate: 'Showing {shown} of {total} certifications',
+      noCertsFound: 'No certifications match your search.',
     },
     projects: {
       title: 'Projects & Case Studies',
@@ -161,6 +190,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         'NDA-compliant case studies spanning Business Intelligence, Data Engineering, Machine Learning, and Clinical Research.',
       filterAll: 'All',
       readCaseStudy: 'Read case study',
+      readingTimeSuffix: 'min read',
       viewGithub: 'GitHub Repository',
       liveDemo: 'Live Demo',
       interactiveDashboard: 'Interactive Dashboard',
@@ -168,11 +198,17 @@ const dictionaries: Record<Locale, Dictionary> = {
       metricsTitle: 'Key Outcomes',
       backToProjects: 'Back to all projects',
       noProjects: 'No projects found in this category.',
+      previousProject: 'Previous case study',
+      nextProject: 'Next case study',
+      ctaTitle: 'Interested in a similar BI or Data solution?',
+      ctaSubtitle:
+        'I am available for full-time Data Analyst / BI Developer roles and scoped freelance engagements.',
+      ctaButton: 'Discuss a project',
     },
     blog: {
       title: 'Blog & Technical Notes',
       subtitle:
-        'Field-tested patterns in Power BI, SQL modeling, data pipelines, and statistical analysis.',
+        'Field-tested patterns in Power BI, SQL modeling, data pipelines, and emerging AI trends.',
       filterAll: 'All Topics',
       readingTimeSuffix: 'min read',
       publishedOn: 'Published',
@@ -180,12 +216,20 @@ const dictionaries: Record<Locale, Dictionary> = {
       tocTitle: 'On this page',
       backToBlog: 'Back to all articles',
       noPosts: 'No articles found for this tag.',
+      previousArticle: 'Previous article',
+      nextArticle: 'Next article',
+      aboutAuthor: 'Written by',
+      ctaTitle: 'Enjoyed this article? Let’s connect.',
+      ctaSubtitle:
+        'Explore my production BI case studies or reach out directly for Data & BI opportunities.',
+      ctaButton: 'Get in touch',
     },
     contact: {
       title: 'Direct Contact',
       subtitle:
         'No contact forms or middlemen — reach out directly on the channel that works best for you.',
       emailLabel: 'Email',
+      sendEmail: 'Send email',
       copyEmail: 'Copy email',
       copiedEmail: 'Copied!',
       linkedinLabel: 'LinkedIn',
@@ -215,18 +259,20 @@ const dictionaries: Record<Locale, Dictionary> = {
       switchLanguage: 'เปลี่ยนเป็นภาษาอังกฤษ',
       openMenu: 'เปิดเมนูนำทาง',
       closeMenu: 'ปิดเมนูนำทาง',
+      skipToContent: 'ข้ามไปยังเนื้อหาหลัก',
     },
     home: {
       featuredProjectsTitle: 'ผลงานและกรณีศึกษาเด่น',
       featuredProjectsSubtitle:
-        'ระบบ BI ระดับโปรดักชัน โมเดลทำนายผล และงานวิจัยทางสถิติที่ได้รับการตีพิมพ์จริง',
+        'ระบบ BI ระดับโปรดักชัน โมเดลทำนายผล ระบบข้อมูลใช้งานจริง และงานวิจัยทางสถิติที่ได้รับการตีพิมพ์',
       viewAllProjects: 'ดูผลงานทั้งหมด',
+      viewResume: 'ดูเรซูเม่',
       servicesTitle: 'บริการและความเชี่ยวชาญ',
       servicesSubtitle:
         'เปิดรับทั้งโอกาสงานประจำสาย Data และงานฟรีแลนซ์ที่มีขอบเขตชัดเจน',
       latestBlogTitle: 'บทความล่าสุด',
       latestBlogSubtitle:
-        'สรุปประสบการณ์จริงด้าน Power BI, SQL Data Pipeline และสถิติประยุกต์',
+        'สรุปประสบการณ์จริงด้าน Power BI, SQL Data Pipeline, ระบบข้อมูล และมุมมองเทคโนโลยี AI',
       viewAllPosts: 'อ่านบทความทั้งหมด',
       contactCtaTitle: 'กำลังมองหา Data Analyst, BI Developer หรือผู้ช่วยวางระบบข้อมูล?',
       contactCtaSubtitle:
@@ -244,15 +290,21 @@ const dictionaries: Record<Locale, Dictionary> = {
       thesisLabel: 'วิทยานิพนธ์',
       gpaLabel: 'เกรดเฉลี่ยสะสม',
       publicationTitle: 'ผลงานวิจัยตีพิมพ์ในวารสารวิชาการ',
+      readPublication: 'อ่านบทความวิจัยฉบับเต็ม',
       skillsTitle: 'ทักษะทางเทคนิค',
+      softSkillsTitle: 'จุดแข็งและแนวทางการทำงาน',
       languagesTitle: 'ทักษะทางภาษา',
       certificationsTitle: 'ใบรับรองและวุฒิบัตรที่ตรวจสอบได้',
-      certificationsSubtitle:
-        'รวมใบรับรองทั้งหมด 152 รายการ ด้าน Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport และ ThaiMOOC พร้อมลิงก์ตรวจสอบจริง',
+      certificationsSubtitleTemplate:
+        'รวมใบรับรองทั้งหมด {count} รายการ ด้าน Data Analytics, BI, Cloud, SQL, Python, AI, TH-AI Passport และ ThaiMOOC พร้อมลิงก์ตรวจสอบจริง',
       featuredCertsLabel: 'ใบรับรองสำคัญ (Featured)',
       allCertsLabel: 'ใบรับรองทั้งหมด',
       verifyCredential: 'ตรวจสอบลิงก์',
       filterAll: 'ทั้งหมด',
+      searchCertsPlaceholder: 'ค้นหาชื่อใบรับรองหรือหน่วยงานผู้ออก...',
+      showMoreCerts: 'แสดงเพิ่มเติม',
+      showingCountTemplate: 'แสดง {shown} จาก {total} รายการ',
+      noCertsFound: 'ไม่พบใบรับรองที่ตรงกับคำค้นหา',
     },
     projects: {
       title: 'ผลงานและกรณีศึกษา',
@@ -260,6 +312,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         'รวม Case Study ที่ปฏิบัติตามข้อตกลง NDA ครอบคลุมงาน BI, Data Engineering, Machine Learning และงานวิจัยทางคลินิก',
       filterAll: 'ทั้งหมด',
       readCaseStudy: 'อ่านกรณีศึกษา',
+      readingTimeSuffix: 'นาทีในการอ่าน',
       viewGithub: 'ดูโค้ดบน GitHub',
       liveDemo: 'เปิดดู Live Demo',
       interactiveDashboard: 'แดชบอร์ดแบบโต้ตอบได้',
@@ -267,11 +320,17 @@ const dictionaries: Record<Locale, Dictionary> = {
       metricsTitle: 'ผลลัพธ์สำคัญ',
       backToProjects: 'กลับไปหน้ารวมผลงาน',
       noProjects: 'ไม่พบผลงานในหมวดหมู่นี้',
+      previousProject: 'ผลงานก่อนหน้า',
+      nextProject: 'ผลงานถัดไป',
+      ctaTitle: 'สนใจวางระบบ BI หรือโซลูชันข้อมูลในลักษณะนี้?',
+      ctaSubtitle:
+        'พร้อมรับทั้งตำแหน่งงานประจำสาย Data Analyst / BI Developer และโปรเจกต์ฟรีแลนซ์ที่มีขอบเขตชัดเจน',
+      ctaButton: 'พูดคุยรายละเอียดงาน',
     },
     blog: {
       title: 'บทความและบันทึกทางเทคนิค',
       subtitle:
-        'แนวทางปฏิบัติจริงด้านการออกแบบ Power BI, การสร้าง SQL View/Pipeline และการวิเคราะห์ข้อมูลทางสถิติ',
+        'แนวทางปฏิบัติจริงด้านการออกแบบ Power BI, การสร้าง SQL View/Pipeline และการวิเคราะห์เทรนด์ AI',
       filterAll: 'ทุกหัวข้อ',
       readingTimeSuffix: 'นาทีในการอ่าน',
       publishedOn: 'เผยแพร่เมื่อ',
@@ -279,12 +338,20 @@ const dictionaries: Record<Locale, Dictionary> = {
       tocTitle: 'สารบัญบทความ',
       backToBlog: 'กลับไปหน้ารวมบทความ',
       noPosts: 'ไม่พบบทความในหัวข้อนี้',
+      previousArticle: 'บทความก่อนหน้า',
+      nextArticle: 'บทความถัดไป',
+      aboutAuthor: 'เขียนโดย',
+      ctaTitle: 'บทความนี้มีประโยชน์ไหมครับ? มาพูดคุยกันได้',
+      ctaSubtitle:
+        'ดูกรณีศึกษาด้าน BI และระบบข้อมูลเพิ่มเติม หรือติดต่อโดยตรงสำหรับโอกาสงานประจำและฟรีแลนซ์',
+      ctaButton: 'ติดต่อโดยตรง',
     },
     contact: {
       title: 'ช่องทางติดต่อโดยตรง',
       subtitle:
         'ติดต่อสื่อสารได้โดยตรงผ่านช่องทางที่สะดวก ไม่ต้องกรอกฟอร์มรอคิว',
       emailLabel: 'อีเมล',
+      sendEmail: 'ส่งอีเมล',
       copyEmail: 'คัดลอกอีเมล',
       copiedEmail: 'คัดลอกแล้ว!',
       linkedinLabel: 'LinkedIn',

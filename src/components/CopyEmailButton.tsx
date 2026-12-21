@@ -41,7 +41,8 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+      aria-live="polite"
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         copied
           ? 'border-emeraldAccent/40 bg-emeraldAccent/10 text-emeraldAccent'
           : 'border-border-subtle bg-surface text-ink-muted hover:border-primary/40 hover:text-ink'

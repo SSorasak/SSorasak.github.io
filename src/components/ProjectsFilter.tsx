@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { ProjectCategory, ProjectItem } from '@/lib/content';
+import type { ProjectCategory, ProjectSummary } from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
 import { ProjectCard } from './ProjectCard';
 
@@ -14,7 +14,7 @@ const CATEGORIES: readonly ('All' | ProjectCategory)[] = [
 ] as const;
 
 interface ProjectsFilterProps {
-  projects: ProjectItem[];
+  projects: ProjectSummary[];
   locale: Locale;
   filterAllLabel: string;
   readCaseStudyLabel: string;
@@ -45,9 +45,9 @@ export function ProjectsFilter({
 
   return (
     <div>
-      {/* แท็บตัวกรอง */}
+      {/* ปุ่มตัวกรองตามหมวดหมู่ */}
       <div
-        role="tablist"
+        role="group"
         aria-label="Project categories"
         className="mb-8 flex flex-wrap gap-2"
       >
@@ -60,10 +60,9 @@ export function ProjectsFilter({
             <button
               key={cat}
               type="button"
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               onClick={() => setActiveCategory(cat)}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 isActive
                   ? 'border-primary bg-primary text-white'
                   : 'border-border-subtle bg-surface-card text-ink-muted hover:border-primary/40 hover:text-ink'

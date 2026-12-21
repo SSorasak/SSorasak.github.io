@@ -1,4 +1,4 @@
-# GitHub Actions Workflow สำหรับ Build และ Deploy เว็บไซต์ Next.js Static Export ขึ้น GitHub Pages อัตโนมัติ
+# GitHub Actions Workflow สำหรับตรวจสอบคุณภาพโค้ด Build และ Deploy เว็บไซต์ Next.js Static Export ขึ้น GitHub Pages อัตโนมัติ
 name: Deploy Next.js Portfolio to GitHub Pages
 
 on:
@@ -17,8 +17,10 @@ concurrency:
 
 jobs:
   build:
+    name: Quality Gates & Static Build
     runs-on: ubuntu-latest
     steps:
+      # ใช้ major version tags ของ official GitHub Actions ที่ผ่านการตรวจสอบแล้ว
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -31,6 +33,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run unit tests (Vitest)
+        run: npm test
+
       - name: Build static site (prebuild discovery files + Next.js static export)
         run: npm run build
 
@@ -40,6 +51,7 @@ jobs:
           path: ./out
 
   deploy:
+    name: Deploy to GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

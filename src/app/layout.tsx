@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, IBM_Plex_Sans_Thai, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
   return (
     <html
       lang="en"
@@ -45,6 +48,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="min-h-screen overflow-x-clip bg-surface font-sans text-ink antialiased selection:bg-primary/20 selection:text-ink">
         <ThemeProvider>{children}</ThemeProvider>
+
+        {/* เปิดใช้งาน Cloudflare Web Analytics แบบไม่ใช้คุกกี้เมื่อกำหนด Token ใน Environment */}
+        {cfAnalyticsToken && (
+          <Script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

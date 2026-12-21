@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Calendar, Clock, List } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Mail } from 'lucide-react';
+import { BlogToc } from '@/components/BlogToc';
 import { JsonLd } from '@/components/JsonLd';
 import {
   getAllBlogSlugs,
   getBlogPostBySlug,
+  getBlogPostSummaries,
+  getProfile,
   hasTranslation,
 } from '@/lib/content';
 import {
@@ -72,7 +75,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const dict = getDictionary(locale);
+  const profile = getProfile(locale);
   const blogJsonLd = buildBlogPostJsonLd(post, locale);
+
+  // ค้นหาบทความก่อนหน้าและถัดไปสำหรับการนำทางท้ายบทความ
+  const allPosts = await getBlogPostSummaries(locale);
+  const currentIndex = allPosts.findIndex((p) => p.slug === post.slug);
+  const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+  const nextPost =
+    currentIndex >= 0 && currentIndex < allPosts.length - 1
+      ? allPosts[currentIndex + 1]
+      : null;
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
@@ -148,40 +161,119 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </header>
 
+            {/* สารบัญบทความแบบพับเก็บได้สำหรับหน้าจอมือถือ/แท็บเล็ต */}
+            <div className="mt-8">
+              <BlogToc
+                headings={post.headings}
+                title={dict.blog.tocTitle}
+                variant="mobile"
+              />
+            </div>
+
             <div
-              className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-primary prose-img:w-full prose-img:rounded-2xl prose-img:border prose-img:border-border-subtle prose-code:font-mono prose-pre:border prose-pre:border-border-subtle prose-table:text-sm"
+              className="prose prose-slate mt-6 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-primary prose-img:w-full prose-img:rounded-2xl prose-img:border prose-img:border-border-subtle prose-code:font-mono prose-pre:border prose-pre:border-border-subtle prose-table:text-sm"
               dangerouslySetInnerHTML={{ __html: post.htmlContent }}
             />
+
+            {/* กล่องข้อมูลผู้เขียน + CTA ท้ายบทความ */}
+            <section className="mt-14 space-y-6 border-t border-border-subtle pt-8">
+              <div className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-4">
+                  <img
+                    src={profile.avatar || '/images/profile.jpg'}
+                    alt={profile.name}
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-14 shrink-0 rounded-xl border border-border-subtle object-cover object-top"
+                  />
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                      {dict.blog.aboutAuthor}
+                    </p>
+                    <p className="mt-0.5 text-base font-semibold text-ink">
+                      {profile.name}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                      {profile.role}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`/${locale}/about/`}
+                  className="inline-flex shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {dict.home.viewResume}
+                </Link>
+              </div>
+
+              <div className="flex flex-col gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  <h2 className="text-base font-semibold text-ink">
+                    {dict.blog.ctaTitle}
+                  </h2>
+                  <p className="text-sm text-ink-muted">
+                    {dict.blog.ctaSubtitle}
+                  </p>
+                </div>
+                <Link
+                  href={`/${locale}/contact/`}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{dict.blog.ctaButton}</span>
+                </Link>
+              </div>
+            </section>
+
+            {/* การนำทางไปยังบทความก่อนหน้า / ถัดไป */}
+            {(prevPost || nextPost) && (
+              <nav
+                aria-label="Article pagination"
+                className="mt-8 grid gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
+              >
+                {prevPost ? (
+                  <Link
+                    href={`/${locale}/blog/${prevPost.slug}/`}
+                    className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{dict.blog.previousArticle}</span>
+                    </span>
+                    <span className="mt-2 text-sm font-semibold text-ink transition-colors group-hover:text-primary">
+                      {prevPost.title}
+                    </span>
+                  </Link>
+                ) : (
+                  <div />
+                )}
+
+                {nextPost && (
+                  <Link
+                    href={`/${locale}/blog/${nextPost.slug}/`}
+                    className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-card p-5 text-right transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <span className="inline-flex items-center justify-end gap-1.5 font-mono text-xs text-ink-muted">
+                      <span>{dict.blog.nextArticle}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-2 text-sm font-semibold text-ink transition-colors group-hover:text-primary">
+                      {nextPost.title}
+                    </span>
+                  </Link>
+                )}
+              </nav>
+            )}
           </article>
 
-          {/* สารบัญบทความ (Table of Contents) แบบ Sticky บน Desktop */}
-          {post.headings.length > 0 && (
-            <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-2xl border border-border-subtle bg-surface-card p-5">
-                <h2 className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-                  <List className="h-3.5 w-3.5 text-crimsonAccent" aria-hidden="true" />
-                  <span>{dict.blog.tocTitle}</span>
-                </h2>
-                <nav aria-label={dict.blog.tocTitle}>
-                  <ul className="space-y-2 text-sm">
-                    {post.headings.map((heading) => (
-                      <li
-                        key={heading.id}
-                        className={heading.level === 3 ? 'pl-3.5' : ''}
-                      >
-                        <a
-                          href={`#${heading.id}`}
-                          className="block leading-snug text-ink-muted transition-colors hover:text-primary"
-                        >
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-            </aside>
-          )}
+          {/* สารบัญบทความ (Table of Contents) แบบ Sticky + ScrollSpy บน Desktop */}
+          <BlogToc
+            headings={post.headings}
+            title={dict.blog.tocTitle}
+            variant="desktop"
+          />
         </div>
       </div>
     </>

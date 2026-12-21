@@ -12,10 +12,11 @@ export const SITE_URL = (
 ).replace(/\/+$/, '');
 
 export const SITE_NAME = 'Sorasak Sai-in';
-export const DEFAULT_OG_IMAGE = '/images/profile.jpg';
+export const DEFAULT_OG_IMAGE = '/images/profile.jpg?v=2';
 
 /**
  * สร้าง URL แบบเต็ม (Absolute URL) โดยรักษาโครงสร้าง trailingSlash: true ของ Next.js Static Export
+ * แยก query string และ hash ออกก่อนตรวจสอบนามสกุลไฟล์ เพื่อไม่ให้เติม '/' ท้าย query (เช่น ?v=2)
  */
 export function buildAbsoluteUrl(relativePath = '/'): string {
   if (/^https?:\/\//i.test(relativePath)) {
@@ -23,17 +24,17 @@ export function buildAbsoluteUrl(relativePath = '/'): string {
   }
 
   const normalizedPath = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
+  const match = normalizedPath.match(/^([^?#]+)([?#].*)?$/);
+  const pathname = match ? match[1] : normalizedPath;
+  const suffix = match?.[2] ?? '';
 
   // ไฟล์ที่มีนามสกุล (เช่น .jpg, .png, .pdf, .xml) ไม่ต้องเติม trailing slash
-  if (/\.[a-z0-9]+$/i.test(normalizedPath)) {
-    return `${SITE_URL}${normalizedPath}`;
+  if (/\.[a-z0-9]+$/i.test(pathname)) {
+    return `${SITE_URL}${pathname}${suffix}`;
   }
 
-  const withTrailingSlash = normalizedPath.endsWith('/')
-    ? normalizedPath
-    : `${normalizedPath}/`;
-
-  return `${SITE_URL}${withTrailingSlash}`;
+  const withTrailingSlash = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return `${SITE_URL}${withTrailingSlash}${suffix}`;
 }
 
 /**
@@ -110,6 +111,8 @@ export function buildPageMetadata({
     images: [
       {
         url: ogImageUrl,
+        width: 1200,
+        height: 630,
         alt: title,
       },
     ],

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BlogFilter } from '@/components/BlogFilter';
 import { SectionHeading } from '@/components/SectionHeading';
-import { getBlogPosts } from '@/lib/content';
+import { getBlogPostSummaries } from '@/lib/content';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -35,11 +35,12 @@ export default async function BlogPage({ params }: BlogPageProps) {
   }
 
   const dict = getDictionary(locale);
-  const posts = await getBlogPosts(locale);
+  const posts = await getBlogPostSummaries(locale);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeading
+        as="h1"
         title={dict.blog.title}
         subtitle={dict.blog.subtitle}
         accent="emerald"

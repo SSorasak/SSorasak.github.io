@@ -45,10 +45,15 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const dict = getDictionary(locale);
   const profile = getProfile(locale);
   const { contact } = profile;
+  const linkedinDisplay = contact.linkedin
+    ? contact.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com/i, '') ||
+      contact.linkedin
+    : '';
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeading
+        as="h1"
         title={dict.contact.title}
         subtitle={dict.contact.subtitle}
       />
@@ -93,9 +98,9 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 />
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-primary-hover"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>{dict.contact.emailLabel}</span>
+                  <span>{dict.contact.sendEmail}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -109,7 +114,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
             href={contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-primary/40"
+            className="group flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="flex items-start gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface text-primary">
@@ -120,7 +125,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
                   {dict.contact.linkedinLabel}
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-ink transition-colors group-hover:text-primary">
-                  /in/sorasak-sai-in
+                  {linkedinDisplay}
                 </p>
               </div>
             </div>
@@ -137,7 +142,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
             href={contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-primary/40"
+            className="group flex items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="flex items-start gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface text-ink">

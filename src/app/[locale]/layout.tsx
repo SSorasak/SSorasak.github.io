@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { LocaleLangSync } from '@/components/LocaleLangSync';
 import {
   getAllBlogSlugs,
   getAllProjectSlugs,
@@ -46,12 +47,30 @@ export default async function LocaleLayout({
 
   return (
     <div lang={locale} className="flex min-h-screen flex-col">
+      {/* ซิงก์ค่า lang บนแท็ก html ให้ตรงกับภาษาปัจจุบันทันทีทั้งตอนโหลดครั้งแรกและตอนสลับภาษา */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
+        }}
+      />
+      <LocaleLangSync locale={locale} />
+
+      {/* ลิงก์ข้ามไปยังเนื้อหาหลักสำหรับผู้ใช้คีย์บอร์ดและ Screen Reader */}
+      <a
+        href="#main-content"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        {dict.nav.skipToContent}
+      </a>
+
       <Navbar
         locale={locale}
-        dict={dict}
+        navLabels={dict.nav}
         availableTranslations={availableTranslations}
       />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1 focus:outline-none">
+        {children}
+      </main>
       <Footer
         locale={locale}
         dict={dict}
