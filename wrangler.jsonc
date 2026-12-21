@@ -1,0 +1,11 @@
+{
+  // การตั้งค่า Cloudflare Workers Static Assets สำหรับเว็บไซต์ Next.js Static Export (โฟลเดอร์ out/)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sorasak-portfolio",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

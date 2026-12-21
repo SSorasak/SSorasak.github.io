@@ -161,7 +161,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: 'About & Resume',
       subtitle:
         'Statistics & Computer Science hybrid with 2+ years building production BI dashboards and data pipelines in Healthcare Tech.',
-      printResume: 'Print / Save PDF',
+      printResume: 'Print',
       downloadPdf: 'Download Resume PDF',
       experienceTitle: 'Work Experience',
       educationTitle: 'Education',
@@ -283,8 +283,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: 'ประวัติและเรซูเม่',
       subtitle:
         'พื้นฐาน Statistics ผสาน Computer Science พร้อมประสบการณ์จริงกว่า 2 ปีในการพัฒนาระบบ BI และ Data Pipeline ในสาย Healthcare Tech',
-      printResume: 'พิมพ์ / บันทึกเป็น PDF',
-      downloadPdf: 'ดาวน์โหลดไฟล์ Resume PDF',
+      printResume: 'พิมพ์หน้านี้',
+      downloadPdf: 'ดาวน์โหลด Resume PDF',
       experienceTitle: 'ประสบการณ์การทำงาน',
       educationTitle: 'การศึกษา',
       thesisLabel: 'วิทยานิพนธ์',

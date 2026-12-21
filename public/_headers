@@ -15,6 +15,9 @@
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/*.pdf
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+
 /sitemap.xml
   Cache-Control: public, max-age=3600
 
