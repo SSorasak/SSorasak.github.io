@@ -1,0 +1,132 @@
+---
+title: "Project Euler: A Complete 1,024-Problem Python Solution Archive"
+slug: "projecteuler-algorithmic-challenges"
+summary: "An overview of what Project Euler is, why it sharpens mathematical and algorithmic thinking, and a walkthrough of my complete 1,024-problem Python Jupyter Notebook archive on GitHub."
+publishedAt: "2026-12-25"
+updatedAt: "2026-12-25"
+tags:
+  - Project Euler
+  - Python
+  - Algorithms
+  - Mathematics
+  - Jupyter Notebook
+  - Problem Solving
+coverImage: ""
+draft: false
+---
+
+## What is Project Euler?
+
+**[Project Euler](https://projecteuler.net)** is a renowned collection of **computational mathematics** and **algorithmic problem-solving** challenges that require both mathematical insight and programming skill.
+
+What sets Project Euler apart from standard coding drills is that **brute force rarely scales**. Problems are designed around the **"One-Minute Rule"**—a well-designed algorithm should run in under a minute on a modest machine. Unlocking that speed means discovering the underlying mathematical structure, whether it is number theory, combinatorics, dynamic programming, or algebraic identities.
+
+---
+
+## My Solutions Archive on GitHub (1,024 Problems)
+
+I have solved and documented all problems from the archive in my public repository **[github.com/SSorasak/projectEuler](https://github.com/SSorasak/projectEuler)** as a structured, reproducible reference.
+
+### Project Overview
+
+| Detail | Description |
+|--------|-------------|
+| **Repository** | [SSorasak/projectEuler](https://github.com/SSorasak/projectEuler) |
+| **Language & Format** | Python `3.12` (`3.12.10`) / Jupyter Notebook (`.ipynb`) |
+| **Total Problems** | **1,024 problems** (Problems **1 – 1024**, complete) |
+| **Verification Status** | All 1,024 answers verified directly on Project Euler |
+
+---
+
+## Repository Structure
+
+All notebooks and supporting files are organized under `problems/` in groups of 20—from `001-020` through `1021-1040`—alongside an `assets/` folder holding problem screenshots and input datasets (`.png`, `.gif`, `.txt`):
+
+```text
+problems/
+├── 001-020/
+│   ├── problem_001_multiples_of_3_or_5.ipynb
+│   ├── ...
+│   └── assets/          # Problem screenshots and input files (.png, .gif, .txt)
+├── 021-040/
+├── ...
+└── 1021-1040/
+```
+
+### Inside Each Jupyter Notebook
+
+Every `.ipynb` file is written as a self-contained study note rather than a bare script:
+
+1. **Problem Statement & Walkthrough** — Original problem link, screenshot, Thai translation, and worked example cases.
+2. **Approach & Analysis** — Mathematical derivation along with Time and Space Complexity analysis.
+3. **Comparative Implementations + Assertions** — Direct/baseline approach contrasted with optimized algorithms, validated with `assert` checks on sample cases.
+4. **Built-in Benchmark Utility** — Measures actual execution time in milliseconds and confirms that all approaches produce identical answers.
+5. **Summary & Takeaways** — Key mathematical and algorithmic insights reusable in future problems.
+
+---
+
+## Mathematical & Algorithmic Domains Covered
+
+Across 1,024 problems, the archive spans a wide spectrum of mathematics and computer science:
+
+| Domain | Example Topics | Core Techniques |
+|--------|----------------|-----------------|
+| **Number Theory** | Primes, factorization, modular arithmetic | Sieve of Eratosthenes, Euler's Totient, Chinese Remainder Theorem |
+| **Combinatorics** | Counting paths, permutations, generating functions | Binomial Coefficients, Inclusion-Exclusion, Generating Functions |
+| **Dynamic Programming & Optimization** | Path sums, integer partitions, game theory | Memoization, State Compression, Meet-in-the-Middle |
+| **Geometry & Algebra** | Lattice points, Diophantine equations, matrices | Pell's Equation, Matrix Exponentiation, Shoelace Formula |
+| **Probability & Graphs** | Markov chains, expected values, shortest paths | Linear Systems, Dijkstra, Exact DP |
+
+---
+
+## Example Walkthrough: Problem 1 (Multiples of 3 or 5)
+
+**Problem:** Find the sum of all natural numbers below `1000` that are multiples of `3` or `5`.
+
+In [`problem_001_multiples_of_3_or_5.ipynb`](https://github.com/SSorasak/projectEuler/blob/main/problems/001-020/problem_001_multiples_of_3_or_5.ipynb), the notebook compares two approaches side by side:
+
+1. **Basic Approach — Direct Iteration `O(N)`:** Loop from `1` to `N - 1` and accumulate numbers divisible by `3` or `5`.
+2. **Optimized Approach — Arithmetic Series + Inclusion-Exclusion `O(1)`:**
+   - The multiples of `k` below `N` count to `p = ⌊(N - 1) / k⌋`, with sum `k × p × (p + 1) / 2`.
+   - Add the sums for `3` and `5`, then subtract the overlap for `15` to avoid double counting.
+
+```python
+def solve_v1(limit: int) -> int:
+    # Basic O(N): direct iteration
+    return sum(i for i in range(1, limit) if i % 3 == 0 or i % 5 == 0)
+
+
+def solve_v2(limit: int) -> int:
+    # Optimized O(1): arithmetic progression + Inclusion-Exclusion
+    def sum_multiples_of(k: int) -> int:
+        p = (limit - 1) // k
+        return k * p * (p + 1) // 2
+
+    return sum_multiples_of(3) + sum_multiples_of(5) - sum_multiples_of(15)
+
+
+assert solve_v1(10) == 23
+assert solve_v2(10) == 23
+assert solve_v1(1000) == solve_v2(1000) == 233168
+```
+
+For `limit = 1000`, the answer is **`233,168`**, and `solve_v2` runs in constant `O(1)` time even if the upper bound grows to billions.
+
+---
+
+## Key Takeaways
+
+1. **Math is the ultimate optimizer** — Understanding the underlying math often delivers orders-of-magnitude speedups that micro-optimizing code cannot match.
+2. **Measure, don't guess** — Pairing `benchmark` timings with `assert` checks in every notebook keeps both correctness and performance grounded in evidence.
+3. **Patterns compound over time** — Techniques from earlier problems repeatedly unlock much harder challenges later in the archive.
+4. **Writing clarifies thinking** — Documenting the derivation alongside executable notebooks turns solved problems into a lasting personal reference.
+
+---
+
+## Getting Started
+
+If you want to explore Project Euler yourself:
+
+1. Visit **[projecteuler.net](https://projecteuler.net)** and begin with Problem 1.
+2. Spend time analyzing the pattern on paper before coding.
+3. Browse my **[GitHub repository](https://github.com/SSorasak/projectEuler)** whenever you want to compare approaches, benchmarks, or mathematical explanations.
