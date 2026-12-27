@@ -1,5 +1,5 @@
 {
-  "total": 192,
+  "total": 193,
   "updatedAt": "2026-12",
   "items": [
     {
@@ -1712,6 +1712,18 @@
       "subCategory": "TH-AI Passport",
       "featured": false,
       "url": "https://de.aipass.net/lms/share/certificate/0f6c4c5ff60a433109fe5d179f59ae39"
+    },
+    {
+      "id": 193,
+      "title": "ความมั่นคงปลอดภัยไซเบอร์ระดับพื้นฐาน 1 | Cybersecurity Foundation 1",
+      "issuer": "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ",
+      "year": 2026,
+      "month": "Dec",
+      "monthTh": "ธ.ค.",
+      "category": "ThaiMOOC",
+      "subCategory": "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ",
+      "featured": false,
+      "url": "https://platform.thaimooc.ac.th/media/credentials/76c/76ccacb5-e433-4550-9ee9-4182ae929a77/v1/dga-76ccacb5-e433-4550-9ee9-4182ae929a77.pdf"
     },
     {
       "id": 153,
