@@ -7,6 +7,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Download,
   FileText,
   Github,
   Linkedin,
@@ -118,7 +119,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 </p>
               </div>
 
-              {/* ปุ่ม CTA หลัก: ดูผลงาน, ดูเรซูเม่ และติดต่อร่วมงาน */}
+              {/* ปุ่ม CTA หลัก: ดูผลงาน, ดาวน์โหลด CV, ดูเรซูเม่ และติดต่อร่วมงาน */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={`/${locale}/projects/`}
@@ -127,6 +128,16 @@ export default async function HomePage({ params }: HomePageProps) {
                   <span>{profile.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+                {profile.contact.resumePdfUrl && (
+                  <a
+                    href={profile.contact.resumePdfUrl}
+                    download
+                    className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <Download className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>{dict.home.downloadCv}</span>
+                  </a>
+                )}
                 <Link
                   href={`/${locale}/about/`}
                   className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

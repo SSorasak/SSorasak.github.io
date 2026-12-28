@@ -113,6 +113,8 @@ export interface ProfileData {
   tagline: string;
   location: string;
   availabilityBadge: string;
+  /** Set only when a current employer is confirmed; never infer from past roles. */
+  currentEmployer?: string;
   avatar: string;
   hero: ProfileHero;
   highlights: ProfileHighlight[];
@@ -240,6 +242,7 @@ const ProfileSchema = z.object({
   tagline: z.string().min(1),
   location: z.string().default(''),
   availabilityBadge: z.string().default(''),
+  currentEmployer: optionalNonEmptyString,
   avatar: z.string().default('/images/profile.jpg?v=2'),
   hero: z.object({
     greeting: z.string().default(''),
