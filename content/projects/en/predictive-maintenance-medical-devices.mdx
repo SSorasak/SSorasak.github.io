@@ -15,7 +15,7 @@ tags:
   - SQL Server
   - Power BI
   - Automation
-coverImage: ""
+coverImage: "/images/projects/maintenance-cover.png"
 githubUrl: ""
 demoUrl: ""
 embedUrl: ""
@@ -78,6 +78,20 @@ Rather than leaving the machine learning model inside a standalone notebook, I d
 3. **Database Write-Back for BI Consumption:** Wrote structured prediction outputs (expected replacement windows and equipment risk priority) back into dedicated SQL tables so Power BI could refresh seamlessly alongside operational KPIs.
 4. **Actionable Executive & Ops Views:** Visualized forecasted chemical and battery replacement timelines directly in Power BI, enabling maintenance planners to prioritize upcoming servicing schedules at a glance.
 
+## Evidence: Illustrative model output and service queue
+
+![Synthetic table with fictitious assets DEMO-A, DEMO-B and DEMO-C, forecast windows and next steps; no real operational records.](/images/projects/maintenance-synthetic-example.png)
+
+**Synthetic data only.** These made-up rows demonstrate a possible reporting contract from batch scoring to SQL to a review queue. They are not model predictions, a production screenshot, a medical-device maintenance instruction or evidence of predictive accuracy.
+
+| Fictitious asset | Target | Example window | Review action |
+| --- | --- | --- | --- |
+| DEMO-A | Chemical | 2–4 days | Assess stock |
+| DEMO-B | Battery | 7–10 days | Check schedule |
+| DEMO-C | Chemical | No forecast | Inspect logs manually |
+
+The no-forecast row illustrates why a reporting workflow needs a clear manual-review state. An actual maintenance decision requires manufacturer guidance, equipment safety policies and qualified staff review.
+
 ## Impact: Before vs. After
 
 | Dimension | Before | After |
@@ -85,3 +99,7 @@ Rather than leaving the machine learning model inside a standalone notebook, I d
 | **Maintenance Planning** | Reactive replacement | Proactive servicing schedules driven by historical usage patterns |
 | **Model Accessibility** | Standalone scripts requiring manual execution | Automated Python batch pipeline writing directly to SQL |
 | **Team Visibility** | Separate logs disconnected from BI reporting | Integrated directly into Power BI alongside daily operational dashboards |
+
+## Limitations & confidentiality
+
+The case study describes implementation and qualitative workflow changes, not a measured reduction in downtime or service cost. Model architecture, training data, validation results, error metrics and deployment SLAs are not disclosed; the synthetic table cannot substitute for them. Forecasts support planning rather than replacing device-specific safety and maintenance requirements.
