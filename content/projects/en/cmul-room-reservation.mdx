@@ -1,7 +1,7 @@
 ---
 title: "CMU Library Room Reservation System (Interactive SVG + Supabase + LINE LIFF)"
 slug: "cmul-room-reservation"
-summary: "A zero-cost responsive study-room booking web app and LINE LIFF experience featuring 28 rooms across 3 interactive SVG floor plans, real university booking rules, automated PostgreSQL pg_cron No-Show enforcement, and an Admin Panel with CSV export."
+summary: "A responsive study-room booking web and LINE LIFF demo using a free-tier stack featuring 28 rooms across 3 interactive SVG floor plans, real university booking rules, automated PostgreSQL pg_cron No-Show enforcement, and an Admin Panel with CSV export."
 date: "2026-12-02"
 period: "2026"
 role: "Full-Stack & Data Systems Developer"
@@ -17,7 +17,7 @@ tags:
   - Interactive SVG
   - Tailwind CSS
   - Vitest
-coverImage: ""
+coverImage: "/images/projects/reservation-cover.png"
 githubUrl: "https://github.com/SSorasak/cmul-room-reservation"
 demoUrl: "https://cmul-room-reservation.vercel.app/"
 embedUrl: ""
@@ -25,8 +25,8 @@ embedProvider: ""
 metrics:
   - label: "Interactive SVG Rooms"
     value: "28 Rooms (3 Maps)"
-  - label: "Infrastructure Cost"
-    value: "0 THB (Free Stack)"
+  - label: "Hosting Stack"
+    value: "Free-tier stack"
   - label: "Access Channels"
     value: "Web + LINE LIFF"
 ---
@@ -35,7 +35,7 @@ metrics:
 
 University library room booking involves significantly more operational complexity than simple time-slot scheduling: group minimum member quotas, peer confirmation workflows, daily booking limits, dynamic operating hours (regular semester, break, 24-hour exam periods, and public holidays), and recurring **No-Show** issues that waste limited study space.
 
-**CMUL Room Reservation** was engineered based on Chiang Mai University Central Library's real room catalog and booking policies—combining visual inspiration from the Faculty of Pharmacy Library—into a responsive **Web + LINE LIFF** application deployed on a **0 THB production architecture**.
+**CMUL Room Reservation** was engineered based on Chiang Mai University Central Library's real room catalog and booking policies—combining visual inspiration from the Faculty of Pharmacy Library—into a responsive **Web + LINE LIFF** demo/deployment using a free-tier stack.
 
 - **Live Web Demo:** [cmul-room-reservation.vercel.app](https://cmul-room-reservation.vercel.app/)
 - **LINE Official Account:** Add **`@572yhqqh`** ([Open in LINE](https://line.me/R/ti/p/@572yhqqh)) and tap the chat menu to launch the booking app inside LINE LIFF
@@ -43,7 +43,7 @@ University library room booking involves significantly more operational complexi
 
 ---
 
-## Zero-Cost Production Architecture
+## Architecture & Approach (Free-Tier Implementation)
 
 ```text
 +-------------------------------------------------------+
@@ -58,10 +58,10 @@ University library room booking involves significantly more operational complexi
 |  Supabase (PostgreSQL + Auth + Realtime + pg_cron)    |
 |  - Email & Google OAuth Authentication                |
 |  - Role-Based Access (Admin / True-CMU / Standard)    |
-|  - pg_cron: 15-min No-Show Check → Auto 30-day Ban    |
+|  - pg_cron: Runs every 5 min; 15 min grace; 30-day ban    |
 +---------------------------+---------------------------+
                             ^
-                            | Daily Keep-Alive Ping (Prevents 7-day Pause)
+                            | Daily Keep-Alive Ping (Free-Tier Demo)
 +---------------------------+---------------------------+
 |  GitHub Actions (.github/workflows/keep-alive.yml)    |
 +-------------------------------------------------------+
@@ -79,7 +79,7 @@ University library room booking involves significantly more operational complexi
 ### 2. End-to-End Reservation Rules & Enforcement
 - **Dynamic Operating Schedules:** Adapts automatically across regular semesters, breaks, 24-hour exam modes, and Thai national holidays.
 - **Quotas & Group Confirmation:** Book up to 7 days in advance, 1 room/day quota, and a first-group-to-confirm-quorum-wins workflow with one-click invite code/link sharing.
-- **Automated No-Show Enforcement (`pg_cron`):** Free cancellation up to 15 minutes before start; unconfirmed No-Shows past 15 minutes trigger an automated 30-day suspension job running every 5 minutes in PostgreSQL.
+- **Automated No-Show Enforcement (`pg_cron`):** Non-admin users with confirmed reservations may cancel no later than 15 minutes before start. When a confirmed reservation remains without check-in more than 15 minutes after start, the scheduled PostgreSQL job (every 5 minutes, if `pg_cron` is enabled) releases the room and suspends the host and participating members for 30 days. The 15 minutes are the grace period, not the schedule interval.
 - **Virtual Key:** Digital room access unlocks strictly within the reserved time window.
 
 ### 3. Admin Panel & Data Export
@@ -90,3 +90,13 @@ University library room booking involves significantly more operational complexi
 ### 4. Dual Mode & Automated Testing
 - **Mock Demo Mode:** Test room booking, simulate group confirmations, and explore the Admin Panel out-of-the-box with zero API keys.
 - **Vitest Business Logic Suite:** Automated unit tests verifying time-slot, quota, and booking-rule edge cases.
+
+## Evidence: source and functional scope
+
+![Schematic of the three room-catalog zones: four group rooms, four additional group rooms and twenty individual rooms; not a literal floor plan.](/images/projects/reservation-cover.png)
+
+The repository contains the [room catalog seed migration](https://github.com/SSorasak/cmul-room-reservation/blob/main/supabase/migrations/002_seed_rooms.sql), defining 4 + 4 + 20 rooms across three zones, and the [booking schema and penalty migration](https://github.com/SSorasak/cmul-room-reservation/blob/main/supabase/migrations/001_init_schema.sql#L413-L450), defining the confirmed-reservation status change, room release and 30-day suspension after the 15-minute threshold. The [job schedule](https://github.com/SSorasak/cmul-room-reservation/blob/main/supabase/migrations/001_init_schema.sql#L507-L518) is `*/5 * * * *` when the extension is enabled. This source evidence establishes configured behavior, not proof that the job has executed in a deployed environment.
+
+## Impact & limitations
+
+The implementation demonstrates how interactive maps, rule-driven database operations, group confirmation and CSV export can address the stated reservation problem in one application. No live adoption, no-show reduction, utilization or cost savings were measured here. This is a personal project/demo informed by university booking rules, not a representation that it is an official deployed university service. Screens and data in mock mode are for demonstration; hosting-plan costs and quotas may change.

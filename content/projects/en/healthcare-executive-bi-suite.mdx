@@ -15,7 +15,7 @@ tags:
   - MySQL
   - Power Automate
   - On-premises Data Gateway
-coverImage: ""
+coverImage: "/images/projects/bi-cover.png"
 githubUrl: ""
 demoUrl: ""
 embedUrl: ""
@@ -80,6 +80,21 @@ To deliver fast, reliable, and maintainable dashboards across client-facing depl
 2. **Automated On-premises Data Gateway & Power Automate:** Installed and configured the Power BI On-premises Data Gateway to bridge internal databases securely to Power BI Service, paired with Power Automate schedules for hands-free refreshes and stakeholder Excel exports when ad-hoc tabular extracts were requested.
 3. **Executive-First Dashboard Hierarchy:** Each dashboard followed a clear top-down reading flow: high-level KPI cards at the top, trend and exception visuals in the middle, and drill-through operational tables at the bottom so managers could move from summary to root cause in seconds.
 
+## Evidence: Illustrative dashboard
+
+![Synthetic weekly dashboard: Unit A completed 40 of 45 cycles, Unit B 27 of 35, Unit C 15 of 20; overall 82 of 100, or 82%.](/images/projects/bi-synthetic-example.png)
+
+**Synthetic data only.** This hand-built visual is an original, deliberately simplified example of the KPI → trend/exception → detail workflow described above. It is not a Power BI screenshot, exported report, actual client metric or measured result of the deployed system. The fictitious figures demonstrate how a planned-versus-completed comparison can be traced back to its underlying unit-level values.
+
+| Illustrative unit | Completed cycles | Planned cycles |
+| --- | ---: | ---: |
+| Unit A | 40 | 45 |
+| Unit B | 27 | 35 |
+| Unit C | 15 | 20 |
+| Total | 82 | 100 |
+
+Completion = completed ÷ planned = 82%. The example shows the design intent and how consistent KPI definitions can be audited, not a real-world completion rate.
+
 ## Impact: Before vs. After
 
 | Dimension | Before | After |
@@ -92,3 +107,7 @@ To deliver fast, reliable, and maintainable dashboards across client-facing depl
 ## Key Takeaways
 
 Building production executive dashboards taught me that long-term BI success depends less on complex visuals and more on clean upstream SQL architecture, reliable refresh automation, and designing every page around the exact questions executives ask in weekly meetings.
+
+## Limitations & confidentiality
+
+These are qualitative workflow differences described in the original case study. No baseline measurements, time-savings estimates, client records, proprietary SQL or post-deployment KPI figures are disclosed. The mockup communicates architecture and reporting design only; it does not establish business outcomes, refresh SLA or dashboard performance.
