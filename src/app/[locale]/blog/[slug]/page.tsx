@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Mail } from 'lucide-react';
 import { BlogToc } from '@/components/BlogToc';
 import { JsonLd } from '@/components/JsonLd';
+import { displayBlogTag } from '@/lib/a11y-labels';
 import {
   getAllBlogSlugs,
   getBlogPostBySlug,
@@ -154,7 +155,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       key={tag}
                       className="rounded-md border border-border-subtle bg-surface-card px-2.5 py-0.5 font-mono text-xs text-ink-muted"
                     >
-                      #{tag}
+                      #{displayBlogTag(tag, locale)}
                     </span>
                   ))}
                 </div>
@@ -230,7 +231,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* การนำทางไปยังบทความก่อนหน้า / ถัดไป */}
             {(prevPost || nextPost) && (
               <nav
-                aria-label="Article pagination"
+                aria-label={locale === 'th' ? 'การนำทางระหว่างบทความ' : 'Article pagination'}
                 className="mt-8 grid gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
               >
                 {prevPost ? (

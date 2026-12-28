@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-discovery.mjs",
     "build": "next build",
+    "postbuild": "node scripts/fix-export-language.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",

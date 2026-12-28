@@ -25,7 +25,7 @@ export function Footer({ locale, dict, name, contact }: FooterProps) {
             >
               <img
                 src="/images/logo.png"
-                alt="Sorasak logo"
+                alt=""
                 width={28}
                 height={28}
                 className="h-7 w-7 rounded-full object-cover ring-1 ring-border-subtle"

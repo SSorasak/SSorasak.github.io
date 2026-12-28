@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import type { BlogPostSummary } from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
+import { displayBlogTag, filterCountLabel } from '@/lib/a11y-labels';
 
 interface BlogFilterProps {
   posts: BlogPostSummary[];
@@ -56,7 +57,7 @@ export function BlogFilter({
       {allTags.length > 0 && (
         <div
           role="group"
-          aria-label="Blog tags"
+          aria-label={locale === 'th' ? 'กรองบทความตามหัวข้อ' : 'Filter blog posts by tag'}
           className="mb-8 flex flex-wrap gap-2"
         >
           <button
@@ -86,12 +87,16 @@ export function BlogFilter({
                     : 'border-border-subtle bg-surface-card text-ink-muted hover:border-primary/40 hover:text-ink'
                 }`}
               >
-                #{tag}
+                #{displayBlogTag(tag, locale)}
               </button>
             );
           })}
         </div>
       )}
+
+      <p role="status" aria-live="polite" aria-atomic="true" className="mb-4 text-sm text-ink-muted">
+        {filterCountLabel(locale, 'blog', filtered.length, posts.length)}
+      </p>
 
       {/* รายการบทความ */}
       {filtered.length > 0 ? (
@@ -156,7 +161,7 @@ export function BlogFilter({
                         key={tag}
                         className="rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted"
                       >
-                        {tag}
+                        {displayBlogTag(tag, locale)}
                       </span>
                     ))}
                   </div>
