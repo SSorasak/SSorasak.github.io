@@ -231,10 +231,12 @@ function buildPersonEntity(
     ...(hasCredential.length > 0 ? { hasCredential } : {}),
   };
 
-  if (profile.experience && profile.experience.length > 0) {
+  // Experience is historical; worksFor describes a current, confirmed affiliation.
+  const currentEmployer = profile.currentEmployer?.trim();
+  if (currentEmployer) {
     person.worksFor = {
       '@type': 'Organization',
-      name: profile.experience[0].company,
+      name: currentEmployer,
     };
   }
 

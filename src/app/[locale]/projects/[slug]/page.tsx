@@ -112,14 +112,13 @@ export default async function ProjectDetailPage({
         <header className="space-y-5 border-b border-border-subtle pb-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center rounded-md border border-emeraldAccent/25 bg-emeraldAccent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emeraldAccent">
-              {project.category}
+              {locale === 'th' && project.category === 'Research' ? 'งานวิจัย' : project.category}
             </span>
             {project.featured && (
-              <span
-                className="inline-block h-2 w-2 rounded-full bg-crimsonAccent"
-                title="Featured"
-                aria-hidden="true"
-              />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <span className="h-2 w-2 rounded-full bg-crimsonAccent" aria-hidden="true" />
+                {locale === 'th' ? 'ผลงานเด่น' : 'Featured'}
+              </span>
             )}
             {project.period && (
               <span className="font-mono text-xs text-ink-muted tabular-nums">
@@ -252,7 +251,7 @@ export default async function ProjectDetailPage({
         {/* การนำทางไปยัง Case Study ก่อนหน้า / ถัดไป */}
         {(prevProject || nextProject) && (
           <nav
-            aria-label="Project pagination"
+            aria-label={locale === 'th' ? 'การนำทางระหว่างผลงาน' : 'Project pagination'}
             className="mt-8 grid gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
           >
             {prevProject ? (

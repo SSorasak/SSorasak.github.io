@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { ProjectCategory, ProjectSummary } from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
+import { filterCountLabel } from '@/lib/a11y-labels';
 import { ProjectCard } from './ProjectCard';
 
 const CATEGORIES: readonly ('All' | ProjectCategory)[] = [
@@ -48,13 +49,13 @@ export function ProjectsFilter({
       {/* ปุ่มตัวกรองตามหมวดหมู่ */}
       <div
         role="group"
-        aria-label="Project categories"
+        aria-label={locale === 'th' ? 'กรองผลงานตามหมวดหมู่' : 'Filter projects by category'}
         className="mb-8 flex flex-wrap gap-2"
       >
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat;
           const count = getCount(cat);
-          const label = cat === 'All' ? filterAllLabel : cat;
+          const label = cat === 'All' ? filterAllLabel : cat === 'Research' && locale === 'th' ? 'งานวิจัย' : cat;
 
           return (
             <button
@@ -81,6 +82,10 @@ export function ProjectsFilter({
         })}
       </div>
 
+      <p role="status" aria-live="polite" aria-atomic="true" className="mb-4 text-sm text-ink-muted">
+        {filterCountLabel(locale, 'projects', filtered.length, projects.length)}
+      </p>
+
       {/* รายการการ์ดผลงาน */}
       {filtered.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -90,6 +95,7 @@ export function ProjectsFilter({
               project={project}
               locale={locale}
               readCaseStudyLabel={readCaseStudyLabel}
+              headingLevel="h2"
             />
           ))}
         </div>

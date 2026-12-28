@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildAbsoluteUrl, SITE_URL } from '@/lib/seo';
+import { buildAbsoluteUrl, buildPersonJsonLd, buildProfilePageJsonLd, SITE_URL } from '@/lib/seo';
+import { getProfile } from '@/lib/content';
 
 describe('buildAbsoluteUrl', () => {
   it('ไม่เติม trailing slash ให้ไฟล์ที่มีนามสกุลพร้อม query string เช่น /images/profile.jpg?v=2', () => {
@@ -30,4 +31,22 @@ describe('buildAbsoluteUrl', () => {
     const externalUrl = 'https://example.com/resource?v=1';
     expect(buildAbsoluteUrl(externalUrl)).toBe(externalUrl);
   });
+});
+
+
+describe('Current employer structured data', () => {
+  for (const locale of ['en', 'th'] as const) {
+    it(`does not infer a current employer from a former role (${locale})`, () => {
+      const profile = getProfile(locale);
+      expect(profile.experience.length).toBeGreaterThan(0);
+      expect(buildPersonJsonLd(profile, locale)).not.toHaveProperty('worksFor');
+      expect(buildProfilePageJsonLd(profile, locale).mainEntity).not.toHaveProperty('worksFor');
+    });
+    it(`includes an explicitly confirmed current employer (${locale})`, () => {
+      const profile = { ...getProfile(locale), currentEmployer: 'Example Current Employer' };
+      const expected = { '@type': 'Organization', name: 'Example Current Employer' };
+      expect(buildPersonJsonLd(profile, locale).worksFor).toEqual(expected);
+      expect(buildProfilePageJsonLd(profile, locale).mainEntity).toHaveProperty('worksFor', expected);
+    });
+  }
 });

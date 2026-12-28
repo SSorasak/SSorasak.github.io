@@ -7,6 +7,7 @@ interface ProjectCardProps {
   project: ProjectSummary;
   locale: Locale;
   readCaseStudyLabel: string;
+  headingLevel?: 'h2' | 'h3';
 }
 
 // การ์ดแสดงผลงานและ Case Study พร้อมภาพปก (ถ้ามี) หมวดหมู่ ตัวเลขผลลัพธ์ (tabular-nums) และ Tech Tags
@@ -14,6 +15,7 @@ export function ProjectCard({
   project,
   locale,
   readCaseStudyLabel,
+  headingLevel: Heading = 'h3',
 }: ProjectCardProps) {
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-surface-card transition-all hover:border-primary/40 hover:shadow-sm">
@@ -39,14 +41,13 @@ export function ProjectCard({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center rounded-md border border-emeraldAccent/25 bg-emeraldAccent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emeraldAccent">
-                {project.category}
+                {locale === 'th' && project.category === 'Research' ? 'งานวิจัย' : project.category}
               </span>
               {project.featured && (
-                <span
-                  className="inline-flex h-2 w-2 rounded-full bg-crimsonAccent"
-                  title="Featured"
-                  aria-label="Featured"
-                />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-muted">
+                  <span className="h-2 w-2 rounded-full bg-crimsonAccent" aria-hidden="true" />
+                  {locale === 'th' ? 'ผลงานเด่น' : 'Featured'}
+                </span>
               )}
             </div>
             {project.period && (
@@ -57,14 +58,14 @@ export function ProjectCard({
           </div>
 
           {/* ชื่อผลงานและสรุป */}
-          <h3 className="text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-primary">
+          <Heading className="text-lg font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-primary">
             <Link
               href={`/${locale}/projects/${project.slug}/`}
               className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {project.title}
             </Link>
-          </h3>
+          </Heading>
 
           <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-muted">
             {project.summary}
@@ -102,6 +103,7 @@ export function ProjectCard({
 
           <Link
             href={`/${locale}/projects/${project.slug}/`}
+            aria-label={`${readCaseStudyLabel}: ${project.title}`}
             className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span>{readCaseStudyLabel}</span>
