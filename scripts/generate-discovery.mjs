@@ -41,11 +41,14 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-function readJson(filePath) {
+function readJson(filePath, certificationCount) {
   if (!fs.existsSync(filePath)) {
     return null;
   }
-  return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  return JSON.parse(certificationCount === undefined
+    ? raw
+    : raw.replaceAll('{certificationCount}', String(certificationCount)));
 }
 
 /**
@@ -270,7 +273,7 @@ function buildRobotsTxt() {
  */
 function buildLlmsTxt({ profileEn, certifications, projectsByLocale, blogByLocale }) {
   const featuredCerts = (certifications?.items || []).filter((c) => c.featured);
-  const totalCerts = certifications?.total || certifications?.items?.length || 0;
+  const totalCerts = certifications.items.length;
 
   const lines = [
     `# ${profileEn.name} (${profileEn.nativeName})`,
@@ -378,7 +381,7 @@ function buildLlmsFullTxt({
   blogByLocale,
 }) {
   const allCerts = certifications?.items || [];
-  const totalCerts = certifications?.total || allCerts.length;
+  const totalCerts = allCerts.length;
 
   const lines = [
     `# ${profileEn.name} (${profileEn.nativeName}) — Full Portfolio & Knowledge Digest`,
@@ -542,9 +545,11 @@ function buildLlmsFullTxt({
 }
 
 function main() {
-  const profileEn = readJson(path.join(CONTENT_DIR, 'profile', 'en.json'));
-  const profileTh = readJson(path.join(CONTENT_DIR, 'profile', 'th.json'));
-  const certifications = readJson(path.join(CONTENT_DIR, 'certifications.json'));
+  const rawCertifications = readJson(path.join(CONTENT_DIR, 'certifications.json'));
+  const items = Array.isArray(rawCertifications) ? rawCertifications : (rawCertifications?.items || []);
+  const certifications = { items };
+  const profileEn = readJson(path.join(CONTENT_DIR, 'profile', 'en.json'), items.length);
+  const profileTh = readJson(path.join(CONTENT_DIR, 'profile', 'th.json'), items.length);
 
   if (!profileEn) {
     throw new Error('Missing required content/profile/en.json');

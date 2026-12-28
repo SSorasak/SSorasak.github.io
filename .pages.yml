@@ -268,11 +268,10 @@ content:
   # 3. รายการใบรับรองทั้งหมด (Certifications JSON)
   # =========================================================
   - name: certifications
-    label: Certifications (152+)
+    label: Certifications
     type: file
     path: content/certifications.json
     fields:
-      - { name: total, label: Total Count, type: number }
       - { name: updatedAt, label: Updated At (YYYY-MM), type: string }
       - name: items
         label: Certification Items

@@ -383,7 +383,7 @@ const CertificationsFileSchema = z.union([
       items: z.array(CertificationSchema).default([]),
     })
     .transform((data) => ({
-      total: data.total ?? data.items.length,
+      total: data.items.length,
       updatedAt: data.updatedAt,
       items: data.items,
     })),
@@ -606,7 +606,9 @@ function findFileBySlug(dirPath: string, slug: string): string | null {
 export function getProfile(locale: Locale): ProfileData {
   const filePath = path.join(CONTENT_DIR, 'profile', `${locale}.json`);
   const raw = fs.readFileSync(filePath, 'utf-8');
-  return ProfileSchema.parse(JSON.parse(raw));
+  // The certifications list is the single source of truth for both profile languages.
+  const certificationCount = getCertificationsData().total;
+  return ProfileSchema.parse(JSON.parse(raw.replaceAll('{certificationCount}', String(certificationCount))));
 }
 
 export function getCertificationsData(): CertificationsFile {

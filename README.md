@@ -65,9 +65,10 @@ npm run build
 2. เลือก Repository **`SSorasak/SSorasak.github.io`** — Pages CMS จะอ่านไฟล์ `.pages.yml` อัตโนมัติ
 3. เลือกเมนูที่ต้องการแก้ไข:
    - **Profile (English / Thai)** — ข้อมูลหน้าแรก ประสบการณ์ การศึกษา ทักษะ บริการ และช่องทางติดต่อ
-   - **Certifications (41+)** — รายการใบรับรองทั้งหมดพร้อมลิงก์ตรวจสอบ
+   - **Certifications** — รายการใบรับรองทั้งหมดพร้อมลิงก์ตรวจสอบ (จำนวนคำนวณจากรายการจริงอัตโนมัติ)
    - **Projects (English / Thai)** — เพิ่ม/แก้ไข Case Study, ลิงก์ GitHub/Demo และลิงก์ `embedUrl` สำหรับฝัง Power BI / Looker Studio / Tableau
    - **Blog Posts (English / Thai)** — เขียนบทความ Markdown พร้อมตั้งค่า `draft` ได้
+   - ใน Profile ทั้งสองภาษา ให้ใช้ `{certificationCount}` ในข้อความที่แสดงจำนวนใบรับรอง ระบบจะแทนด้วยจำนวนรายการจริงจาก `content/certifications.json` เมื่อ build โดยไม่ต้องแก้ตัวเลขเอง
 4. กด **Save** → Pages CMS จะ Commit ไฟล์เข้า GitHub และ GitHub Actions จะ Build + Deploy เว็บใหม่ให้อัตโนมัติภายใน 1–2 นาที
 
 ---

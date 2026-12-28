@@ -48,6 +48,21 @@ describe('Content Summaries & Zod Validation', () => {
     expect(certs.items.length).toBeGreaterThan(0);
     expect(certs.total).toBe(certs.items.length);
   });
+
+  it('ใช้จำนวนใบรับรองจริงใน Profile ทั้งสองภาษา', () => {
+    const count = String(getCertificationsData().items.length);
+    const cases = [
+      { locale: 'en', label: 'Verified Certifications', phrase: `${count} verified certifications` },
+      { locale: 'th', label: 'ใบรับรองที่ตรวจสอบได้จริง', phrase: `ใบรับรอง ${count} รายการ` },
+    ] as const;
+
+    for (const { locale, label, phrase } of cases) {
+      const profile = getProfile(locale);
+      expect(profile.highlights.find((highlight) => highlight.label === label)?.value).toBe(count);
+      expect(profile.about.valuePropositions.some((item) => item.description.includes(phrase))).toBe(true);
+      expect(JSON.stringify(profile)).not.toContain('{certificationCount}');
+    }
+  });
 });
 
 describe('markdownToHtml security & enhancements', () => {
