@@ -45,6 +45,11 @@ jobs:
       - name: Build static site (prebuild discovery files + Next.js static export)
         run: npm run build
 
+      - name: Verify static export regression checks
+        run: |
+          node scripts/check-static-export-fixtures.mjs
+          node scripts/check-static-export.mjs
+
       - name: Upload static export artifact (out/)
         uses: actions/upload-pages-artifact@v3
         with:

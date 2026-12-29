@@ -65,7 +65,7 @@
       "month": "May",
       "monthTh": "พ.ค.",
       "category": "Professional",
-      "featured": true,
+      "featured": false,
       "url": "https://coursera.org/share/b1414ee459e8f011ba3ec256867f0811"
     },
     {
@@ -87,7 +87,7 @@
       "month": "Apr",
       "monthTh": "เม.ย.",
       "category": "Professional",
-      "featured": true,
+      "featured": false,
       "url": "https://data-science-bootcamp1.teachable.com/courses/2121068/certificate"
     },
     {
@@ -98,7 +98,7 @@
       "month": "Apr",
       "monthTh": "เม.ย.",
       "category": "Professional",
-      "featured": true,
+      "featured": false,
       "url": "https://badgr.com/public/assertions/7OrtSyr7SHqcy_tceXu5ow"
     },
     {
@@ -109,7 +109,7 @@
       "month": "May",
       "monthTh": "พ.ค.",
       "category": "Google Cloud",
-      "featured": false,
+      "featured": true,
       "url": "https://www.credly.com/badges/7b98bbe4-1d59-4c2b-80bb-1edd42419ead/linked_in_profile"
     },
     {
@@ -120,7 +120,7 @@
       "month": "May",
       "monthTh": "พ.ค.",
       "category": "Google Cloud",
-      "featured": false,
+      "featured": true,
       "url": "https://www.credly.com/badges/8b37d0e1-80be-4889-83f3-590757d83795/linked_in_profile"
     },
     {

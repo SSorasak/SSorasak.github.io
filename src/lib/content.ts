@@ -12,6 +12,7 @@ import rehypeExternalLinks from 'rehype-external-links';
 import rehypeStringify from 'rehype-stringify';
 import { z } from 'zod';
 import type { Locale } from './i18n';
+import { enhanceMarkdownImage, type HastNode } from './markdown-media';
 
 // ตำแหน่งโฟลเดอร์ content หลักของโปรเจกต์
 const CONTENT_DIR = path.join(process.cwd(), 'content');
@@ -113,6 +114,8 @@ export interface ProfileData {
   tagline: string;
   location: string;
   availabilityBadge: string;
+  /** Set only when a current employer is confirmed; never infer from past roles. */
+  currentEmployer?: string;
   avatar: string;
   hero: ProfileHero;
   highlights: ProfileHighlight[];
@@ -240,6 +243,7 @@ const ProfileSchema = z.object({
   tagline: z.string().min(1),
   location: z.string().default(''),
   availabilityBadge: z.string().default(''),
+  currentEmployer: optionalNonEmptyString,
   avatar: z.string().default('/images/profile.jpg?v=2'),
   hero: z.object({
     greeting: z.string().default(''),
@@ -460,18 +464,12 @@ const SANITIZE_SCHEMA: SanitizeSchema = {
   },
 };
 
-interface HastNode {
-  type: string;
-  tagName?: string;
-  properties?: Record<string, unknown>;
-  children?: HastNode[];
-}
-
 /**
- * Rehype plugin สำหรับเพิ่มประสิทธิภาพรูปภาพใน Markdown (loading="lazy", decoding="async")
+ * Rehype plugin สำหรับเพิ่มประสิทธิภาพรูปภาพและสื่อใน Markdown
  * และห่อแท็ก <table> ด้วย <div class="overflow-x-auto"> เพื่อไม่ให้ตารางล้นจอมือถือ
  */
-function rehypeEnhanceMediaAndTables() {
+function rehypeEnhanceMediaAndTables(options: { coverImage?: string } = {}) {
+  let imageCount = 0;
   const transformChildren = (parent: HastNode) => {
     if (!Array.isArray(parent.children)) return;
 
@@ -480,11 +478,9 @@ function rehypeEnhanceMediaAndTables() {
       if (node.type !== 'element') continue;
 
       if (node.tagName === 'img') {
-        node.properties = {
-          ...(node.properties || {}),
-          loading: 'lazy',
-          decoding: 'async',
-        };
+        parent.children[i] = enhanceMarkdownImage(node, imageCount === 0, options.coverImage);
+        imageCount += 1;
+        continue;
       }
 
       if (node.tagName === 'table') {
@@ -558,7 +554,8 @@ function extractHeadingsFromHtml(html: string): TocHeading[] {
  * External Link Safety และ Lazy-loaded Images
  */
 export async function markdownToHtml(
-  markdown: string
+  markdown: string,
+  options: { coverImage?: string } = {}
 ): Promise<{ html: string; headings: TocHeading[] }> {
   const processed = await unified()
     .use(remarkParse)
@@ -571,7 +568,7 @@ export async function markdownToHtml(
       target: '_blank',
       rel: ['noopener', 'noreferrer'],
     })
-    .use(rehypeEnhanceMediaAndTables)
+    .use(rehypeEnhanceMediaAndTables, options)
     .use(rehypeStringify)
     .process(markdown);
 
@@ -803,7 +800,9 @@ export async function getBlogPostBySlug(
     return null;
   }
 
-  const { html, headings } = await markdownToHtml(parsed.content);
+  const { html, headings } = await markdownToHtml(parsed.content, {
+    coverImage: parsed.summaryItem.coverImage,
+  });
 
   return {
     ...parsed.summaryItem,

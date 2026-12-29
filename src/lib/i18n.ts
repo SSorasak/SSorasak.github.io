@@ -31,6 +31,7 @@ export interface Dictionary {
     featuredProjectsSubtitle: string;
     viewAllProjects: string;
     viewResume: string;
+    downloadCv: string;
     servicesTitle: string;
     servicesSubtitle: string;
     latestBlogTitle: string;
@@ -144,7 +145,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       featuredProjectsSubtitle:
         'Real-world BI systems, predictive models, full-stack data apps, and peer-reviewed statistical research.',
       viewAllProjects: 'View all projects',
-      viewResume: 'View Resume',
+      viewResume: 'View Web Resume',
+      downloadCv: 'Download CV (PDF)',
       servicesTitle: 'How I Can Help',
       servicesSubtitle:
         'Available for full-time Data roles and focused freelance engagements.',
@@ -266,7 +268,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       featuredProjectsSubtitle:
         'ระบบ BI ระดับโปรดักชัน โมเดลทำนายผล ระบบข้อมูลใช้งานจริง และงานวิจัยทางสถิติที่ได้รับการตีพิมพ์',
       viewAllProjects: 'ดูผลงานทั้งหมด',
-      viewResume: 'ดูเรซูเม่',
+      viewResume: 'ดูเรซูเม่บนเว็บไซต์',
+      downloadCv: 'ดาวน์โหลด CV (PDF)',
       servicesTitle: 'บริการและความเชี่ยวชาญ',
       servicesSubtitle:
         'เปิดรับทั้งโอกาสงานประจำสาย Data และงานฟรีแลนซ์ที่มีขอบเขตชัดเจน',

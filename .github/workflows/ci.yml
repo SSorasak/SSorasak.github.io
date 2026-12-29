@@ -43,6 +43,11 @@ jobs:
       - name: Production static build
         run: npm run build
 
+      - name: Verify static export regression checks
+        run: |
+          node scripts/check-static-export-fixtures.mjs
+          node scripts/check-static-export.mjs
+
       - name: Security dependency audit (high/critical)
         run: npm audit --audit-level=high
         continue-on-error: true

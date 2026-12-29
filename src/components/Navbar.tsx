@@ -27,6 +27,8 @@ export function Navbar({
   const pathname = usePathname() || `/${locale}/`;
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const isThai = locale === 'th';
 
   // ปิดเมนูมือถือเมื่อกดปุ่ม Escape หรือคลิกนอกพื้นที่ Header
   useEffect(() => {
@@ -34,7 +36,9 @@ export function Navbar({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileOpen(false);
+        mobileToggleRef.current?.focus();
       }
     };
 
@@ -83,7 +87,7 @@ export function Navbar({
         >
           <img
             src="/images/logo.png"
-            alt="Sorasak logo"
+            alt=""
             width={32}
             height={32}
             className="h-8 w-8 rounded-full object-cover ring-1 ring-border-subtle"
@@ -97,7 +101,7 @@ export function Navbar({
         </Link>
 
         {/* เมนูหลักบน Desktop */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label={isThai ? 'เมนูนำทางหลัก' : 'Primary navigation'} className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const active = isActive(item.href, item.exact);
             return (
@@ -127,6 +131,7 @@ export function Navbar({
           <ThemeToggle label={navLabels.toggleTheme} />
 
           <button
+            ref={mobileToggleRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
@@ -144,34 +149,33 @@ export function Navbar({
       </div>
 
       {/* เมนูสำหรับหน้าจอมือถือ */}
-      {mobileOpen && (
-        <nav
-          id="mobile-navigation-menu"
-          aria-label="Mobile"
-          className="border-t border-border-subtle bg-surface-card px-4 py-3 md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {navItems.map((item) => {
-              const active = isActive(item.href, item.exact);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    active
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-ink-muted hover:bg-surface hover:text-ink'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
-      )}
+      <nav
+        id="mobile-navigation-menu"
+        aria-label={isThai ? 'เมนูนำทางบนมือถือ' : 'Mobile navigation'}
+        hidden={!mobileOpen}
+        className="border-t border-border-subtle bg-surface-card px-4 py-3 md:hidden"
+      >
+        <div className="flex flex-col gap-1">
+          {navItems.map((item) => {
+            const active = isActive(item.href, item.exact);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                aria-current={active ? 'page' : undefined}
+                className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  active
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-ink-muted hover:bg-surface hover:text-ink'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </header>
   );
 }

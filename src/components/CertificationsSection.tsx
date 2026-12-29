@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Award, ExternalLink, Search, X } from 'lucide-react';
 import type {
   Certification,
@@ -10,6 +11,23 @@ import type {
 import type { Locale } from '@/lib/i18n';
 
 const PAGE_SIZE = 12;
+
+// Related skills, not an assertion that a credential was used on a project.
+const RELATED_CASES: Record<string, string> = {
+  '1': 'healthcare-executive-bi-suite',
+  '2': 'predictive-maintenance-medical-devices',
+  '3': 'healthcare-executive-bi-suite',
+  '4': 'healthcare-executive-bi-suite',
+  '5': 'predictive-maintenance-medical-devices',
+  '10': 'predictive-maintenance-medical-devices',
+  '11': 'predictive-maintenance-medical-devices',
+};
+
+const TH_CATEGORY_LABELS: Record<string, string> = {
+  Professional: 'วิชาชีพ',
+  'CMU Data & AI': 'มช. ข้อมูลและ AI',
+  'CMU Professional': 'มช. วิชาชีพ',
+};
 
 const CERT_CATEGORIES: readonly ('All' | CertificationCategory)[] = [
   'All',
@@ -65,6 +83,25 @@ export function CertificationsSection({
   >('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const firstAddedRef = useRef<HTMLDivElement>(null);
+  const [nextFocusIndex, setNextFocusIndex] = useState<number | null>(null);
+  const isThai = locale === 'th';
+
+  const categoryLabel = (category: string) =>
+    isThai ? TH_CATEGORY_LABELS[category] || category : category;
+  const verificationName = (cert: Certification) =>
+    isThai
+      ? `${verifyLabel}: ${cert.title} (เปิดแท็บใหม่)`
+      : `${verifyLabel}: ${cert.title} (opens in a new tab)`;
+  const caseLabel = (slug: string) =>
+    slug === 'healthcare-executive-bi-suite'
+      ? isThai ? 'กรณีศึกษา BI ที่เกี่ยวข้อง' : 'Related BI case study'
+      : isThai ? 'กรณีศึกษา ML ที่เกี่ยวข้อง' : 'Related ML case study';
+
+  useEffect(() => {
+    if (nextFocusIndex !== null) firstAddedRef.current?.focus();
+  }, [nextFocusIndex]);
 
   const featuredCerts = useMemo(
     () => certifications.filter((c) => c.featured),
@@ -151,16 +188,19 @@ export function CertificationsSection({
     setActiveCategory(cat);
     setActiveSubCategory('All');
     setVisibleCount(PAGE_SIZE);
+    setNextFocusIndex(null);
   };
 
   const handleSubCategoryChange = (sub: 'All' | CertificationSubCategory) => {
     setActiveSubCategory(sub);
     setVisibleCount(PAGE_SIZE);
+    setNextFocusIndex(null);
   };
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setVisibleCount(PAGE_SIZE);
+    setNextFocusIndex(null);
   };
 
   const formatPeriod = (cert: Certification) => {
@@ -189,6 +229,11 @@ export function CertificationsSection({
           </h3>
         </div>
 
+        <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+          {isThai
+            ? 'คัดสรรใบรับรองด้านการวิเคราะห์ข้อมูล, BI, ระบบอัตโนมัติ และ Machine Learning พร้อมกรณีศึกษาที่แสดงทักษะในสาขาที่เกี่ยวข้อง'
+            : 'Selected credentials in data analytics, BI, automation and machine learning, with case studies illustrating related skill areas.'}
+        </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featuredCerts.map((cert) => (
             <div
@@ -199,7 +244,7 @@ export function CertificationsSection({
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded bg-emeraldAccent/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emeraldAccent">
                     <Award className="h-3 w-3" aria-hidden="true" />
-                    {cert.category}
+                    {categoryLabel(cert.category)}
                   </span>
                   <span className="font-mono text-xs text-ink-muted tabular-nums">
                     {formatPeriod(cert)}
@@ -217,12 +262,22 @@ export function CertificationsSection({
                     href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={verificationName(cert)}
                     className="inline-flex items-center gap-1 rounded text-xs font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <span>{verifyLabel}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </div>
+              )}
+              {RELATED_CASES[String(cert.id)] && (
+                <Link
+                  href={`/${locale}/projects/${RELATED_CASES[String(cert.id)]}/`}
+                  aria-label={`${caseLabel(RELATED_CASES[String(cert.id)])}: ${cert.title}`}
+                  className="no-print mt-2 rounded text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {caseLabel(RELATED_CASES[String(cert.id)])} →
+                </Link>
               )}
             </div>
           ))}
@@ -246,6 +301,7 @@ export function CertificationsSection({
               aria-hidden="true"
             />
             <input
+              ref={searchRef}
               type="search"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
@@ -256,8 +312,11 @@ export function CertificationsSection({
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => handleSearchChange('')}
-                aria-label="Clear search"
+                onClick={() => {
+                  handleSearchChange('');
+                  searchRef.current?.focus();
+                }}
+                aria-label={isThai ? 'ล้างการค้นหา' : 'Clear search'}
                 className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -269,12 +328,12 @@ export function CertificationsSection({
         {/* ปุ่มตัวกรองหมวดหมู่หลัก */}
         <div
           role="group"
-          aria-label="Certification categories"
+          aria-label={isThai ? 'หมวดหมู่ใบรับรอง' : 'Certification categories'}
           className="mb-4 flex flex-wrap gap-1.5"
         >
           {CERT_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
-            const label = cat === 'All' ? filterAllLabel : cat;
+            const label = cat === 'All' ? filterAllLabel : categoryLabel(cat);
             return (
               <button
                 key={cat}
@@ -314,7 +373,7 @@ export function CertificationsSection({
             </span>
             <div
               role="group"
-              aria-label={`${activeCategory} sub-category filter`}
+              aria-label={isThai ? `หมวดหมู่ย่อย ${categoryLabel(activeCategory)}` : `${activeCategory} sub-category filter`}
               className="flex flex-wrap gap-1.5"
             >
               {subCategories.map((sub) => {
@@ -349,14 +408,26 @@ export function CertificationsSection({
           </div>
         )}
 
+        <p
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className={visibleCerts.length === 0
+            ? 'rounded-2xl border border-border-subtle bg-surface-card p-8 text-center text-sm text-ink-muted'
+            : 'mb-3 font-mono text-xs text-ink-muted tabular-nums'}
+        >
+          {visibleCerts.length === 0 ? noCertsFoundLabel : showingText}
+        </p>
         {/* รายการใบรับรองแบบแบ่งหน้า (Show More ทีละ 12 รายการ) */}
         {visibleCerts.length > 0 ? (
           <>
             <div className="divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface-card">
-              {visibleCerts.map((cert) => (
+              {visibleCerts.map((cert, index) => (
                 <div
                   key={cert.id}
-                  className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                  ref={nextFocusIndex === index ? firstAddedRef : undefined}
+                  tabIndex={-1}
+                  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -366,8 +437,9 @@ export function CertificationsSection({
                       {cert.featured && (
                         <span
                           className="inline-block h-1.5 w-1.5 rounded-full bg-crimsonAccent"
-                          title="Featured"
-                          aria-hidden="true"
+                          title={isThai ? 'ใบรับรองแนะนำ' : 'Featured'}
+                          role="img"
+                          aria-label={isThai ? 'ใบรับรองแนะนำ' : 'Featured'}
                         />
                       )}
                     </div>
@@ -377,7 +449,7 @@ export function CertificationsSection({
                         <>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono text-[11px]">
-                            {cert.category}
+                            {categoryLabel(cert.category)}
                           </span>
                         </>
                       )}
@@ -393,6 +465,7 @@ export function CertificationsSection({
                         href={cert.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={verificationName(cert)}
                         className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-surface px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <span>{verifyLabel}</span>
@@ -405,15 +478,14 @@ export function CertificationsSection({
             </div>
 
             {/* สรุปจำนวนที่แสดง + ปุ่ม Show more */}
-            <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
-              <p className="font-mono text-xs text-ink-muted tabular-nums">
-                {showingText}
-              </p>
-
+            <div className="mt-4 flex justify-end">
               {remainingCount > 0 && (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  onClick={() => {
+                    setNextFocusIndex(visibleCerts.length);
+                    setVisibleCount((prev) => prev + PAGE_SIZE);
+                  }}
                   className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>{showMoreLabel}</span>
@@ -424,11 +496,7 @@ export function CertificationsSection({
               )}
             </div>
           </>
-        ) : (
-          <div className="rounded-2xl border border-border-subtle bg-surface-card p-8 text-center text-sm text-ink-muted">
-            {noCertsFoundLabel}
-          </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
